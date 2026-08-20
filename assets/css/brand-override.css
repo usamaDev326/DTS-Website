@@ -47,7 +47,7 @@
 .navbar-brand .brand-wordmark strong {
     font-size: 19px;
     font-weight: 700;
-    color: var(--e-global-color-primary);
+    color: #fff;
     letter-spacing: .01em;
 }
 
@@ -366,4 +366,109 @@
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
     * { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* Recent Projects carousel arrow badge — style.css/responsive.css leave the
+   .circle arrow inside the .content text flow, right after the title/tagline,
+   so a project title that wraps to two lines (e.g. "Textile Institute of
+   Pakistan") pushes the arrow further down than on cards with a short
+   one-line title. Moved out of .content in the markup (index.html) to be a
+   direct sibling inside the card link, and anchored to the card's top-right
+   corner here instead — that area is always empty artwork (the badge/title/
+   paragraph text block sits lower, pulled toward the bottom of the image),
+   so the arrow lands in the same spot on every card with zero risk of
+   overlapping text, regardless of title or tagline length.
+   Unconditional (no media query), so it also wins over every per-breakpoint
+   right/top nudge responsive.css applies to this selector — only the
+   circle's size (height/width/font-size) still varies by breakpoint there. */
+.project-section .case-box {
+    position: relative;
+}
+.project-section .case-box .circle {
+    position: absolute;
+    top: 24px;
+    bottom: auto;
+    right: 24px;
+    margin-left: 0;
+}
+.project-section .case-box1 .circle {
+    right: 24px;
+}
+
+/* Case study / project card title-to-tagline gap — style.css and its
+   responsive.css breakpoints pull the tagline (p) up against the title
+   (h5) with a negative margin (as tight as -10px), so the two read as
+   nearly touching. Give them a small, constant gap. Flat and unconditional
+   (not tied to line count), so a two-line title doesn't throw it off. */
+.case-box .content h5 {
+    margin-bottom: 6px;
+}
+
+/* Header nav squeeze at 992-1349px (navbar-expand-lg's collapse point up to
+   where responsive.css's own spacing catches up) — "Dynamics Technology
+   Systems" next to the logo plus 4 nav items plus the phone block don't fit
+   on one line here, so "Case Studies" wraps and the phone number crowds
+   against "Contact". Stop the nav labels wrapping and trim the phone block
+   (icon + number) so everything fits on one row again. */
+@media screen and (min-width: 992px) and (max-width: 1349px) {
+    .navbar-nav {
+        padding-left: 8px;
+    }
+    .navbar-nav li {
+        margin: 0 5px;
+    }
+    .navbar-nav .nav-item a {
+        white-space: nowrap;
+    }
+    .last_list {
+        margin-left: 16px;
+    }
+    .last_list figure {
+        height: 40px;
+        width: 40px;
+        line-height: 40px;
+    }
+    .last_list figure img {
+        width: 17px;
+    }
+    .last_list .content {
+        padding-left: 48px;
+        padding-top: 0;
+    }
+    .last_list .content p {
+        font-size: 12px;
+    }
+    .last_list .last_list_atag {
+        font-size: 14px;
+        line-height: 18px;
+        white-space: nowrap;
+    }
+}
+
+/* Service card icons not vertically centered — brand-override already sets
+   inline-flex + align-items:center on figure.svc-icon-fa to center the
+   Font-Awesome icon it swapped in, but style.css's own figure rule
+   (.service-section .service_contentbox .service-box figure) has higher
+   selector specificity (3 classes vs 2) and wins with display:inline-block
+   + line-height:100px, so the flex centering never actually applied and the
+   icon sits high in its circle. Match that selector's specificity so the
+   centering rule wins. */
+.service-section .service_contentbox .service-box figure.svc-icon-fa {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Footer "Call us" / "Email us" congestion — style.css lays both rows out
+   as a single flex row (.lower-content is display:contents, so icon/text/
+   icon/text all sit side by side), which is too tight for the first
+   footer column and forces the phone number to wrap. Stack the two rows
+   instead so each gets the column's full width. */
+.footer-section .middle-portion .lower {
+    flex-direction: column;
+    gap: 10px;
+}
+.footer-section .middle-portion .lower .lower-content {
+    display: flex;
+    align-items: center;
 }
