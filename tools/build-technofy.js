@@ -72,9 +72,7 @@ function navHTML({ base, active }) {
   return `<nav class="navbar navbar-expand-lg navbar-light">
     <a class="navbar-brand" href="${base}index.html">
         <figure class="mb-0 banner-logo"><img src="${base}assets/images/logo.png" alt="Dynamics Technology Systems" class="img-fluid"></figure>
-        <div class="brand-wordmark">
-            <strong>Dynamics Technology Systems</strong>
-        </div>
+       
     </a>
     <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
