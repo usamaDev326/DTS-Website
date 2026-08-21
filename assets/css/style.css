@@ -330,7 +330,7 @@ p {
 .banner-section .banner_wrapper .banner-image{
     position: absolute;
     right: -4px;
-    top: -160px;
+    /* top: -160px; */
     z-index: 1;
 }
 .banner-section .banner_wrapper .banner-image img{
@@ -402,7 +402,7 @@ p {
     bottom: 102px;
 }
 .service-section .service-box h4{
-    padding-right: 65px;
+    /* padding-right: 65px; */
 }
 .service-section .service-box p{
     margin-bottom: 10px;

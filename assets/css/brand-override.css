@@ -472,3 +472,164 @@
     display: flex;
     align-items: center;
 }
+
+/* ============================================================
+   UI fixes: card heights, oversized real photos, achievement
+   count, service-card navigation, hero CTA visibility.
+   The real photos dropped into assets/images/new/ have no
+   consistent aspect ratio and, unlike the original template's
+   tiny placeholder stubs, nothing in style.css/responsive.css
+   ever caps their width+height together at every breakpoint —
+   only `width` is set (and only below certain breakpoints), so
+   at ordinary desktop sizes the images render at their natural
+   pixel size: cards stretch to whatever height that image
+   happens to produce, and in the About Us section the oversized
+   photo spills over the section's text column entirely.
+   ============================================================ */
+
+/* Case study card thumbnails (homepage carousel + case-studies grid) —
+   fix every card in the section to the same height and crop the photo
+   to fill it, instead of letting the image's own aspect ratio dictate
+   the card's height. */
+.project-section .case-box .overlay-image,
+.projectpage-section .case-box .overlay-image {
+    height: 260px;
+    overflow: hidden;
+}
+.project-section .case-box .image img,
+.projectpage-section .case-box .image img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+/* "What We Offer" cards — cap the photo height so it can't blow the
+   card out, and keep all three cards the same height. */
+.offer-section .offer_boxcontent .upper_portion figure .article_img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+.offer-section .row.position-relative {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+.offer-section .offer_boxcontent {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.offer-section .offer_boxcontent .lower_portion_wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-section {
+    padding-top: 170px;
+    padding-bottom: 150px;
+}
+.about-section .about_wrapper .about-image1 {
+    top: -20px;
+    left: -20px;
+}
+.about-section .about_wrapper .about-image1 img {
+    width: 500px;
+    height: 500px;
+    object-fit: cover;
+}
+.about-section .about_wrapper .about-image2 {
+    top: 200px;
+    left: -60px;
+}
+.about-section .about_wrapper .about-image2 img {
+    width: 350px;
+    height: 350px;
+    object-fit: cover;
+}
+
+.aboutus-section .about_wrapper .aboutus-image1 img {
+    width: 380px;
+    height: 320px;
+    object-fit: cover;
+}
+.aboutus-section .about_wrapper .aboutus-image2 img {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+}
+
+/* Achievements — dropped from 4 circles (a hardcoded diamond-shaped
+   scatter of absolute-positioned offsets tuned for exactly 4 items) to
+   3 (index.html removed the "12+ Years of Excellence" card). Rather
+   than re-tune four magic-number offsets for three items, lay the
+   remaining circles out in a plain centered row so they're guaranteed
+   equal size and aligned regardless of count. */
+.achievement-section .achievement_wrapper .achievement-box {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    display: block;
+    margin: 0 auto;
+}
+/* Pre-existing template gap: unlike its sibling on the About page
+   (.aboutoffer-section .achievement_wrapper .offer-circleimage), this
+   decorative figure was never given position:absolute here, so it sat
+   harmlessly static while every achievement-box was itself absolute
+   (out of flow). Now that the boxes are in-flow (above), the figure's
+   static position makes it consume a flex slot in the row, pushing the
+   3rd box onto its own line. Take it out of flow like its sibling. */
+.achievement-section .achievement_wrapper .offer-circleimage {
+    position: absolute;
+    left: 0;
+    top: -86px;
+}
+
+/* Our Services cards — shrink the icon slot and padding so the four
+   cards take up noticeably less vertical space. */
+.service-section .service-box figure.svc-icon-fa i {
+    font-size: 30px;
+}
+.service-section .service_contentbox .service-box figure {
+    height: 72px;
+    width: 72px;
+    line-height: 72px;
+    margin-bottom: 14px;
+}
+.service-section .service_contentbox .service-box {
+    padding: 26px 24px 22px 26px;
+}
+.service-section .service-box h4 {
+    margin-bottom: 8px;
+}
+/* Whole card is now a link (index.html wraps each .service-box in an
+   <a>) instead of only the small arrow icon; keep the arrow's own look
+   since it's a <span> now, not an <a>, and stop the link inheriting a
+   pointer-unfriendly inline layout. */
+.service-section .service_contentbox .service-box {
+    display: block;
+}
+
+/* Hero CTA hidden below the fold on ordinary desktop heights — above
+   1440px wide, nothing in responsive.css trims style.css's base
+   202px/290px top/bottom banner padding (only ≤1440px gets a reduced
+   130px/165px-ish value), so on common 1440-1920px-wide monitors the
+   hero can run taller than the viewport and push the "Explore
+   Services" / "Contact Us" buttons out of the first screen. Apply the
+   same tighter spacing the ≤1440px breakpoint already uses correctly
+   to wider viewports too. */
+@media (min-width: 1441px) {
+    .navbar {
+        padding: 26px 0;
+    }
+    .banner-section {
+        padding-top: 120px;
+        padding-bottom: 180px;
+    }
+}
