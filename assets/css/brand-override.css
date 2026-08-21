@@ -432,7 +432,7 @@
         width: 17px;
     }
     .last_list .content {
-        padding-left: 48px;
+        padding-left: 20px;
         padding-top: 0;
     }
     .last_list .content p {
@@ -631,5 +631,42 @@
     .banner-section {
         padding-top: 120px;
         padding-bottom: 180px;
+    }
+}
+
+/* Header layout: logo left, nav menu centered, phone block right —
+   style.css instead clusters the logo and nav together on the left
+   (via a large padding-left on .navbar-nav) with the phone block
+   trailing after, so the nav sits off-center and the gap in front of
+   the phone block grows/shrinks oddly with viewport width. Moved
+   .last_list out of .navbar-collapse in the markup (it was already
+   excluded from the mobile toggle — hidden outright below 992px by
+   its own responsive.css rule — so this doesn't touch mobile behavior)
+   and give the logo and phone block equal flex-basis so the nav
+   between them is genuinely centered rather than just offset. */
+@media (min-width: 992px) {
+    .navbar {
+        display: flex;
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+    .navbar-brand {
+        flex: 1 1 0;
+    }
+    .navbar-collapse {
+        flex: 0 1 auto;
+        justify-content: center;
+    }
+    .navbar-nav {
+        padding-left: 0;
+    }
+    .navbar-nav li:last-child {
+        margin-left: 15px;
+    }
+    .last_list {
+        flex: 1 1 0;
+        display: flex;
+        justify-content: flex-end;
+        margin-left: 0;
     }
 }

@@ -214,7 +214,7 @@ p {
     transform: translateY(-5px);
 }
 .last_list .content{
-    padding-left: 75px;
+    padding-left: 20px;
     padding-top: 5px;
 }
 .last_list .content p{
@@ -362,7 +362,7 @@ p {
 }
 .banner-section .social-icons ul li .social-networks {
     font-size: 20px;
-    margin-top: 2px;
+    margin-top: 10px;
     color: var(--e-global-color-white);
     background: var(--e-global-color-very-dark-blue);
     border-radius: 100px;
@@ -1500,6 +1500,7 @@ p {
     height: 40px;
     line-height: 40px;
     transition: all 0.3s ease-in-out;
+    margin-right: 10px;
 }
 .footer-section .copyright .social-icons ul li .social-networks:hover {
     background: #1b1e38;
