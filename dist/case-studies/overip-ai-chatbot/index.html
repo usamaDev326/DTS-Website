@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OverIP Case Study — AI Chatbots | Dynamics Technology Systems</title>
+<meta name="description" content="An AI chatbot built with Python and Flask, using BERT language understanding and a Pinecone vector database.">
+<meta name="author" content="Dynamics Technology Systems">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dtspk.com/case-studies/overip-ai-chatbot/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dynamics Technology Systems">
+<meta property="og:title" content="OverIP Case Study — AI Chatbots | Dynamics Technology Systems">
+<meta property="og:description" content="An AI chatbot built with Python and Flask, using BERT language understanding and a Pinecone vector database.">
+<meta property="og:url" content="https://dtspk.com/case-studies/overip-ai-chatbot/">
+<meta property="og:image" content="https://dtspk.com/images/over-IP_150x150.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/styles.css">
+<link rel="icon" href="../../images/logo.png" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"AI Chatbot for OverIP","description":"An AI chatbot built with Python and Flask, using BERT language understanding and a Pinecone vector database.","about":"OverIP","keywords":"Python, Flask, BERT, Pinecone, Technology","author":{"@type":"Organization","name":"Dynamics Technology Systems","url":"https://dtspk.com"},"publisher":{"@type":"Organization","name":"Dynamics Technology Systems","logo":{"@type":"ImageObject","url":"https://dtspk.com/images/logo.png"}},"mainEntityOfPage":"https://dtspk.com/case-studies/overip-ai-chatbot/","image":"https://dtspk.com/images/over-IP_150x150.jpg"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://dtspk.com/"},{"@type":"ListItem","position":2,"name":"Case Studies","item":"https://dtspk.com/case-studies/"},{"@type":"ListItem","position":3,"name":"OverIP","item":"https://dtspk.com/case-studies/overip-ai-chatbot/"}]}</script>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="aurora" id="aurora"></div>
+<div class="stars" id="stars"></div>
+<div class="mesh-bg"></div>
+
+<nav id="nav">
+  <a href="../../" class="n-logo" aria-label="Dynamics Technology Systems — Home">
+    <div class="n-logo-wrap">
+      <img src="../../images/logo.png" alt="DTS" width="36" height="36">
+      <div class="n-logo-text">
+        <span class="n-logo-main">Dynamics Technology Systems</span>
+        <span class="n-logo-sub">IT &amp; Software Solutions</span>
+      </div>
+    </div>
+  </a>
+
+  <ul class="n-links">
+    <li><a href="../../#home" data-section="home">Home</a></li>
+    <li><a href="../../#about" data-section="about">About</a></li>
+    <li class="n-drop">
+      <a href="../../#services" data-section="services" aria-haspopup="true">Services</a>
+      <ul class="n-sub">
+        <li><a href="../../services/it-infrastructure/"><span class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>IT Infrastructure</a></li>
+        <li><a href="../../services/web-development/"><span class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg></span>Web Development</a></li>
+        <li><a href="../../services/software-development/"><span class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>Software Development</a></li>
+        <li><a href="../../services/mobile-app-development/"><span class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="currentColor"/></svg></span>Mobile Apps</a></li>
+        <li><a href="../../services/time-attendance/"><span class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>Time & Attendance</a></li>
+        <li><a href="../../services/ai-chatbots/"><span class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M12 2a3 3 0 013 3v6H9V5a3 3 0 013-3z"/><circle cx="9" cy="16" r="1" fill="currentColor"/><circle cx="15" cy="16" r="1" fill="currentColor"/></svg></span>AI Chatbots</a></li>
+      </ul>
+    </li>
+    <li><a href="../../case-studies/" data-section="case-studies" class="active">Case Studies</a></li>
+    <li><a href="../../#clients" data-section="clients">Clients</a></li>
+    <li><a href="../../#team" data-section="team">Team</a></li>
+    <li><a href="../../contact/">Contact</a></li>
+  </ul>
+
+  <div class="n-actions">
+    <a href="../../contact/" class="n-btn fill">Get a Quote</a>
+  </div>
+
+  <button class="n-burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobMenu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <a href="../../#home">Home</a>
+  <a href="../../#about">About Us</a>
+  <div class="mob-group">
+    <a href="../../#services">Services</a>
+    <a href="../../services/it-infrastructure/" class="mob-sub">IT Infrastructure</a>
+    <a href="../../services/web-development/" class="mob-sub">Web Development</a>
+    <a href="../../services/software-development/" class="mob-sub">Software Development</a>
+    <a href="../../services/mobile-app-development/" class="mob-sub">Mobile Apps</a>
+    <a href="../../services/time-attendance/" class="mob-sub">Time & Attendance</a>
+    <a href="../../services/ai-chatbots/" class="mob-sub">AI Chatbots</a>
+  </div>
+  <a href="../../case-studies/">Case Studies</a>
+  <a href="../../#clients">Clients</a>
+  <a href="../../#team">Team</a>
+  <a href="../../contact/">Contact Us</a>
+</div>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../../">Home</a><span class="bc-sep">/</span><a href="../../case-studies/">Case Studies</a><span class="bc-sep">/</span><span aria-current="page">OverIP</span></nav>
+    <div class="csd-hero">
+      <div>
+        <div class="tag">Case Study · Technology</div>
+        <h1>AI Chatbot for OverIP</h1>
+        <p class="lead">An AI chatbot built with Python and Flask, using BERT language understanding and a Pinecone vector database.</p>
+      </div>
+      <div class="csd-logo"><img src="../../images/over-IP_150x150.jpg" alt="OverIP logo" loading="lazy"></div>
+    </div>
+    <dl class="csd-meta">
+      <div><dt>Client</dt><dd>OverIP</dd></div>
+      <div><dt>Industry</dt><dd>Technology</dd></div>
+      <div><dt>Services</dt><dd><a href="../../services/ai-chatbots/">AI Chatbots</a></dd></div>
+      <div><dt>Platforms</dt><dd>Web</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section>
+  <div class="wrap pad-top">
+    <div class="csd-grid">
+      <article class="csd-body">
+        <div class="csd-block rv">
+          <h2>Overview</h2>
+          <p>OverIP engaged DTS to develop an AI chatbot that understands natural-language questions and responds with relevant answers.</p>
+        </div>
+        <div class="csd-block rv">
+          <h2>The Challenge</h2>
+          <p>Keyword matching alone can’t understand how real people ask questions — the bot needed to understand meaning and find the most relevant information.</p>
+        </div>
+        <div class="csd-block rv">
+          <h2>Our Solution</h2>
+          <p>DTS developed the chatbot in Python with a Flask API, using BERT for natural-language understanding and Pinecone as a vector database for semantic search.</p>
+        </div>
+        <div class="csd-block rv">
+          <h2>Key Features</h2>
+          <ul class="check-list">
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Natural-language understanding with BERT</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Semantic search with a Pinecone vector database</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="2.2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Flask-based API for easy integration</span></li>
+          </ul>
+        </div>
+      </article>
+      <aside class="csd-side">
+        <div class="side-card rv">
+          <h3>Technology Stack</h3>
+          <div class="tech-list left"><span class="tech">Python</span><span class="tech">Flask</span><span class="tech">BERT</span><span class="tech">Pinecone</span></div>
+        </div>
+        <div class="side-card rv">
+          <h3>What We Delivered</h3>
+          <ul class="tc-list"><li>AI chatbot</li><li>Chatbot API</li></ul>
+        </div>
+        <div class="side-card side-cta rv">
+          <h3>Need something similar?</h3>
+          <p>Let's talk about your project.</p>
+          <a href="#contact" class="btn-p">Get a Quote <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="csd-nav" aria-label="More case studies">
+      <a href="../../case-studies/textile-institute-of-pakistan-web-mobile/" class="csd-nav-item"><span>← Previous</span>Textile Institute of Pakistan</a>
+      <a href="../../case-studies/" class="csd-nav-all">All Case Studies</a>
+      <a href="../../case-studies/nexgen-technologies-attendance-app/" class="csd-nav-item right"><span>Next →</span>NexGen Technologies LLC</a>
+    </nav>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section>
+  <div class="wrap pad">
+    <div class="sec-head rv">
+      <div class="tag">More Work</div>
+      <h2>Related <em>case studies</em></h2>
+    </div>
+    <div class="cs-grid">
+      <a class="cs-card rv" href="../../case-studies/master-changan-motors-mobile-app/" data-services="mobile-app-development software-development">
+        <div class="cs-card-top">
+          <div class="cs-logo"><img src="../../images/changan_150x150.webp" alt="Master Changan Motors Ltd. logo" loading="lazy"></div>
+          <div>
+            <div class="cs-client">Master Changan Motors Ltd.</div>
+            <div class="cs-industry">Automotive</div>
+          </div>
+        </div>
+        <h3>Customer Mobile App &amp; Admin Portal for Master Changan Motors</h3>
+        <p>An iOS &amp; Android app with an admin CMS that connects Changan vehicle owners to service bookings, parts, dealers and offers.</p>
+        <div class="chips"><span class="chip">Mobile Apps</span><span class="chip">Software Development</span></div>
+        <span class="s-link">Read Case Study <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <a class="cs-card rv d1" href="../../case-studies/maa-international-digital-platform/" data-services="mobile-app-development web-development software-development">
+        <div class="cs-card-top">
+          <div class="cs-logo"><img src="../../images/maanew.png" alt="MAA International logo" loading="lazy"></div>
+          <div>
+            <div class="cs-client">MAA International</div>
+            <div class="cs-industry">Humanitarian / Non-Profit</div>
+          </div>
+        </div>
+        <h3>Mobile Apps, Website &amp; Microsoft Platform for MAA International</h3>
+        <p>Companion and Meals of Mercy mobile apps, a Kentico website, CRM on Microsoft Power Platform and Power BI analytics — with ongoing development and support.</p>
+        <div class="chips"><span class="chip">Mobile Apps</span><span class="chip">Web Development</span><span class="chip">Software Development</span></div>
+        <span class="s-link">Read Case Study <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+      <a class="cs-card rv d2" href="../../case-studies/mazaya-holding-sharepoint-procurement/" data-services="software-development">
+        <div class="cs-card-top">
+          <div class="cs-logo"><img src="../../images/mazayaholding.png" alt="Mazaya Holding logo" loading="lazy"></div>
+          <div>
+            <div class="cs-client">Mazaya Holding</div>
+            <div class="cs-industry">Real Estate &amp; Investment</div>
+          </div>
+        </div>
+        <h3>Procurement, Intranet &amp; Document Management on Microsoft SharePoint</h3>
+        <p>A SharePoint Online procurement system, company intranet, document center and building-maintenance app automated with Power Apps and Power Automate.</p>
+        <div class="chips"><span class="chip">Software Development</span></div>
+        <span class="s-link">Read Case Study <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="contact" class="contact-sec">
+  <div class="wrap pad">
+    <div class="contact-head rv">
+      <div class="tag tag-c">Contact</div>
+      <h2>Let's <em>Work Together</em></h2>
+      <p class="body-text" style="margin:14px auto 0">Have a project in mind? Reach out and the <span class="dts-highlight">Dynamics Technology Systems</span> team will respond within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="rv">
+        <h3 class="ci-title">Get In Touch</h3>
+        <p class="ci-intro">We'd love to discuss how <span class="dts-highlight">DTS</span> can transform your business with the latest technology solutions.</p>
+        <div class="ci-list">
+          <div class="ci">
+            <div class="ci-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.7" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="ci-body"><div class="cil">Office</div><div class="civ">C-222, 1st Floor, Block 6,<br>Gulshan-e-Iqbal, Karachi, Sindh, Pakistan</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg></div>
+            <div class="ci-body"><div class="cil">Phone / WhatsApp</div><div class="civ"><a href="tel:+923333123428">+92-333-3123428</a></div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></svg></div>
+            <div class="ci-body"><div class="cil">Email</div><div class="civ"><a href="mailto:info@dtspk.com">info@dtspk.com</a></div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.7" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <div class="ci-body"><div class="cil">PSEB Registration</div><div class="civ">Z-25-6968/22</div></div>
+          </div>
+        </div>
+        <div class="soc">
+          <a href="https://www.facebook.com/DynamicsTechnologySystems" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>Facebook</a>
+          <a href="https://www.linkedin.com/company/dynamics-technology-systems/" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+        </div>
+      </div>
+      <div class="rv d2">
+        <form class="c-form js-form" action="/send-mail.php" method="POST" novalidate>
+      <h4>Send a Message</h4>
+      <input type="hidden" name="page" value="Case Study: OverIP">
+      <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="frow">
+        <div class="fg"><label for="f14-n">Name *</label><input id="f14-n" name="name" type="text" placeholder="Your full name" autocomplete="name" required></div>
+        <div class="fg"><label for="f14-e">Email *</label><input id="f14-e" name="email" type="email" placeholder="your@email.com" autocomplete="email" required></div>
+      </div>
+      <div class="frow">
+        <div class="fg"><label for="f14-c">Company</label><input id="f14-c" name="company" type="text" placeholder="Your company name" autocomplete="organization"></div>
+        <div class="fg"><label for="f14-p">Phone</label><input id="f14-p" name="phone" type="tel" placeholder="Your phone number" autocomplete="tel"></div>
+      </div>
+      <div class="fg">
+        <label for="f14-s">Service Interested In</label>
+        <select id="f14-s" name="service">
+          <option value="">Select a service...</option>
+          <option>IT Infrastructure Design</option>
+          <option>Web Design & Development</option>
+          <option>Software Development</option>
+          <option>Mobile App Development</option>
+          <option>Time & Attendance Solutions</option>
+          <option selected>AI Chatbot Development</option>
+          <option>Other / Not Sure</option>
+        </select>
+      </div>
+      <div class="fg"><label for="f14-m">Message *</label><textarea id="f14-m" name="message" placeholder="Tell us about your project..." required></textarea></div>
+      <button class="f-submit" type="submit">Send Message →</button>
+      <p class="f-note">We respond within 24 hours · No spam, ever.</p>
+    </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <div class="ft-logo">
+          <img src="../../images/logo.png" alt="Dynamics Technology Systems" width="30" height="30">
+          <div class="ft-logo-name">Dynamics Technology Systems</div>
+        </div>
+        <p>Innovative IT company in Pakistan, serving businesses with cutting-edge technology solutions since 2013.</p>
+        <div class="ft-badges">
+          <div class="ft-pseb"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><strong>PSEB Registered</strong> · Z-25-6968/22</div>
+          <a href="../../docs/DTS-Profile.pdf" target="_blank" rel="noopener" class="ft-profile"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Company Profile (PDF)</a>
+        </div>
+      </div>
+      <div class="ft-col">
+        <h5>Services</h5>
+        <ul>
+          <li><a href="../../services/it-infrastructure/">IT Infrastructure</a></li>
+          <li><a href="../../services/web-development/">Web Development</a></li>
+          <li><a href="../../services/software-development/">Software Development</a></li>
+          <li><a href="../../services/mobile-app-development/">Mobile Apps</a></li>
+          <li><a href="../../services/time-attendance/">Time & Attendance</a></li>
+          <li><a href="../../services/ai-chatbots/">AI Chatbots</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="../../#about">About DTS</a></li>
+          <li><a href="../../case-studies/">Case Studies</a></li>
+          <li><a href="../../#clients">Our Clients</a></li>
+          <li><a href="../../#team">Our Team</a></li>
+          <li><a href="../../contact/">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Get In Touch</h5>
+        <ul class="ft-contact">
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.7" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span>C-222, 1st Floor, Block 6,<br>Gulshan-e-Iqbal, Karachi</span></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.7" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg><a href="tel:+923333123428">+92-333-3123428</a></li>
+          <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></svg><a href="mailto:info@dtspk.com">info@dtspk.com</a></li>
+        </ul>
+        <div class="ft-social">
+          <a href="https://www.facebook.com/DynamicsTechnologySystems" target="_blank" rel="noopener" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="https://www.linkedin.com/company/dynamics-technology-systems/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <div class="ft-copy">© 2026 <span>Dynamics Technology Systems</span>. All rights reserved.</div>
+      <div class="ft-mini">
+        <a href="../../privacy-policy/">Privacy Policy</a>
+        <a href="../../terms-of-service/">Terms of Service</a>
+        <a href="../../contact/">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="../../contact/" class="float"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Get a Quote</a>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="tt" id="toast-t"></div>
+  <div id="toast-b"></div>
+</div>
+
+<script src="../../js/script.js"></script>
+</body>
+</html>
