@@ -10,7 +10,7 @@ let formCount = 0;
 
 // Contact form. `source` is sent with the message so you know which page the lead came from.
 // A `service` that isn't one of the six (e.g. a product demo) is added as an extra, pre-selected option.
-function contactForm({ source, service = '', compact = false, title = 'Send a Message', submit = 'Send Message →', placeholder = 'Tell us about your project...' }) {
+function contactForm({ source, service = '', compact = false, title = 'Send a Message', submit = 'Send Message', placeholder = 'Tell us about your project...' }) {
   const titles = [...services.map(s => s.title), ...products.map(p => `${p.name} demo`)];
   if (service && !titles.includes(service)) titles.push(service);
   const options = titles
@@ -40,7 +40,7 @@ function contactForm({ source, service = '', compact = false, title = 'Send a Me
         </select>
       </div>
       <div class="fg"><label for="${id('m')}">Message *</label><textarea id="${id('m')}" name="message" placeholder="${esc(placeholder)}" required></textarea></div>
-      <button class="f-submit" type="submit">${submit}</button>
+      <button class="f-submit" type="submit">${submit}${icons.arrow()}</button>
       <p class="f-note">We respond within 24 hours · No spam, ever.</p>
     </form>`;
 }

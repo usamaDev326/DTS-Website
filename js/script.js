@@ -1,30 +1,6 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-/* ---------- Custom cursor (desktop pointers only) ---------- */
-const cursor = $('#cursor');
-const ring = $('#cursorRing');
-if (cursor && ring && matchMedia('(pointer:fine)').matches) {
-  document.body.classList.add('has-cursor');
-  let mx = -100, my = -100, rx = -100, ry = -100;
-  document.addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
-    cursor.style.left = mx + 'px'; cursor.style.top = my + 'px';
-  });
-  (function animRing() {
-    rx += (mx - rx) * .11; ry += (my - ry) * .11;
-    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-    requestAnimationFrame(animRing);
-  })();
-  document.addEventListener('mouseover', e => {
-    const hot = e.target.closest('a,button,select,.s-card,.cs-card,.mv,.cl-chip');
-    cursor.style.transform = hot ? 'translate(-50%,-50%) scale(2.8)' : 'translate(-50%,-50%) scale(1)';
-    cursor.style.opacity = hot ? '.35' : '1';
-    ring.style.width = ring.style.height = hot ? '56px' : '36px';
-    ring.style.borderColor = hot ? 'rgba(56,189,248,.5)' : 'rgba(56,189,248,.3)';
-  });
-}
-
 /* ---------- Background: aurora lines + stars ---------- */
 const aurora = $('#aurora');
 if (aurora) {
@@ -186,7 +162,7 @@ $$('.js-form').forEach(form => {
       return;
     }
 
-    const label = btn.textContent;
+    const label = btn.innerHTML;
     btn.disabled = true;
     btn.textContent = 'Sending…';
     try {
@@ -208,7 +184,7 @@ $$('.js-form').forEach(form => {
       showToast('Error', 'Could not send. Check your connection.', 'var(--amber)');
     } finally {
       btn.disabled = false;
-      btn.textContent = label;
+      btn.innerHTML = label;
     }
   });
 });

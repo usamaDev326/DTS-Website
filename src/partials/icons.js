@@ -4,6 +4,7 @@ const svg = (size, stroke, inner, sw = 1.8) =>
 
 module.exports = {
   arrow: (s = 14) => svg(s, 'currentColor', '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>', 2.5),
+  arrowLeft: (s = 14) => svg(s, 'currentColor', '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>', 2.5),
   download: (s = 13) => svg(s, 'currentColor', '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>', 2),
   pin: (s = 17, c = '#38bdf8') => svg(s, c, '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>', 1.7),
   mail: (s = 17, c = '#38bdf8') => svg(s, c, '<rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/>', 1.7),
