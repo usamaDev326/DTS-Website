@@ -984,3 +984,91 @@ footer{
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
   .rv{opacity:1;transform:none}
 }
+
+/* =========================================================
+   Header additions: Request a Demo button, product links
+   ========================================================= */
+.n-btn{display:inline-flex;align-items:center;justify-content:center}
+.n-btn.ghost{background:transparent;color:var(--text);border:1px solid rgba(45,212,191,.4);padding:8px 18px}
+.n-btn.ghost:hover{color:var(--teal);border-color:var(--teal);background:rgba(45,212,191,.06)}
+.n-sub-label{
+  margin:6px 6px 2px;padding:10px 8px 4px;border-top:1px solid var(--line);
+  font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+}
+.n-sub .si img{width:16px;height:16px}
+.n-sub-badge{
+  margin-left:auto;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;
+  color:var(--teal);border:1px solid rgba(45,212,191,.3);border-radius:6px;padding:1px 6px;
+}
+.mob-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mob-menu .mob-acts a{border-bottom:none;padding:12px 10px;font-size:.88rem;text-align:center}
+.mob-menu .mob-acts .n-btn.fill{color:#050811}
+.mob-menu .mob-acts .n-btn.ghost{color:var(--text)}
+@media(max-width:1240px) and (min-width:1061px){
+  #nav{padding:0 28px;gap:16px}
+  .n-links a{padding:8px 9px;font-size:.84rem}
+  .n-btn{padding:9px 14px}
+  .n-btn.ghost{padding:8px 13px}
+}
+@media(max-width:400px){.mob-acts{grid-template-columns:1fr}}
+
+/* =========================================================
+   eQualitySphere product page (overview block = .eqs)
+   ========================================================= */
+.eqs-page{padding:calc(var(--nav) + 32px) 0 0}
+.eqs-page .breadcrumbs{margin-bottom:20px}
+.eqs-page .eqs{font-family:'Inter',sans-serif;font-size:1rem;border:1px solid rgba(56,189,248,.14);box-shadow:0 40px 100px rgba(0,0,0,.45);overflow:visible}
+.eqs-page .eqs .eqs-hero{border-radius:16px 16px 0 0}
+.eqs-page .eqs h1,.eqs-page .eqs h2,.eqs-page .eqs h3{font-family:var(--font-head);letter-spacing:-.02em}
+.eqs-page .eqs .eqs-h1{letter-spacing:-.03em}
+.eqs-page .eqs .eqs-h1 span:last-child{background:linear-gradient(120deg,var(--sky) 10%,var(--teal) 90%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.eqs-page .eqs .eqs-kick{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase}
+.eqs-cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:26px}
+/* Sticky tab bar sits under the fixed site header instead of behind it */
+.eqs-page .eqs .eqs-tabs{top:var(--nav)}
+.eqs-page .eqs .eqs-tabwrap{border-radius:0 0 16px 16px}
+.eqs-page .eqs .eqs-mp{gap:28px}
+.eqs-page .eqs .eqs-shot img{width:100%}
+body.has-cursor .eqs-page .eqs label{cursor:none}
+.eqs-demo{margin-top:40px;border-top:1px solid var(--line)}
+
+@media(max-width:900px){
+  .eqs-page .eqs .eqs-mp{grid-template-columns:1fr;gap:20px}
+  .eqs-page .eqs .eqs-mtxt h3{font-size:1.35rem}
+}
+@media(max-width:768px){
+  .eqs-page{padding-top:calc(var(--nav) + 20px)}
+  .eqs-page .wrap{padding:0 12px}
+  .eqs-page .breadcrumbs{padding:0 8px}
+  .eqs-page .eqs{font-size:.95rem;border-radius:14px}
+  .eqs-page .eqs .eqs-hero{padding:32px 18px 28px}
+  .eqs-page .eqs .eqs-logo{margin-bottom:24px}
+  .eqs-page .eqs .eqs-lead{font-size:.98rem}
+  .eqs-page .eqs .eqs-stats{gap:12px;margin-top:26px}
+  .eqs-page .eqs .eqs-stats div{padding:16px}
+  .eqs-page .eqs .eqs-stats b{font-size:1.7rem}
+  .eqs-page .eqs .eqs-tabwrap{padding:0 14px 30px}
+  /* Tabs and the module list scroll sideways in one row instead of stacking into tall blocks */
+  .eqs-page .eqs .eqs-tabs,.eqs-page .eqs .eqs-mlist{
+    flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;
+    margin-left:-14px;margin-right:-14px;padding-left:14px;padding-right:14px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .eqs-page .eqs .eqs-tabs::-webkit-scrollbar,.eqs-page .eqs .eqs-mlist::-webkit-scrollbar{display:none}
+  .eqs-page .eqs .eqs-tabs{padding-top:14px;padding-bottom:14px}
+  .eqs-page .eqs .eqs-tabs label,.eqs-page .eqs .eqs-mlist label{flex-shrink:0;white-space:nowrap;font-size:.88rem;padding:7px 14px}
+  .eqs-page .eqs .eqs-mlist{margin-top:16px;margin-bottom:18px}
+  .eqs-page .eqs .eqs-grid{grid-template-columns:1fr;gap:12px;margin-top:20px}
+  .eqs-page .eqs .eqs-card{padding:18px}
+  .eqs-page .eqs .eqs-big{margin-top:18px}
+  .eqs-page .eqs figcaption{font-size:.8rem;padding:8px 12px}
+  .eqs-page .eqs th,.eqs-page .eqs td{padding:11px 12px;font-size:.88rem}
+  .eqs-cta a{flex:1 1 200px;justify-content:center}
+  .eqs-demo{margin-top:24px}
+}
+@media(max-width:640px){
+  .eqs-page .eqs .eqs-stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:360px){
+  .eqs-page .eqs .eqs-stats{grid-template-columns:1fr}
+}

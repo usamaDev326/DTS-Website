@@ -19,6 +19,7 @@ Run `npm run build` again after every change. Don't edit files inside `dist/`, b
 | Phone, email, address, PSEB no., social links | `src/data/site.js` |
 | The 6 services (menu, footer, home cards, service pages) | `src/data/services.js` |
 | Case studies | `src/data/case-studies.js` |
+| eQualitySphere product page (`/services/equalitysphere/`) | content: `equalitysphere/equalitysphere-overview.html` + `equalitysphere/images/`; page wrapper + demo form: `src/pages/equalitysphere.js`; menu entry: `src/data/products.js` |
 | Header / menu | `src/partials/header.js` |
 | Footer | `src/partials/footer.js` |
 | Contact section + forms | `src/partials/contact.js` |

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="eQualitySphere">
+<title>eQualitySphere</title>
+<!--
+  THE PRODUCT MARK: the one file to swap when the owner chooses a logo (now: Concept 1, Four-Eyes Pair,
+  docs/improvement-2026-11/branding/logo-concepts/01-four-eyes-pair/mark.svg).
+  Used inline by src/kit/product-mark.tsx (colours from the theme tokens through - -eqs-ring / - -eqs-lens) and as the
+  favicon by index.html (no page styles there: the fallbacks below are the light and dark tokens of the concept).
+  Rules for a replacement: viewBox 0 0 32 32, classes eqs-ring / eqs-lens for the two colours, no script, no external
+  references, no fonts.
+-->
+<style>
+.eqs-ring{fill:none;stroke:var(--eqs-ring,#9DB1F5);stroke-width:3}
+.eqs-lens{fill:var(--eqs-lens,#3DD6C3)}
+@media (prefers-color-scheme:dark){.eqs-ring{stroke:var(--eqs-ring,#9DB1F5)}.eqs-lens{fill:var(--eqs-lens,#3DD6C3)}}
+</style>
+<path class="eqs-lens" d="M16 8.79A8.5 8.5 0 0 1 16 23.21A8.5 8.5 0 0 1 16 8.79Z"/>
+<circle class="eqs-ring" cx="11.5" cy="16" r="8.5"/>
+<circle class="eqs-ring" cx="20.5" cy="16" r="8.5"/>
+</svg>
