@@ -13,7 +13,7 @@ module.exports = function home(ctx) {
   const years = `${year - site.founded - 1}+`; // conservative "12+" style figure
   const featured = caseStudies.filter(c => c.featured).slice(0, 3);
   const H = "font-family='Plus Jakarta Sans,sans-serif'";
-  const M = "font-family='JetBrains Mono,monospace'";
+  const M = "font-family='Inter,sans-serif'";
 
   const body = `<section id="home">
   <div class="wrap">
@@ -217,7 +217,7 @@ module.exports = function home(ctx) {
   <div class="wrap pad-sm">
     <div class="cl-head rv">
       <div class="tag tag-c">Trusted By</div>
-      <h2>Clients Who <em>Trust</em> <span class="dts-highlight">DTS</span></h2>
+      <h2>Clients Who <em>Trust</em> DTS</h2>
       <p class="body-text" style="margin:14px auto 0">From national enterprises to international organizations — our clients rely on us to deliver.</p>
     </div>
   </div>
