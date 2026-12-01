@@ -17,7 +17,6 @@ module.exports = function contactPage(ctx) {
 
   const body = `<section class="page-hero">
   <div class="wrap">
-    ${bc.html}
     <div class="tag">Contact Us</div>
     <h1>Let's build something <em>great together</em></h1>
     <p class="lead">Tell us about your project, ask a question or request a quote — the ${site.name} team responds within 24 hours.</p>

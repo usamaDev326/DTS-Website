@@ -22,7 +22,6 @@ module.exports = function servicePage(ctx, s) {
 
   const body = `<section class="page-hero svc-hero">
   <div class="wrap">
-    ${bc.html}
     <div class="svc-hero-grid">
       <div class="svc-hero-text">
         <div class="svc-hero-icon">${s.icon(s.color).replace(/width="20" height="20"/, 'width="26" height="26"')}</div>

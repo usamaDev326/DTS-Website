@@ -14,7 +14,6 @@ function listPage(ctx) {
 
   const body = `<section class="page-hero">
   <div class="wrap">
-    ${bc.html}
     <div class="tag">Case Studies</div>
     <h1>Our work, <em>in detail</em></h1>
     <p class="lead">Selected projects from ${caseStudies.length} engagements across automotive, humanitarian, real estate, education and technology — designed, built and supported by ${site.name}.</p>
@@ -75,7 +74,6 @@ function detailPage(ctx, cs) {
 
   const body = `<section class="page-hero">
   <div class="wrap">
-    ${bc.html}
     <div class="csd-hero">
       <div>
         <div class="tag">Case Study · ${esc(cs.industry)}</div>
@@ -134,9 +132,9 @@ function detailPage(ctx, cs) {
     </div>
 
     <nav class="csd-nav" aria-label="More case studies">
-      <a href="${href(ctx, `case-studies/${prev.slug}/`)}" class="csd-nav-item"><span>← Previous</span>${esc(prev.client)}</a>
+      <a href="${href(ctx, `case-studies/${prev.slug}/`)}" class="csd-nav-item"><span>${icons.arrowLeft(12)}Previous</span>${esc(prev.client)}</a>
       <a href="${href(ctx, 'case-studies/')}" class="csd-nav-all">All Case Studies</a>
-      <a href="${href(ctx, `case-studies/${next.slug}/`)}" class="csd-nav-item right"><span>Next →</span>${esc(next.client)}</a>
+      <a href="${href(ctx, `case-studies/${next.slug}/`)}" class="csd-nav-item right"><span>Next${icons.arrow(12)}</span>${esc(next.client)}</a>
     </nav>
   </div>
 </section>

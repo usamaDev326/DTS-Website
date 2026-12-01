@@ -11,7 +11,6 @@ function legalPage(ctx, { title, path, description, intro, sections }) {
   const toc = sections.map(([h], i) => `<li><a href="#s${i + 1}">${h}</a></li>`).join('');
   const body = `<section class="page-hero">
   <div class="wrap">
-    ${bc.html}
     <div class="tag">Legal</div>
     <h1>${title}</h1>
     <p class="lead">${intro}</p>
