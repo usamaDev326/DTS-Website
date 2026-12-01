@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dynamics Technology Systems — IT & Software Solutions Pakistan</title>
+<meta name="description" content="Dynamics Technology Systems (DTS) — Pakistan's trusted IT company since 2013. Custom web development, software, mobile apps, AI chatbots, and IT infrastructure. PSEB Registered.">
+<meta name="keywords" content="IT company Pakistan, software development Karachi, web development Pakistan, mobile apps, AI chatbot, IT infrastructure, PSEB registered, DTS Pakistan">
+<meta name="author" content="Dynamics Technology Systems">
+<meta property="og:title" content="Dynamics Technology Systems — IT & Software Solutions">
+<meta property="og:description" content="Pakistan's trusted IT partner since 2013. Custom software, web, mobile & AI solutions.">
+<meta property="og:image" content="https://dtspk.com/images/logo.png">
+<meta property="og:url" content="https://dtspk.com">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://dtspk.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="aurora" id="aurora"></div>
+<div class="stars" id="stars"></div>
+<div class="mesh-bg"></div>
+
+<nav id="nav">
+  <a href="#home" class="n-logo" id="navLogo">
+    <div class="n-logo-wrap">
+  <img src="images/logo.png" alt="DTS" id="navLogoImg" style="height:36px;width:auto;flex-shrink:0">
+  <div class="n-logo-text">
+    <span class="n-logo-main">Dynamics Technology Systems</span>
+    <span class="n-logo-sub">IT Infrastructure</span>
+  </div>
+</div>
+  </a>
+
+  <ul class="n-links">
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#clients">Clients</a></li>
+    <li><a href="#team">Team</a></li>
+    <li class="n-drop">
+      <a href="#">Solutions</a>
+      <ul class="n-sub">
+        <li><a href="#" onclick="openM('it');return false"><span class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>IT Infrastructure</a></li>
+        <li><a href="#" onclick="openM('web');return false"><span class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20"/></svg></span>Web Development</a></li>
+        <li><a href="#" onclick="openM('sw');return false"><span class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>Software Development</a></li>
+        <li><a href="#" onclick="openM('mob');return false"><span class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1"/></svg></span>Mobile Apps</a></li>
+        <li><a href="#" onclick="openM('att');return false"><span class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>Time & Attendance</a></li>
+        <li><a href="#" onclick="openM('bot');return false"><span class="si"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M12 2a3 3 0 013 3v6H9V5a3 3 0 013-3z"/></svg></span>AI Chatbots</a></li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="n-actions">
+    <a href="docs/DTS-Profile.pdf" target="_blank" class="n-btn ghost">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline;vertical-align:middle;margin-right:5px"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Profile
+    </a>
+    <a href="#contact" class="n-btn fill">Get a Quote</a>
+  </div>
+
+  <div class="n-burger" id="burger" onclick="toggleMob()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mob-menu" id="mobMenu">
+  <a href="#home" onclick="closeMob()">Home</a>
+  <a href="#about" onclick="closeMob()">About Us</a>
+  <a href="#services" onclick="closeMob()">Services</a>
+  <a href="#clients" onclick="closeMob()">Clients</a>
+  <a href="#team" onclick="closeMob()">Team</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="docs/DTS-Profile.pdf" target="_blank">Download Company Profile</a>
+</div>
+
+<section id="home" style="position:relative;z-index:1">
+  <div class="wrap">
+    <div class="hero-wrap">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="hero-dot"></span>
+          Pakistan's Leading IT Partner · Est. 2013
+        </div>
+        <h1 class="hero-h">
+          Technology That<br>
+          <span class="accent-word">Moves Business</span>
+          Forward
+        </h1>
+        <p class="hero-sub">
+          <span class="dts-highlight">Dynamics Technology Systems</span> delivers precision-crafted software, web solutions, mobile apps, AI chatbots, and IT infrastructure — built with 12+ years of deep technical expertise and a PSEB-registered reputation you can trust.
+        </p>
+        <div class="hero-acts">
+          <a href="#services" class="btn-p">Explore Services
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a href="#contact" class="btn-s">Talk to Us</a>
+        </div>
+        <div class="pseb-chip">
+  <img src="images/pseb.png" alt="PSEB" style="height:18px;width:auto;vertical-align:middle;margin-right:6px">
+  PSEB Registered &nbsp;·&nbsp; <strong>Reg No: Z-25-6968/22</strong>
+</div>
+        <div class="hero-meta">
+          <div>
+            <div class="hm-num">12+</div>
+            <div class="hm-lab">Years of Excellence</div>
+          </div>
+          <div>
+            <div class="hm-num">200+</div>
+            <div class="hm-lab">Projects Delivered</div>
+          </div>
+          <div>
+            <div class="hm-num">20+</div>
+            <div class="hm-lab">Global Clients</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="orbital-scene">
+          <div class="orbit orbit-1"></div>
+          <div class="orbit orbit-2"></div>
+          <div class="orbit orbit-3"></div>
+
+          <div class="orbit orbit-1" style="border:none">
+            <div class="orbit-node on1-a">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20"/></svg>
+            </div>
+            <div class="orbit-node on1-b">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+          </div>
+          <div class="orbit orbit-2" style="border:none">
+            <div class="orbit-node on2-a">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M12 2a3 3 0 013 3v6H9V5a3 3 0 013-3z"/></svg>
+            </div>
+            <div class="orbit-node on2-b">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="#a78bfa"/></svg>
+            </div>
+            <div class="orbit-node on2-c">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+          </div>
+
+          <div class="orb-center">
+            <img src="images/logo.png" alt="DTS" id="orbLogo">
+          </div>
+
+          <div class="hero-card hcard-1">
+            <div class="hc-top">Founded</div>
+            <div class="hc-val">2013</div>
+            <div class="hc-label">Karachi, Pakistan</div>
+          </div>
+          <div class="hero-card hcard-2">
+            <div class="hc-top">Projects</div>
+            <div class="hc-val">200+</div>
+            <div class="hc-label">Successfully Delivered</div>
+          </div>
+          <div class="hero-card hcard-3">
+            <div class="hc-top">PSEB</div>
+            <div class="hc-val" style="color:#2dd4bf;font-size:1rem;margin-top:4px;font-family:'Inter',sans-serif">Registered</div>
+            <div class="hc-label">Z-25-6968/22</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <em>WEB DEVELOPMENT</em> · MOBILE APPS · <em>SOFTWARE SOLUTIONS</em> · IT INFRASTRUCTURE · <em>AI CHATBOTS</em> · TIME & ATTENDANCE · <em>PSEB REGISTERED</em> · SINCE 2013 · KARACHI, PAKISTAN ·&nbsp;&nbsp;
+    <em>WEB DEVELOPMENT</em> · MOBILE APPS · <em>SOFTWARE SOLUTIONS</em> · IT INFRASTRUCTURE · <em>AI CHATBOTS</em> · TIME & ATTENDANCE · <em>PSEB REGISTERED</em> · SINCE 2013 · KARACHI, PAKISTAN ·&nbsp;&nbsp;
+  </div>
+</div>
+
+<hr class="divider">
+
+<section id="about" style="position:relative;z-index:1">
+  <div class="wrap pad">
+    <div class="about-grid">
+      <div class="about-visual rv">
+        <div class="about-svg-wrap">
+          <svg viewBox="0 0 460 330" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;padding:24px">
+            <defs>
+              <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity=".85"/>
+                <stop offset="100%" stop-color="#2dd4bf" stop-opacity=".85"/>
+              </linearGradient>
+            </defs>
+            <line x1="44" y1="165" x2="424" y2="165" stroke="rgba(56,189,248,.15)" stroke-width="1.5" stroke-dasharray="6 10"/>
+            <circle cx="84" cy="165" r="7" fill="#38bdf8" opacity=".5">
+              <animate attributeName="opacity" values=".5;.95;.5" dur="3s" repeatCount="indefinite"/>
+            </circle>
+            <text x="84" y="145" text-anchor="middle" fill="#4d6180" font-family="Space Mono,monospace" font-size="9">2013</text>
+            <text x="84" y="185" text-anchor="middle" fill="#4d6180" font-family="Bricolage Grotesque,sans-serif" font-size="8">Founded</text>
+            <circle cx="184" cy="165" r="7" fill="#38bdf8" opacity=".65">
+              <animate attributeName="opacity" values=".65;1;.65" dur="3.5s" repeatCount="indefinite"/>
+            </circle>
+            <text x="184" y="145" text-anchor="middle" fill="#4d6180" font-family="Space Mono,monospace" font-size="9">2018</text>
+            <text x="184" y="185" text-anchor="middle" fill="#4d6180" font-family="Bricolage Grotesque,sans-serif" font-size="8">Expanded</text>
+            <circle cx="284" cy="165" r="7" fill="#2dd4bf" opacity=".75">
+              <animate attributeName="opacity" values=".75;1;.75" dur="2.8s" repeatCount="indefinite"/>
+            </circle>
+            <text x="284" y="145" text-anchor="middle" fill="#4d6180" font-family="Space Mono,monospace" font-size="9">2022</text>
+            <text x="284" y="185" text-anchor="middle" fill="#4d6180" font-family="Bricolage Grotesque,sans-serif" font-size="8">PSEB Reg.</text>
+            <circle cx="394" cy="165" r="10" fill="url(#ga)">
+              <animate attributeName="r" values="10;13;10" dur="2.5s" repeatCount="indefinite"/>
+            </circle>
+            <text x="394" y="145" text-anchor="middle" fill="#38bdf8" font-family="Space Mono,monospace" font-size="9" font-weight="700">2025</text>
+            <text x="394" y="185" text-anchor="middle" fill="#6e88a8" font-family="Bricolage Grotesque,sans-serif" font-size="8">Today</text>
+            <rect x="38" y="44" width="114" height="80" rx="11" fill="#0c1424" stroke="rgba(56,189,248,.18)" stroke-width="1"/>
+            <text x="58" y="74" fill="#38bdf8" font-family="Syne,sans-serif" font-weight="800" font-size="28">12+</text>
+            <text x="58" y="92" fill="#4d6180" font-family="Bricolage Grotesque,sans-serif" font-size="8.5">Years in</text>
+            <text x="58" y="104" fill="#4d6180" font-family="Bricolage Grotesque,sans-serif" font-size="8.5">IT Industry</text>
+            <rect x="178" y="44" width="114" height="80" rx="11" fill="#0c1424" stroke="rgba(45,212,191,.18)" stroke-width="1"/>
+            <text x="198" y="74" fill="#2dd4bf" font-family="Syne,sans-serif" font-weight="800" font-size="28">200+</text>
+            <text x="198" y="92" fill="#4d6180" font-family="Bricolage Grotesque,sans-serif" font-size="8.5">Projects</text>
+            <text x="198" y="104" fill="#4d6180" font-family="Bricolage Grotesque,sans-serif" font-size="8.5">Delivered</text>
+            <rect x="318" y="44" width="114" height="80" rx="11" fill="#0c1424" stroke="rgba(56,189,248,.18)" stroke-width="1"/>
+            <text x="338" y="74" fill="#38bdf8" font-family="Syne,sans-serif" font-weight="800" font-size="28">20+</text>
+            <text x="338" y="92" fill="#4d6180" font-family="Bricolage Grotesque,sans-serif" font-size="8.5">Global</text>
+            <text x="338" y="104" fill="#4d6180" font-family="Bricolage Grotesque,sans-serif" font-size="8.5">Clients</text>
+            <rect x="38" y="232" width="70" height="28" rx="7" fill="rgba(56,189,248,.07)" stroke="rgba(56,189,248,.2)" stroke-width="1"/>
+            <text x="73" y="250" text-anchor="middle" fill="#38bdf8" font-family="Syne,sans-serif" font-size="8.5" font-weight="700">Web Apps</text>
+            <rect x="118" y="232" width="70" height="28" rx="7" fill="rgba(45,212,191,.07)" stroke="rgba(45,212,191,.2)" stroke-width="1"/>
+            <text x="153" y="250" text-anchor="middle" fill="#2dd4bf" font-family="Syne,sans-serif" font-size="8.5" font-weight="700">Mobile</text>
+            <rect x="198" y="232" width="70" height="28" rx="7" fill="rgba(251,146,60,.07)" stroke="rgba(251,146,60,.2)" stroke-width="1"/>
+            <text x="233" y="250" text-anchor="middle" fill="#fb923c" font-family="Syne,sans-serif" font-size="8.5" font-weight="700">AI Bots</text>
+            <rect x="278" y="232" width="70" height="28" rx="7" fill="rgba(56,189,248,.07)" stroke="rgba(56,189,248,.2)" stroke-width="1"/>
+            <text x="313" y="250" text-anchor="middle" fill="#38bdf8" font-family="Syne,sans-serif" font-size="8.5" font-weight="700">Software</text>
+            <rect x="358" y="232" width="70" height="28" rx="7" fill="rgba(167,139,250,.07)" stroke="rgba(167,139,250,.2)" stroke-width="1"/>
+            <text x="393" y="250" text-anchor="middle" fill="#a78bfa" font-family="Syne,sans-serif" font-size="8.5" font-weight="700">IT Infra</text>
+          </svg>
+        </div>
+        <div class="about-badge">
+          <div class="bnum">12+</div>
+          <div class="blab">Years in IT</div>
+        </div>
+      </div>
+
+      <div class="rv d2">
+        <div class="tag">About DTS</div>
+        <h2>Delivering <em>Dynamic IT</em><br>Solutions Since 2013</h2>
+        <p class="body-text" style="margin-top:18px;max-width:100%">
+          <span class="dts-highlight">Dynamics Technology Systems</span> is a privately-owned, PSEB-registered technology company based in Karachi, Pakistan. Founded in 2013, we have grown into a trusted partner for businesses across multiple sectors — from national enterprises to international organizations.
+        </p>
+        <p class="body-text" style="margin-top:12px;max-width:100%">
+          We bring deep hands-on expertise in web applications, enterprise software, mobile apps, IT infrastructure, and AI-powered solutions. Our team of engineers, designers, and analysts treats quality and punctuality as core values — delivering every project with precision and professionalism.
+        </p>
+        <div class="mv-pair">
+          <div class="mv">
+            <svg class="mi" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="14" cy="14" r="13" stroke="rgba(56,189,248,.18)" stroke-width="1"/>
+              <circle cx="14" cy="14" r="4" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+              <line x1="14" y1="2" x2="14" y2="7" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="14" y1="21" x2="14" y2="26" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="2" y1="14" x2="7" y2="14" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="21" y1="14" x2="26" y2="14" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <h4>Mission</h4>
+            <p>To empower businesses with innovative, reliable, and cost-effective IT solutions that drive real, measurable growth.</p>
+          </div>
+          <div class="mv">
+            <svg class="mi" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 3L6 8v6c0 5 3.6 9.6 8 11 4.4-1.4 8-6 8-11V8L14 3z" stroke="#2dd4bf" stroke-width="1.5" fill="none"/>
+              <polyline points="9,14 13,18 19,11" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h4>Vision</h4>
+            <p>To be Pakistan's most trusted digital partner — renowned for excellence, innovation, and lasting client relationships.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="services" style="position:relative;z-index:1">
+  <div class="wrap pad">
+    <div class="srv-head">
+      <div class="rv">
+        <div class="tag">What We Do</div>
+        <h2>Services That <em>Shape</em><br>Your Digital Future</h2>
+      </div>
+      <div class="rv d2">
+        <p class="body-text">From concept to deployment — <span class="dts-highlight">Dynamics Technology Systems</span> builds the digital infrastructure modern businesses depend on.</p>
+      </div>
+    </div>
+    <div class="srv-grid">
+      <div class="s-card rv" onclick="openM('web')">
+        <div class="s-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+        </div>
+        <h3>Web Design & Development</h3>
+        <p>Visually striking, high-performance websites optimized for conversions, built with the latest frameworks.</p>
+        <a class="s-link" onclick="openM('web');return false" href="#">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="s-card rv d1" onclick="openM('sw')">
+        <div class="s-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <h3>Software Development</h3>
+        <p>Custom software built specifically for your organization — ERP, CRM, POS, and bespoke business systems.</p>
+        <a class="s-link" onclick="openM('sw');return false" href="#">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="s-card rv d2" onclick="openM('mob')">
+        <div class="s-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.6"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="#a78bfa"/></svg>
+        </div>
+        <h3>Mobile App Development</h3>
+        <p>Professional iOS and Android apps with special emphasis on usability, speed, and great user experience.</p>
+        <a class="s-link" onclick="openM('mob');return false" href="#">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="s-card rv d1" onclick="openM('it')">
+        <div class="s-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.6"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>IT Infrastructure Design</h3>
+        <p>Robust IT infrastructure — from networking and servers to cloud integration and cybersecurity.</p>
+        <a class="s-link" onclick="openM('it');return false" href="#">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="s-card rv d2" onclick="openM('att')">
+        <div class="s-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3>Time & Attendance</h3>
+        <p>Biometric-integrated time tracking, shift scheduling, leave management, and payroll export.</p>
+        <a class="s-link" onclick="openM('att');return false" href="#">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+      <div class="s-card hi rv d3" onclick="openM('bot')">
+        <div class="s-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.6"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M12 2a3 3 0 013 3v6H9V5a3 3 0 013-3z"/><circle cx="9" cy="16" r="1" fill="#38bdf8"/><circle cx="15" cy="16" r="1" fill="#38bdf8"/></svg>
+        </div>
+        <h3>AI Chatbot Development</h3>
+        <p>Intelligent conversational bots for your website, WhatsApp, or app. Automate support 24/7.</p>
+        <a class="s-link" onclick="openM('bot');return false" href="#">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="clients" style="position:relative;z-index:1">
+  <div class="wrap pad-sm">
+    <div class="cl-head rv">
+      <div class="tag">Trusted By</div>
+      <h2>Clients Who <em>Trust</em> <span class="dts-highlight">DTS</span></h2>
+      <p class="body-text" style="margin:14px auto 0">From national enterprises to international organizations — our clients rely on us to deliver.</p>
+    </div>
+  </div>
+  <div style="padding-bottom:72px">
+    <div class="cl-scroll">
+      <div class="cl-track" id="clTrack"></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="team" style="position:relative;z-index:1">
+  <div class="wrap pad">
+    <div class="team-grid">
+      <div class="rv">
+        <div class="tag">Our Team</div>
+        <h2>Built by <em>Talented</em><br>Professionals</h2>
+        <p class="body-text" style="margin-bottom:36px;max-width:100%;margin-top:16px">
+          Our diverse team collaborates across disciplines to deliver exceptional results. Each member brings deep expertise and a passion for technology — all under the leadership of <span class="dts-highlight">Dynamics Technology Systems</span>.
+        </p>
+        <div class="bars" id="teamBars">
+          <div class="bar"><div class="bar-top"><span class="bar-name">Developers & Engineers</span><span class="bar-val">58%</span></div><div class="bar-track"><div class="bar-fill" data-w="58"></div></div></div>
+          <div class="bar"><div class="bar-top"><span class="bar-name">Project Managers</span><span class="bar-val">10%</span></div><div class="bar-track"><div class="bar-fill" data-w="10"></div></div></div>
+          <div class="bar"><div class="bar-top"><span class="bar-name">Business Development</span><span class="bar-val">8%</span></div><div class="bar-track"><div class="bar-fill" data-w="8"></div></div></div>
+          <div class="bar"><div class="bar-top"><span class="bar-name">UI/UX Designers</span><span class="bar-val">8%</span></div><div class="bar-track"><div class="bar-fill" data-w="8"></div></div></div>
+          <div class="bar"><div class="bar-top"><span class="bar-name">Business Analysts</span><span class="bar-val">6%</span></div><div class="bar-track"><div class="bar-fill" data-w="6"></div></div></div>
+          <div class="bar"><div class="bar-top"><span class="bar-name">QA & Testers</span><span class="bar-val">6%</span></div><div class="bar-track"><div class="bar-fill" data-w="6"></div></div></div>
+          <div class="bar"><div class="bar-top"><span class="bar-name">Management</span><span class="bar-val">4%</span></div><div class="bar-track"><div class="bar-fill" data-w="4"></div></div></div>
+        </div>
+      </div>
+      <div class="rv d2">
+        <div class="team-card">
+          <div class="tc-num">100%</div>
+          <div class="tc-lab">Client Satisfaction Focus</div>
+          <hr>
+          <ul class="tc-list">
+            <li>Highly qualified & experienced professionals</li>
+            <li>End-to-end project management</li>
+            <li>Quality & punctuality as core values</li>
+            <li>New & challenging assignments welcomed</li>
+            <li>PSEB-certified organization</li>
+            <li>12+ years of proven industry expertise</li>
+            <li>Transparent communication throughout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="owner-section rv" style="margin-top:72px">
+      <div class="owner-grid">
+        <div class="owner-avatar" style="padding:0;overflow:hidden;background:transparent;border:2px solid rgba(56,189,248,.35);box-shadow:0 16px 48px rgba(56,189,248,.18)"><img src="data:image/jpeg;base64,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" alt="Zargham Ullah Khan" style="width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:16px;display:block"></div>
+        <div>
+          <div class="owner-name">Zargham Ullah Khan</div>
+          <div class="owner-title">Founder & CEO · Dynamics Technology Systems</div>
+          <p class="owner-bio">
+            Zargham Ullah Khan is a seasoned technology entrepreneur and the visionary behind <span class="dts-highlight">Dynamics Technology Systems</span>. With over a decade of hands-on experience spanning software engineering, IT infrastructure, and digital transformation, Zargham has led the company from a startup to one of Pakistan's respected PSEB-registered IT firms.
+          </p>
+          <p class="owner-bio">
+            His international exposure spans collaborations with clients and technology partners across the Middle East, South Asia, and beyond — including organizations in the UAE, Jordan, and Australia. He has steered projects for marquee clients such as Lucky Cement, Changan, KCCI, Mazaya Holding, and Abu-Ghazaleh Intellectual Property, among others. A firm believer in delivering value through cutting-edge technology, Zargham has built a team culture rooted in precision, accountability, and client-first thinking.
+          </p>
+          <div class="owner-tags">
+            <span class="o-tag">IT Leadership</span>
+            <span class="o-tag">Digital Transformation</span>
+            <span class="o-tag">Enterprise Software</span>
+            <span class="o-tag">AI & Automation</span>
+            <span class="o-tag">PSEB Certified</span>
+            <span class="o-tag">Global Delivery</span>
+          </div>
+          <div class="owner-achievements">
+            <div class="oa-item">
+              <div class="oa-val">12+</div>
+              <div class="oa-lab">Years Leading DTS</div>
+            </div>
+            <div class="oa-item">
+              <div class="oa-val">5+</div>
+              <div class="oa-lab">Countries Served</div>
+            </div>
+            <div class="oa-item">
+              <div class="oa-val">200+</div>
+              <div class="oa-lab">Projects Delivered</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="contact" style="position:relative;z-index:1">
+  <div class="wrap pad">
+    <div class="contact-head rv">
+      <div class="tag" style="justify-content:center">Contact</div>
+      <h2>Let's <em>Work Together</em></h2>
+      <p class="body-text" style="margin:14px auto 0">Have a project in mind? Reach out and the <span class="dts-highlight">Dynamics Technology Systems</span> team will respond within 24 hours.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="rv">
+        <h3 style="margin-bottom:16px;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600">Get In Touch</h3>
+        <p style="font-size:.84rem;color:var(--muted2);line-height:1.84;margin-bottom:30px;max-width:340px">We'd love to discuss how <span class="dts-highlight">DTS</span> can transform your business with the latest technology solutions.</p>
+        <div class="ci-list">
+          <div class="ci">
+            <div class="ci-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.7"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+            <div class="ci-body"><div class="cil">Location</div><div class="civ">Karachi, Pakistan</div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20"/></svg></div>
+            <div class="ci-body"><div class="cil">Website</div><div class="civ"><a href="https://dtspk.com" target="_blank">www.dtspk.com</a></div></div>
+          </div>
+          <div class="ci">
+            <div class="ci-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.7"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+            <div class="ci-body"><div class="cil">PSEB Registration</div><div class="civ">Z-25-6968/22</div></div>
+          </div>
+        </div>
+        <div class="soc">
+          <a href="https://www.facebook.com/DynamicsTechnologySystems" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            Facebook
+          </a>
+          <a href="https://www.linkedin.com/company/dynamics-technology-systems/" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://www.linkedin.com/in/zarghamkhan/" target="_blank">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            CEO's LinkedIn
+          </a>
+        </div>
+      </div>
+      <div class="rv d2">
+        <div class="c-form">
+          <h4>Send a Message</h4>
+          <div class="frow">
+            <div class="fg"><label>Name *</label><input id="fn" type="text" placeholder="Your full name"></div>
+            <div class="fg"><label>Email *</label><input id="fe" type="email" placeholder="your@email.com"></div>
+          </div>
+          <div class="fg"><label>Company</label><input id="fc" type="text" placeholder="Your company name"></div>
+          <div class="fg">
+            <label>Service Interested In</label>
+            <select id="fs">
+              <option value="">Select a service...</option>
+              <option>Web Design & Development</option>
+              <option>Software Development</option>
+              <option>Mobile App Development</option>
+              <option>IT Infrastructure Design</option>
+              <option>Time & Attendance Solutions</option>
+              <option>AI Chatbot Development</option>
+              <option>Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="fg"><label>Message *</label><textarea id="fm" placeholder="Tell us about your project..."></textarea></div>
+          <button class="f-submit" onclick="sendForm()">Send Message →</button>
+          <p class="f-note">We respond within 24 hours · No spam, ever.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+      <div class="ft-brand">
+        <div class="ft-logo">
+          <img src="images/logo.png" alt="Dynamics Technology Systems" id="ftLogoImg" style="height:30px;width:auto">
+        </div>
+        <p>Innovative IT company in Pakistan, serving businesses with cutting-edge technology solutions since 2013.</p>
+        <div class="ft-pseb">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <strong>PSEB Registered</strong> · Z-25-6968/22
+        </div>
+      </div>
+      <div class="ft-col">
+        <h5>IT Solutions</h5>
+        <ul>
+          <li><a href="#" onclick="openM('it');return false">IT Infrastructure</a></li>
+          <li><a href="#" onclick="openM('web');return false">Web Development</a></li>
+          <li><a href="#" onclick="openM('sw');return false">Software Development</a></li>
+          <li><a href="#" onclick="openM('bot');return false">AI Chatbots</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Business Solutions</h5>
+        <ul>
+          <li><a href="#" onclick="openM('att');return false">Time & Attendance</a></li>
+          <li><a href="#" onclick="openM('mob');return false">Mobile Apps</a></li>
+          <li><a href="#contact">Get a Quote</a></li>
+          <li><a href="docs/DTS-Profile.pdf" target="_blank">Download Profile</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#about">About DTS</a></li>
+          <li><a href="#team">Our Team</a></li>
+          <li><a href="#clients">Our Clients</a></li>
+          <li><a href="https://www.facebook.com/DynamicsTechnologySystems" target="_blank">Facebook</a></li>
+          <li><a href="https://www.linkedin.com/company/dynamics-technology-systems/" target="_blank">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <div class="ft-copy">© 2025 <span>Dynamics Technology Systems</span>. All rights reserved.</div>
+      <div class="ft-mini">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#contact">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<a href="#contact" class="float">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+  Get a Quote
+</a>
+
+<div class="overlay" id="overlay" onclick="closeM(event)">
+  <div class="modal">
+    <button class="m-close" onclick="closeAll()">✕</button>
+    <div id="m-content"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <div class="tt" id="toast-t">Sent!</div>
+  <div id="toast-b">We'll reply within 24 hours.</div>
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>
