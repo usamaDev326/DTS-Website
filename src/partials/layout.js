@@ -4,6 +4,12 @@ const header = require('./header');
 const footer = require('./footer');
 const icons = require('./icons');
 const { esc, href } = require('../lib');
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+
+// Cache-busting: ?v=<hash of the file>, so a new build always makes browsers and the host's cache fetch the new CSS/JS.
+const ver = file => crypto.createHash('md5').update(fs.readFileSync(path.join(__dirname, '..', '..', file))).digest('hex').slice(0, 10);
 
 // Breadcrumb trail + matching BreadcrumbList structured data.
 // items: [[label, sitePath], ...] — last item is the current page.
@@ -25,7 +31,6 @@ function layout(ctx, { title, description, body, jsonLd = [], ogImage = 'images/
   const url = `${site.url}/${ctx.path}`;
   const fullTitle = ctx.isHome ? title : `${title} | ${site.name}`;
   const ld = jsonLd.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
-  const floatHref = ctx.isHome ? '#contact' : href(ctx, 'contact/');
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -46,15 +51,13 @@ function layout(ctx, { title, description, body, jsonLd = [], ogImage = 'images/
 <meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${ctx.root}css/styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${ctx.root}css/styles.css?v=${ver('css/styles.css')}">
 <link rel="icon" href="${ctx.root}images/logo.png" type="image/png">
 ${ld}
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ''}>
 
-<div class="cursor" id="cursor"></div>
-<div class="cursor-ring" id="cursorRing"></div>
 <div class="aurora" id="aurora"></div>
 <div class="stars" id="stars"></div>
 <div class="mesh-bg"></div>
@@ -67,14 +70,13 @@ ${body}
 
 ${footer(ctx)}
 
-<a href="${floatHref}" class="float">${icons.chat()}Get a Quote</a>
 
 <div class="toast" id="toast" role="status" aria-live="polite">
   <div class="tt" id="toast-t"></div>
   <div id="toast-b"></div>
 </div>
 
-<script src="${ctx.root}js/script.js"></script>
+<script src="${ctx.root}js/script.js?v=${ver('js/script.js')}"></script>
 </body>
 </html>
 `;
