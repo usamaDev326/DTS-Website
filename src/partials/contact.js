@@ -2,15 +2,19 @@
 // and the compact quote form (service page hero). Both post to send-mail.php.
 const site = require('../data/site');
 const services = require('../data/services');
+const products = require('../data/products');
 const icons = require('./icons');
 const { esc } = require('../lib');
 
 let formCount = 0;
 
 // Contact form. `source` is sent with the message so you know which page the lead came from.
-function contactForm({ source, service = '', compact = false, title = 'Send a Message' }) {
-  const options = services
-    .map(s => `<option${s.title === service ? ' selected' : ''}>${s.title}</option>`)
+// A `service` that isn't one of the six (e.g. a product demo) is added as an extra, pre-selected option.
+function contactForm({ source, service = '', compact = false, title = 'Send a Message', submit = 'Send Message →', placeholder = 'Tell us about your project...' }) {
+  const titles = [...services.map(s => s.title), ...products.map(p => `${p.name} demo`)];
+  if (service && !titles.includes(service)) titles.push(service);
+  const options = titles
+    .map(t => `<option${t === service ? ' selected' : ''}>${esc(t)}</option>`)
     .join('\n          ');
   const uid = ++formCount;
   const id = name => `f${uid}-${name}`;
@@ -35,8 +39,8 @@ function contactForm({ source, service = '', compact = false, title = 'Send a Me
           <option>Other / Not Sure</option>
         </select>
       </div>
-      <div class="fg"><label for="${id('m')}">Message *</label><textarea id="${id('m')}" name="message" placeholder="Tell us about your project..." required></textarea></div>
-      <button class="f-submit" type="submit">Send Message →</button>
+      <div class="fg"><label for="${id('m')}">Message *</label><textarea id="${id('m')}" name="message" placeholder="${esc(placeholder)}" required></textarea></div>
+      <button class="f-submit" type="submit">${submit}</button>
       <p class="f-note">We respond within 24 hours · No spam, ever.</p>
     </form>`;
 }
