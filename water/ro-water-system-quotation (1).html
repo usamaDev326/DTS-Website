@@ -1,0 +1,2459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KWTRO - Smart RO Water Dispensing System Quotation</title>
+
+    <style>
+        :root {
+            --primary: #123b5d;
+            --primary-dark: #0b2940;
+            --accent: #1d789c;
+            --light: #eef5f8;
+            --lighter: #f7fafb;
+            --border: #d7e1e6;
+            --text: #24323b;
+            --muted: #667680;
+            --white: #ffffff;
+            --success: #1d7b52;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #e9eef1;
+            font-family: Arial, Helvetica, sans-serif;
+            color: var(--text);
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #172a36;
+            color: white;
+            padding: 12px 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+        }
+
+        .toolbar button {
+            border: 0;
+            border-radius: 5px;
+            padding: 9px 16px;
+            cursor: pointer;
+            font-weight: 700;
+            background: white;
+            color: #172a36;
+        }
+
+        .toolbar button.primary {
+            background: #2b91b7;
+            color: white;
+        }
+
+        .toolbar .hint {
+            font-size: 11px;
+            opacity: .75;
+            margin-left: 8px;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 20px auto;
+            background: white;
+            padding: 14mm 14mm 16mm;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, .12);
+            position: relative;
+        }
+
+        .editable {
+            outline: none;
+            border-bottom: 1px dashed transparent;
+        }
+
+        .editable:hover,
+        .editable:focus {
+            border-bottom-color: var(--accent);
+        }
+
+        /* Header */
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 4px solid var(--primary);
+            padding-bottom: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /*
+          DTS logo placeholder / monogram.
+          Replace the .logo-mark contents with the actual DTS logo if required.
+        */
+
+        .logo-mark {
+            width: 62px;
+            height: 62px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .brand-name {
+            font-size: 23px;
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: -.5px;
+        }
+
+        .brand-subtitle {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 2px;
+        }
+
+        .company-details {
+            text-align: right;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .company-details strong {
+            color: var(--text);
+        }
+
+        .quotation-title {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .quotation-title h1 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        .quotation-title .subtitle {
+            margin-top: 3px;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .quote-meta {
+            text-align: right;
+            min-width: 190px;
+        }
+
+        .quote-meta-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            border-bottom: 1px solid var(--border);
+            padding: 4px 0;
+        }
+
+        .quote-meta-row span:first-child {
+            color: var(--muted);
+        }
+
+        .quote-meta-row strong {
+            color: var(--primary);
+        }
+
+        /* Client */
+
+        .section {
+            margin-top: 8px;
+        }
+
+        .section-title {
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            border-bottom: 2px solid var(--primary);
+            padding-bottom: 5px;
+            margin-bottom: 9px;
+        }
+
+        .client-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .info-box {
+            background: var(--lighter);
+            border: 1px solid var(--border);
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .info-label {
+            color: var(--muted);
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            margin-bottom: 3px;
+        }
+
+        .info-value {
+            font-weight: 700;
+            font-size: 12px;
+        }
+
+        /* Executive summary */
+
+        .summary {
+            background: var(--light);
+            border-left: 4px solid var(--accent);
+            padding: 11px 13px;
+            margin-top: 9px;
+        }
+
+        .summary strong {
+            color: var(--primary);
+        }
+
+        /* Tables */
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            /* padding: 8px; */
+            font-size: 10px;
+            text-align: left;
+            text-transform: uppercase;
+            letter-spacing: .35px;
+        }
+
+        td {
+            border: 1px solid var(--border);
+            padding: 7px 8px;
+            vertical-align: top;
+        }
+
+        tbody tr:nth-child(even) {
+            background: #fafcfd;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .bold {
+            font-weight: 700;
+        }
+
+        .development-table td:last-child,
+        .hardware-table td:last-child {
+            text-align: right;
+        }
+
+        .hardware-table-forced-left td:last-child {
+            text-align: left;
+        }
+
+        /* Hardware */
+
+        .hardware-highlight {
+            background: #f1f7f9;
+            border: 1px solid #c9dce3;
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        .hardware-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hardware-price .label {
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .hardware-price .price {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 7px;
+        }
+
+        .quantity-control button {
+            width: 26px;
+            height: 26px;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quantity-control input {
+            width: 55px;
+            height: 27px;
+            text-align: center;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+        }
+
+        /* Totals */
+
+        .totals-wrapper {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        .totals {
+            width: 330px;
+            border: 1px solid var(--border);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 7px 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .total-row:last-child {
+            border-bottom: none;
+        }
+
+        .total-row.grand {
+            background: var(--primary);
+            color: white;
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .total-row .label {
+            color: var(--muted);
+        }
+
+        .total-row.grand .label {
+            color: white;
+        }
+
+        .total-row .amount {
+            font-weight: 700;
+        }
+
+        /* Payment */
+
+        .payment-box {
+            background: var(--lighter);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .payment-row {
+            display: grid;
+            grid-template-columns: 85px 1fr 130px;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .payment-row:last-child {
+            border-bottom: none;
+        }
+
+        .payment-row>div {
+            padding: 8px 10px;
+        }
+
+        .payment-percent {
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        /* Lists */
+
+        ul {
+            margin: 5px 0 0 18px;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .term-box {
+            background: var(--lighter);
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 10px 12px;
+        }
+
+        .term-box h3 {
+            margin: 0 0 6px;
+            font-size: 11px;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        /* Support */
+
+        .support-card {
+            border: 1px solid var(--border);
+            background: #fbfdfd;
+            padding: 11px;
+            border-radius: 5px;
+        }
+
+        .support-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .support-option {
+            border: 1px solid var(--border);
+            padding: 9px;
+            border-radius: 5px;
+        }
+
+        .support-option strong {
+            display: block;
+            color: var(--primary);
+            font-size: 14px;
+        }
+
+        .support-option small {
+            color: var(--muted);
+        }
+
+        /* Signature */
+
+        .signature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-top: 38px;
+        }
+
+        .signature-line {
+            border-top: 1px solid #777;
+            padding-top: 6px;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        /* Footer */
+
+        .footer {
+            margin-top: 25px;
+            border-top: 2px solid var(--primary);
+            padding-top: 8px;
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        .footer strong {
+            color: var(--primary);
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        .small {
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        .tax-note {
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .important {
+            color: #8b4d00;
+            font-weight: 700;
+        }
+
+        /* =========================================================
+   ADDITIONAL SITE / LOCATION
+========================================================= */
+
+        .additional-site-section {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .additional-site-card {
+            border: 1.5px solid var(--primary);
+            border-radius: 7px;
+            overflow: hidden;
+            background: #ffffff;
+        }
+
+        .additional-site-header {
+            background: var(--light);
+            border-bottom: 1px solid var(--border);
+            padding: 13px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .additional-site-badge {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-size: 9px;
+            font-weight: 900;
+            letter-spacing: .7px;
+            padding: 4px 8px;
+            border-radius: 3px;
+            margin-bottom: 5px;
+        }
+
+        .additional-site-header h2 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .additional-site-header p {
+            margin: 5px 0 0;
+            font-size: 10px;
+            color: var(--text);
+            max-width: 560px;
+        }
+
+        .additional-site-price {
+            min-width: 155px;
+            text-align: center;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            padding: 9px;
+        }
+
+        .additional-site-price span {
+            display: block;
+            font-size: 9px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+
+        .additional-site-price strong {
+            display: block;
+            color: var(--primary);
+            font-size: 17px;
+            margin-top: 2px;
+        }
+
+        .additional-site-price small {
+            color: var(--muted);
+            font-size: 8px;
+        }
+
+        .additional-site-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .additional-site-item {
+            display: flex;
+            gap: 9px;
+            padding: 9px 11px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .additional-site-item:nth-child(odd) {
+            border-right: 1px solid var(--border);
+        }
+
+        .additional-site-number {
+            flex: 0 0 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            font-weight: 900;
+        }
+
+        .additional-site-item strong {
+            color: var(--primary);
+            font-size: 10px;
+        }
+
+        .additional-site-item p {
+            margin: 2px 0 0;
+            color: var(--muted);
+            font-size: 8.5px;
+            line-height: 1.35;
+        }
+
+        .additional-site-pricing {
+            border-top: 1px solid var(--border);
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1.2fr;
+        }
+
+        .additional-site-pricing>div {
+            padding: 8px 9px;
+            border-right: 1px solid var(--border);
+        }
+
+        .additional-site-pricing>div:last-child {
+            border-right: none;
+        }
+
+        .additional-site-pricing span {
+            display: block;
+            color: var(--muted);
+            font-size: 8px;
+        }
+
+        .additional-site-pricing strong {
+            display: block;
+            color: var(--text);
+            font-size: 10px;
+            margin-top: 2px;
+        }
+
+        .additional-site-pricing .final {
+            background: var(--primary);
+        }
+
+        .additional-site-pricing .final span,
+        .additional-site-pricing .final strong {
+            color: white;
+        }
+
+        .additional-site-pricing .final strong {
+            font-size: 13px;
+        }
+
+        .additional-site-note {
+            background: #fffaf2;
+            border-top: 1px solid #ead9bd;
+            padding: 8px 11px;
+            color: #6c512e;
+            font-size: 8.5px;
+            line-height: 1.4;
+        }
+
+        /* Print */
+
+        /* =========================================================
+   PRINT / A4
+========================================================= */
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        @media print {
+
+            html,
+            body {
+                width: 210mm;
+                min-width: 210mm;
+                margin: 0;
+                padding: 0;
+                background: white;
+            }
+
+            body {
+                font-size: 10.5px;
+                line-height: 1.35;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .toolbar,
+            .no-print {
+                display: none !important;
+            }
+
+            .page {
+                width: 210mm;
+                min-height: 297mm;
+                height: auto;
+
+                margin: 0;
+                padding: 9mm 12mm 10mm;
+
+                box-shadow: none;
+                background: white;
+            }
+
+            /* Prevent interactive elements from affecting print */
+
+            input,
+            button {
+                display: none !important;
+            }
+
+            .editable {
+                border: none !important;
+                outline: none !important;
+            }
+
+            /* Sections */
+
+            .section {
+                margin-top: 6px;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .section-title {
+                font-size: 11px;
+                padding-bottom: 3px;
+                margin-bottom: 6px;
+            }
+
+            /* Header */
+
+            .header {
+                padding-bottom: 9px;
+                border-bottom-width: 3px;
+            }
+
+            .logo-mark {
+                width: 48px;
+                height: 48px;
+                font-size: 19px;
+            }
+
+            .brand {
+                gap: 9px;
+            }
+
+            .brand-name {
+                font-size: 18px;
+            }
+
+            .brand-subtitle {
+                font-size: 8px;
+            }
+
+            .company-details {
+                font-size: 8px;
+                line-height: 1.4;
+            }
+
+            .quotation-title {
+                margin-top: 11px;
+            }
+
+            .quotation-title h1 {
+                font-size: 21px;
+            }
+
+            .quotation-title .subtitle {
+                font-size: 8.5px;
+            }
+
+            .quote-meta {
+                min-width: 160px;
+                font-size: 8px;
+            }
+
+            .quote-meta-row {
+                padding: 2px 0;
+            }
+
+            /* Client */
+
+            .info-box {
+                padding: 7px;
+            }
+
+            .info-label {
+                font-size: 7px;
+            }
+
+            .info-value {
+                font-size: 9px;
+            }
+
+            /* General content */
+
+            .summary {
+                padding: 7px 9px;
+                font-size: 9px;
+            }
+
+            .term-box {
+                padding: 7px 9px;
+            }
+
+            .term-box h3 {
+                font-size: 9px;
+                margin-bottom: 4px;
+            }
+
+            ul {
+                margin-top: 3px;
+                margin-left: 15px;
+            }
+
+            li {
+                margin-bottom: 2px;
+                font-size: 8.5px;
+            }
+
+            /* Tables */
+
+            th {
+                padding: 5px 6px;
+                font-size: 8px;
+            }
+
+            td {
+                padding: 5px 6px;
+                font-size: 8.5px;
+            }
+
+            .small {
+                font-size: 7.5px;
+            }
+
+            .tax-note {
+                font-size: 7.5px;
+                margin-top: 3px;
+            }
+
+            /* Hardware */
+
+            .hardware-highlight {
+                padding: 7px;
+                margin-top: 6px;
+            }
+
+            .hardware-price .price {
+                font-size: 14px;
+            }
+
+            /* Totals */
+
+            .totals-wrapper {
+                margin-top: 6px;
+            }
+
+            .totals {
+                width: 300px;
+            }
+
+            .total-row {
+                padding: 5px 8px;
+                font-size: 8.5px;
+            }
+
+            .total-row.grand {
+                font-size: 11px;
+            }
+
+            /* Payment */
+
+            .payment-row>div {
+                padding: 5px 7px;
+            }
+
+            .payment-row {
+                grid-template-columns: 60px 1fr 115px;
+            }
+
+            .payment-percent {
+                font-size: 10px;
+            }
+
+            /* Additional site */
+
+            .additional-site-card {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .additional-site-header {
+                padding: 8px;
+                gap: 10px;
+            }
+
+            .additional-site-badge {
+                font-size: 7px;
+                padding: 3px 6px;
+            }
+
+            .additional-site-header h2 {
+                font-size: 12px;
+            }
+
+            .additional-site-header p {
+                font-size: 8px;
+                margin-top: 3px;
+            }
+
+            .additional-site-price {
+                min-width: 125px;
+                padding: 6px;
+            }
+
+            .additional-site-price strong {
+                font-size: 13px;
+            }
+
+            .additional-site-price small {
+                font-size: 7px;
+            }
+
+            .additional-site-item {
+                padding: 6px 7px;
+            }
+
+            .additional-site-number {
+                flex-basis: 20px;
+                height: 20px;
+                font-size: 7px;
+            }
+
+            .additional-site-item strong {
+                font-size: 8px;
+            }
+
+            .additional-site-item p {
+                font-size: 7px;
+            }
+
+            .additional-site-pricing>div {
+                padding: 6px;
+            }
+
+            .additional-site-pricing span {
+                font-size: 7px;
+            }
+
+            .additional-site-pricing strong {
+                font-size: 8px;
+            }
+
+            .additional-site-pricing .final strong {
+                font-size: 10px;
+            }
+
+            .additional-site-note {
+                padding: 6px 8px;
+                font-size: 7px;
+            }
+
+            /* Signature */
+
+            .signature-grid {
+                margin-top: 25px;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            .signature-line {
+                font-size: 8px;
+            }
+
+            /* Footer */
+
+            .footer {
+                margin-top: 12px;
+                padding-top: 5px;
+                font-size: 7px;
+            }
+
+            /*
+       Keep important blocks together.
+    */
+
+            table,
+            .payment-box,
+            .hardware-highlight,
+            .additional-site-card,
+            .signature-grid {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+
+            /*
+       Avoid accidental blank pages caused by oversized
+       minimum heights.
+    */
+
+            .page {
+                page-break-after: auto;
+            }
+        }
+
+        @media screen and (max-width: 900px) {
+            .page {
+                width: 95%;
+                padding: 25px;
+            }
+
+            .header,
+            .quotation-title,
+            .two-column,
+            .client-grid,
+            .signature-grid {
+                grid-template-columns: 1fr;
+                display: block;
+            }
+
+            .company-details,
+            .quote-meta {
+                text-align: left;
+                margin-top: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================================================
+     PRINT TOOLBAR
+========================================================= -->
+
+    <div class="toolbar no-print">
+        <button class="primary" onclick="window.print()">Print / Save as PDF</button>
+        <button onclick="updateCalculations()">Refresh Calculations</button>
+        <span class="hint">
+            Edit the client/contact fields below before printing.
+        </span>
+    </div>
+
+
+    <!-- =========================================================
+     A4 PAGE
+========================================================= -->
+
+    <div class="page">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <div class="brand">
+                <div class="logo-mark">KWT</div>
+
+                <div>
+                    <div class="brand-name">Karachi Water Technology</div>
+                    <div class="brand-subtitle">
+                        Technology That Moves Business Forward
+                    </div>
+                </div>
+            </div>
+
+            <div class="company-details">
+                <strong>Karachi Water Technology</strong><br>
+                Karachi, Pakistan<br>
+                <!-- PSEB Registered · Reg. No. Z-25-6968/22<br> -->
+                <span class="editable" contenteditable="true">info@kwtro.com</span><br>
+                <span class="editable" contenteditable="true">+92 332 1985555</span><br>
+                <strong>www.kwtro.com</strong>
+            </div>
+
+        </header>
+
+
+        <!-- QUOTATION TITLE -->
+
+        <div class="quotation-title">
+
+            <div>
+                <h1>QUOTATION</h1>
+                <div class="subtitle">
+                    Smart RO Water Distribution & Automated Dispensing System
+                </div>
+            </div>
+
+            <div class="quote-meta">
+
+                <div class="quote-meta-row">
+                    <span>Quotation No.</span>
+                    <strong id="quotationNumber">KWTRO-2026-001</strong>
+                </div>
+
+                <div class="quote-meta-row">
+                    <span>Date</span>
+                    <strong id="quotationDate"></strong>
+                </div>
+
+                <div class="quote-meta-row">
+                    <span>Validity</span>
+                    <strong>30 Days</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- CLIENT INFORMATION -->
+
+        <section class="section">
+
+            <div class="section-title">
+                Client Information
+            </div>
+
+            <div class="client-grid">
+
+                <div class="info-box">
+                    <div class="info-label">Client / Organization</div>
+                    <div class="info-value editable" contenteditable="true">
+                        Ismail Global
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">Contact Person</div>
+                    <div class="info-value editable" contenteditable="true">
+                        Syed Arshad Sohail
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">Client Address</div>
+                    <div class="info-value editable" contenteditable="true">
+                        27-C, Al-Murtaza Commercial, Lane 3, DHA VIII-A, Karachi, Pakistan
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-label">Client Contact</div>
+                    <div class="info-value editable" contenteditable="true">
+                        ssohail@ismailglobal.com
+                    </div>
+                    <div class="info-value editable" contenteditable="true">
+                        +92 370 2100593
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXECUTIVE SUMMARY -->
+
+        <section class="section">
+
+            <div class="section-title">
+                Project Overview
+            </div>
+
+            <div class="summary">
+
+                <strong>Smart RO Water Distribution & Automated Dispensing System</strong>
+                is a software and IoT-enabled solution designed to manage customer registration,
+                water quotas, customer identification, delivery/filling operations, billing,
+                notifications and automated water dispensing through electronically controlled
+                valves and flow measurement.
+
+                <br><br>
+
+                The proposed solution consists of an <strong>Admin Management Dashboard</strong>,
+                a <strong>Mobile Application (Android + iOS)</strong> for customers and filling
+                station workers, backend services, Firebase-based real-time communication and
+                an <strong>IoT dispensing controller</strong> for automated quantity-based water
+                dispensing.
+
+            </div>
+
+        </section>
+
+
+        <!-- SCOPE -->
+
+        <section class="section">
+
+            <div class="section-title">
+                Functional Scope
+            </div>
+
+            <div class="two-column">
+
+                <div class="term-box">
+
+                    <h3>Admin Dashboard</h3>
+
+                    <ul>
+                        <li>Admin authentication and role management</li>
+                        <li>Customer registration and management</li>
+                        <li>Daily, weekly and monthly quota configuration</li>
+                        <li>Customer account and consumption history</li>
+                        <li>QR-code based customer identification</li>
+                        <li>QR based customer card management</li>
+                        <li>Billing and usage records</li>
+                        <li>Quota increase requests</li>
+                        <li>Push notification management</li>
+                        <li>Dispensing terminal management</li>
+                        <li>Operational reports</li>
+                    </ul>
+
+                </div>
+
+
+                <div class="term-box">
+
+                    <h3>Mobile Application</h3>
+
+                    <ul>
+                        <li>Customer and worker access/roles</li>
+                        <li>QR code based customer identification</li>
+                        <li>Customer quota and usage information</li>
+                        <li>Water booking / request workflow</li>
+                        <li>Quota increase requests</li>
+                        <li>Dispensing workflow for station workers</li>
+                        <li>Real-time dispensing status</li>
+                        <li>Push notifications</li>
+                        <li>Queue / customer arrival notifications</li>
+                        <li>Delivery/dispensing history</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="two-column" style="margin-top:12px;">
+
+                <div class="term-box">
+
+                    <h3>IoT Dispensing System</h3>
+
+                    <ul>
+                        <li>ESP8266-based connectivity/controller</li>
+                        <li>Water flow measurement</li>
+                        <li>Digital valve control</li>
+                        <li>Quantity-based automatic valve shutoff</li>
+                        <li>Firebase-based command synchronization</li>
+                        <li>Dispensing status feedback</li>
+                        <li>Terminal identification</li>
+                        <li>Basic error handling and safety logic</li>
+                    </ul>
+
+                </div>
+
+
+                <div class="term-box">
+
+                    <h3>Backend & Business Logic</h3>
+
+                    <ul>
+                        <li>REST/API services</li>
+                        <li>Customer and account management</li>
+                        <li>Quota calculation and enforcement</li>
+                        <li>Consumption transaction recording</li>
+                        <li>Billing data management</li>
+                        <li>Authentication and authorization</li>
+                        <li>Firebase integration</li>
+                        <li>Database architecture and data persistence</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TIMELINE -->
+
+        <section class="section">
+
+            <div class="section-title">
+                Development & Deployment Timeline
+            </div>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Phase</th>
+                        <th>Estimated Timeline</th>
+                        <th>Details</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td><strong>Development & Testing</strong></td>
+                        <td><strong>4 - 5 Weeks</strong></td>
+                        <td>
+                            Application development, backend, admin panel,
+                            Firebase integration, IoT firmware, integration testing
+                            and initial UAT preparation.
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td><strong>Physical Deployment</strong></td>
+                        <td><strong>Variable</strong></td>
+                        <td>
+                            Deployment depends on client readiness, physical site access,
+                            availability of dispensing infrastructure, electrical work,
+                            plumbing/valve installation, network connectivity and
+                            availability of hardware/terminals.
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="tax-note">
+                The one-month development estimate begins after receipt of the required
+                advance payment, finalized requirements and necessary client-provided
+                information/access.
+            </div>
+
+        </section>
+
+
+        <!-- DEVELOPMENT SCOPE -->
+
+        <section class="section">
+
+            <div class="section-title">
+                Software & IoT Development
+            </div>
+
+            <table class="development-table">
+
+                <thead>
+                    <tr>
+                        <th style="width: 8%;">#</th>
+                        <th>Development Component</th>
+                        <th style="width: 18%;">Cost (PKR)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td class="center">01</td>
+                        <td>
+                            <strong>Admin Management Dashboard</strong><br>
+                            <span class="small">
+                                Customer registration, quota configuration, cards,
+                                billing, reports, notifications, user management
+                                and system administration.
+                            </span>
+                        </td>
+                        <td>175,000</td>
+                    </tr>
+
+                    <tr>
+                        <td class="center">02</td>
+                        <td>
+                            <strong>Mobile Application</strong><br>
+                            <span class="small">
+                                Customer and worker functionality including
+                                customer identification, quota information,
+                                dispensing requests, notifications and operational workflows.
+                            </span>
+                        </td>
+                        <td>225,000</td>
+                    </tr>
+
+                    <tr>
+                        <td class="center">03</td>
+                        <td>
+                            <strong>Backend API & Database</strong><br>
+                            <span class="small">
+                                Business logic, customer accounts, quota engine,
+                                transaction records, billing data, authentication
+                                and application APIs.
+                            </span>
+                        </td>
+                        <td>125,000</td>
+                    </tr>
+
+                    <tr>
+                        <td class="center">04</td>
+                        <td>
+                            <strong>Firebase Integration</strong><br>
+                            <span class="small">
+                                Firebase services, real-time communication,
+                                push notifications and IoT command synchronization.
+                            </span>
+                        </td>
+                        <td>50,000</td>
+                    </tr>
+
+                    <tr>
+                        <td class="center">05</td>
+                        <td>
+                            <strong>IoT Firmware Development</strong><br>
+                            <span class="small">
+                                ESP8266 controller firmware, digital valve control,
+                                flow-meter integration, dispensing logic and
+                                communication with the software platform.
+                            </span>
+                        </td>
+                        <td>125,000</td>
+                    </tr>
+
+                    <tr>
+                        <td class="center">06</td>
+                        <td>
+                            <strong>Testing, Integration & Deployment Preparation</strong><br>
+                            <span class="small">
+                                System integration, functional testing, bug fixing,
+                                UAT support and production deployment preparation.
+                            </span>
+                        </td>
+                        <td>50,000</td>
+                    </tr>
+
+                    <tr class="bold">
+                        <td colspan="2" class="right">
+                            Development Subtotal
+                        </td>
+                        <td>750,000</td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="2" class="right">
+                            Sales Tax / Service Tax @ 15% (SRB)
+                        </td>
+                        <td>112,500</td>
+                    </tr>
+
+                    <tr class="bold">
+                        <td colspan="2" class="right">
+                            Total Software & IoT Development
+                        </td>
+                        <td>862,500</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <div class="tax-note">
+                Development services are quoted exclusive of the applicable service tax shown above.
+            </div>
+
+        </section>
+
+
+        <!-- HARDWARE -->
+
+        <section class="section">
+
+            <div class="section-title">
+                Smart Water Dispensing Terminal | Per Terminal
+            </div>
+
+            <div class="summary">
+
+                The Smart Water Dispensing Terminal consists of the electronic control
+                and water measurement components required to automate one dispensing point.
+                The quoted terminal price includes the hardware components, basic controller
+                configuration and standard assembly/testing.
+
+                <br><br>
+
+                <strong style="color: red;">Important:</strong>
+                <div style="color: red;">The terminal price is a <strong style="color: red;">per-terminal
+                        price</strong>.
+                    The final hardware quantity will be based on the actual number of dispensing
+                    terminals required at the customer's physical location.
+                </div>
+
+            </div>
+
+
+            <!-- <table class="hardware-table-forced-left" style="margin-top:10px;">
+
+            <thead>
+                <tr>
+                    <th style="width:8%;">#</th>
+                    <th>Included Component</th>
+                    <th>Purpose</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td class="center">01</td>
+                    <td><strong>NodeMCU ESP8266</strong></td>
+                    <td>Wi-Fi connectivity and IoT communication/controller interface.</td>
+                </tr>
+
+                <tr>
+                    <td class="center">02</td>
+                    <td><strong>Water Flow Sensor</strong></td>
+                    <td>Measures the quantity of water dispensed.</td>
+                </tr>
+
+                <tr>
+                    <td class="center">03</td>
+                    <td><strong>Automated Solenoid Valve</strong></td>
+                    <td>Controls water flow based on the authorized dispensing quantity.</td>
+                </tr>
+
+                <tr>
+                    <td class="center">04</td>
+                    <td><strong>Relay Module</strong></td>
+                    <td>Electrical switching interface between controller and valve.</td>
+                </tr>
+
+                <tr>
+                    <td class="center">05</td>
+                    <td><strong>Power Supply</strong></td>
+                    <td>Power source for the dispensing controller and associated components.</td>
+                </tr>
+
+                <tr>
+                    <td class="center">06</td>
+                    <td><strong>Standard Wiring / Connectors / Assembly Accessories</strong></td>
+                    <td>Basic interconnection, assembly and installation accessories.</td>
+                </tr>
+
+            </tbody>
+
+        </table> -->
+
+
+            <div class="hardware-highlight">
+
+                <div class="hardware-price">
+
+                    <div>
+                        <div class="label">
+                            Smart Dispensing Terminal Unit Price / Pcs.
+                        </div>
+
+                        <div class="small">
+                            Before applicable sales tax
+                        </div>
+                    </div>
+
+                    <div class="price">
+                        PKR 18,000
+                    </div>
+
+                </div>
+
+                <hr style="border:0;border-top:1px solid #c9dce3;margin:9px 0;">
+
+                <div class="hardware-price">
+
+                    <div>
+                        <div class="label">
+                            Sales Tax @ 18% (GST)
+                        </div>
+                    </div>
+
+                    <div>
+                        <strong>PKR 3,240</strong>
+                    </div>
+
+                </div>
+
+                <hr style="border:0;border-top:1px solid #c9dce3;margin:9px 0;">
+
+                <div class="hardware-price">
+
+                    <div>
+                        <div class="label">
+                            Terminal Price Including Tax
+                        </div>
+                    </div>
+
+                    <div class="price">
+                        PKR 21,240
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- TERMINAL CALCULATOR -->
+
+            <div style="margin-top:12px;">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Terminal Quantity</th>
+                            <th>Unit Price Before Tax</th>
+                            <th>Sales Tax @ 18% (GST)</th>
+                            <th>Total Including Tax</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+
+                            <td>
+
+                                <div class="quantity-control no-print">
+
+                                    <button onclick="changeQuantity(-1)">−</button>
+
+                                    <input id="terminalQuantity" type="number" min="1" value="1"
+                                        onchange="updateCalculations()" />
+
+                                    <button onclick="changeQuantity(1)">+</button>
+
+                                </div>
+
+                                <div class="center" id="printQuantity" style="display:none;">
+                                    1
+                                </div>
+
+                            </td>
+
+                            <td class="right" id="hardwareSubtotal">
+                                PKR 18,000
+                            </td>
+
+                            <td class="right" id="hardwareTax">
+                                PKR 3,240
+                            </td>
+
+                            <td class="right bold" id="hardwareTotal">
+                                PKR 21,240
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+                <div class="tax-note">
+                    <strong>Note:</strong> The hardware quantity above is for quotation estimation.
+                    Development charges remain fixed and are not multiplied by the number of terminals.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT COST SUMMARY -->
+
+        <section class="section">
+
+            <div class="section-title">
+                Project Cost Summary
+            </div>
+
+            <div class="totals-wrapper">
+
+                <div class="totals">
+
+                    <div class="total-row">
+                        <span class="label">Software & IoT Development</span>
+                        <span class="amount">PKR 862,500</span>
+                    </div>
+
+                    <div class="total-row">
+                        <span class="label">
+                            Hardware Terminals
+                            <span id="summaryTerminalCount">(1)</span>
+                        </span>
+
+                        <span class="amount" id="summaryHardwareTotal">
+                            PKR 21,240
+                        </span>
+                    </div>
+
+                    <div class="total-row grand">
+                        <span class="label">Estimated Project Total</span>
+                        <span class="amount" id="grandTotal">
+                            PKR 862,500
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="tax-note" style="color: red;">
+                The estimated project total is calculated as:
+                <strong>PKR 862,500 fixed development cost + PKR 21,240 × number of dispensing terminals.</strong>
+            </div>
+
+        </section>
+
+        <!-- =========================================================
+     ADDITIONAL SITES / LOCATIONS
+========================================================= -->
+
+        <section class="section additional-site-section">
+
+            <div class="section-title">
+                Additional Sites / Locations
+            </div>
+
+            <div class="additional-site-card">
+
+                <div class="additional-site-header">
+
+                    <div>
+                        <div class="additional-site-badge">
+                            ONE SITE INCLUDED
+                        </div>
+
+                        <h2>
+                            Additional Site Deployment & Training
+                        </h2>
+
+                        <p>
+                            The quoted software development cost of
+                            <strong>PKR 862,500 including applicable service tax</strong>
+                            covers the deployment, configuration and basic operational
+                            training for <strong>one physical site/location</strong>.
+                        </p>
+                    </div>
+
+                    <div class="additional-site-price">
+                        <span>Per Additional Site</span>
+                        <strong>PKR 86,250</strong>
+                        <small>Including 15% Service Tax</small>
+                    </div>
+
+                </div>
+
+
+                <div class="additional-site-grid">
+
+                    <div class="additional-site-item">
+
+                        <div class="additional-site-number">01</div>
+
+                        <div>
+                            <strong>Deployment & Configuration</strong>
+
+                            <p>
+                                Site-level application configuration, IoT terminal
+                                configuration, connectivity setup and deployment assistance.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="additional-site-item">
+
+                        <div class="additional-site-number">02</div>
+
+                        <div>
+                            <strong>Testing & Operational Verification</strong>
+
+                            <p>
+                                Verification of dispensing terminals, communication,
+                                quantity measurement and system operation at the additional site.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="additional-site-item">
+
+                        <div class="additional-site-number">03</div>
+
+                        <div>
+                            <strong>Staff Training</strong>
+
+                            <p>
+                                Basic operational training for designated site workers
+                                and authorized personnel.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="additional-site-item">
+
+                        <div class="additional-site-number">04</div>
+
+                        <div>
+                            <strong>Site-Level Setup</strong>
+
+                            <p>
+                                Configuration of the additional location within the
+                                existing software and administrative system.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="additional-site-pricing">
+
+                    <div>
+                        <span>Development Subtotal</span>
+                        <strong>PKR 750,000</strong>
+                    </div>
+
+                    <div>
+                        <span>Additional Site Fee @ 10%</span>
+                        <strong>PKR 75,000</strong>
+                    </div>
+
+                    <div>
+                        <span>Service Tax @ 15%</span>
+                        <strong>PKR 11,250</strong>
+                    </div>
+
+                    <div class="final">
+                        <span>Total Additional Site Fee</span>
+                        <strong>PKR 86,250</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="additional-site-note">
+
+                    <strong>Important:</strong>
+                    The above fee is applicable once for each additional physical
+                    site/location. Hardware terminals required at the additional site
+                    are <strong>not included</strong> and will be charged separately
+                    at the applicable per-terminal hardware price.
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PAYMENT TERMS -->
+
+        <section class="section">
+
+            <div class="section-title">
+                Payment Schedule
+            </div>
+
+            <div class="payment-box">
+
+                <div class="payment-row">
+                    <div class="payment-percent">50%</div>
+                    <div>
+                        <strong>Advance Payment</strong><br>
+                        Project commencement, requirements finalization and development initiation.
+                    </div>
+                    <div class="right bold">PKR 431,250*</div>
+                </div>
+
+                <div class="payment-row">
+                    <div class="payment-percent">30%</div>
+                    <div>
+                        <strong>During Development</strong><br>
+                        Payable during development upon substantial completion of core modules / agreed milestone.
+                    </div>
+                    <div class="right bold">PKR 258,750*</div>
+                </div>
+
+                <div class="payment-row">
+                    <div class="payment-percent">20%</div>
+                    <div>
+                        <strong>Deployment</strong><br>
+                        Payable before final production deployment / handover.
+                    </div>
+                    <div class="right bold">PKR 172,500*</div>
+                </div>
+
+            </div>
+
+            <div class="tax-note">
+                *Payment schedule above is calculated against the PKR 862,500
+                development total including applicable service tax. Hardware terminals
+                are billed separately according to the quantity ordered and applicable
+                procurement/payment arrangements.
+            </div>
+
+        </section>
+
+
+        <!-- SUPPORT -->
+
+        <section class="section">
+
+            <div class="section-title">
+                Support & Maintenance
+            </div>
+
+            <div class="support-card">
+
+                <strong>
+                    First month support will be provided at no cost.
+                    Post-deployment technical support will be available via SLA.
+                </strong>
+
+                <!-- <div class="support-options">
+
+                <div class="support-option">
+                    <strong>PKR 2,000 / Terminal / Month</strong>
+                    <small>
+                        Monthly support and maintenance plan.
+                        Applicable taxes, where required, are charged separately.
+                    </small>
+                </div>
+
+                <div class="support-option">
+                    <strong>PKR 20,000 / Terminal / Year</strong>
+                    <small>
+                        Annual support plan offering a discounted annual commitment.
+                        Applicable taxes, where required, are charged separately.
+                    </small>
+                </div>
+
+            </div> -->
+
+                <div class="tax-note">
+                    Support includes reasonable technical assistance, bug fixing related to
+                    the delivered system, routine software support and troubleshooting.
+                    New features, major changes, third-party charges, replacement hardware
+                    and on-site visits are outside standard support and may be quoted separately.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TERMS & CONDITIONS -->
+
+        <section class="section">
+
+            <div class="section-title">
+                Terms & Conditions
+            </div>
+
+            <div class="two-column">
+
+                <div class="term-box">
+
+                    <h3>Commercial Terms</h3>
+
+                    <ul>
+                        <li>Development charges are fixed at PKR 750,000 before applicable service tax.</li>
+                        <li>Applicable service tax on development is calculated at 15% as specified in this quotation.
+                        </li>
+                        <li>Smart dispensing terminal hardware is quoted at PKR 18,000 before applicable sales tax per
+                            terminal.</li>
+                        <li>Hardware sales tax is calculated at 18% for quotation purposes.</li>
+                        <li>Final hardware quantity will be based on actual site requirements.</li>
+                        <li>Development charges will not increase based on the number of terminals within the agreed
+                            scope.</li>
+                        <li>For additional sites/locations, only terminal hardware charges will apply; the development
+                            cost will not change.</li>
+                        <li>Additional features or scope changes will be quoted separately.</li>
+                        <li>Quotation validity is 30 days from the quotation date.</li>
+                    </ul>
+
+                </div>
+
+
+                <div class="term-box">
+
+                    <h3>Hardware & Site Terms</h3>
+
+                    <ul>
+                        <li>Hardware specifications may be substituted with equivalent or better components subject to
+                            availability.</li>
+                        <li>Actual valve size/type will depend on the physical plumbing configuration at the site.</li>
+                        <li>Final flow-meter selection may be revised after physical testing and calibration
+                            requirements are confirmed.</li>
+                        <li>Plumbing modification, civil work and major electrical work are not included unless
+                            specifically mentioned.</li>
+                        <li>Hardware installation requiring specialized civil/plumbing work may incur additional
+                            charges.</li>
+                        <li>Replacement of damaged hardware due to misuse, water damage, electrical surge or
+                            unauthorized modification is chargeable.</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="two-column" style="margin-top:12px;">
+
+                <div class="term-box">
+
+                    <h3>Software & Third-Party Services</h3>
+
+                    <ul>
+                        <li>Third-party services such as Firebase, SMS gateways, hosting, domains, payment gateways and
+                            similar services are not included unless specifically stated.</li>
+                        <li>Third-party subscription charges are payable by the client.</li>
+                        <li>Application publishing accounts for Google Play / Apple App Store, if required, are the
+                            client's responsibility unless separately agreed.</li>
+                        <li>System functionality depends on availability of required internet/network infrastructure.
+                        </li>
+                        <li>Source-code ownership, licensing and handover terms shall follow the mutually agreed
+                            commercial agreement.</li>
+                    </ul>
+
+                </div>
+
+
+                <div class="term-box">
+
+                    <h3>Deployment & Support</h3>
+
+                    <ul>
+                        <li>Deployment timing depends on client readiness and access to the physical installation
+                            location.</li>
+                        <li>Client shall provide timely access to the site, network, power and required plumbing
+                            infrastructure.</li>
+                        <li>Support and maintenance plans are optional unless included in a separate agreement.</li>
+                        <li>New functionality requested after acceptance is treated as a change request.</li>
+                        <li>Applicable government taxes and statutory charges shall be handled according to prevailing
+                            Pakistani tax laws and regulations.</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- IMPORTANT ASSUMPTIONS -->
+
+        <section class="section">
+
+            <div class="section-title">
+                Important Project Assumptions
+            </div>
+
+            <div class="summary">
+
+                <ul>
+                    <li>
+                        The proposed system is designed for automated controlled dispensing
+                        of RO/water through electronically operated valves and flow measurement.
+                    </li>
+
+                    <li>
+                        The final IoT hardware architecture may be refined after assessment
+                        of the number of dispensing points, physical plumbing configuration,
+                        required flow rate and electrical infrastructure at the site.
+                    </li>
+
+                    <li>
+                        The quotation currently prices the IoT equipment as a
+                        <strong>per dispensing terminal</strong>.
+                    </li>
+
+                    <li>
+                        One terminal represents one independently controlled dispensing point
+                        with its associated valve, flow measurement and control electronics.
+                    </li>
+
+                    <li>
+                        The final quantity of terminals will be determined after site assessment
+                        and client confirmation.
+                    </li>
+
+                    <li>
+                        The quoted software development amount covers the agreed functional scope
+                        described in this quotation and is independent of terminal quantity.
+                        The development scope and deployment included in this quotation are limited
+                        to <strong>one physical site/location</strong>.
+                    </li>
+
+                    <li>
+                        Each additional physical site/location will be subject to the applicable
+                        <strong>Additional Site Deployment & Training Fee of 10% of the development
+                            subtotal</strong>, currently PKR 75,000 before applicable service tax.
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACCEPTANCE -->
+
+        <section class="section">
+
+            <div class="section-title">
+                Acceptance
+            </div>
+
+            <p>
+                By signing below, the client confirms that the commercial scope, pricing,
+                payment schedule and major assumptions described in this quotation are
+                understood and accepted, subject to execution of the mutually agreed
+                project/service agreement.
+            </p>
+
+
+            <div class="signature-grid">
+
+                <div>
+                    <div style="height:45px;"></div>
+                    <div class="signature-line">
+                        Authorized Representative | Client
+                    </div>
+
+                    <div style="margin-top:10px;font-size:10px;">
+                        Name:
+                        <span class="editable" contenteditable="true">
+                            ______________________________
+                        </span>
+                    </div>
+
+                    <div style="margin-top:7px;font-size:10px;">
+                        Date:
+                        <span class="editable" contenteditable="true">
+                            ______________________________
+                        </span>
+                    </div>
+                </div>
+
+
+                <div>
+                    <div style="height:45px;"></div>
+                    <div class="signature-line">
+                        Authorized Representative | Karachi Water Technology
+                    </div>
+
+                    <div style="margin-top:10px;font-size:10px;">
+                        Name:
+                        <span class="editable" contenteditable="true">
+                            ______________________________
+                        </span>
+                    </div>
+
+                    <div style="margin-top:7px;font-size:10px;">
+                        Date:
+                        <span class="editable" contenteditable="true">
+                            ______________________________
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <div>
+                <strong>Karachi Water Technology</strong> · Karachi, Pakistan
+            </div>
+
+            <!-- <div>
+            PSEB Reg. Z-25-6968/22 · www.dtspk.com
+        </div> -->
+
+        </footer>
+
+    </div>
+
+
+    <script>
+        /* =========================================================
+           CONFIGURATION
+        ========================================================= */
+
+        const CONFIG = {
+            developmentSubtotal: 750000,
+            developmentTaxRate: 0.15,
+
+            terminalUnitPrice: 18000,
+            terminalTaxRate: 0.18,
+
+            quotationPrefix: "KWTRO"
+        };
+
+
+        /* =========================================================
+           UTILITY FUNCTIONS
+        ========================================================= */
+
+        function formatPKR(value) {
+            return "PKR " + Number(value).toLocaleString("en-PK", {
+                maximumFractionDigits: 0
+            });
+        }
+
+
+        function getTerminalQuantity() {
+            const input = document.getElementById("terminalQuantity");
+
+            let quantity = parseInt(input.value, 10);
+
+            if (isNaN(quantity) || quantity < 1) {
+                quantity = 1;
+                input.value = 1;
+            }
+
+            return quantity;
+        }
+
+
+        /* =========================================================
+           QUANTITY CONTROLS
+        ========================================================= */
+
+        function changeQuantity(amount) {
+            const input = document.getElementById("terminalQuantity");
+
+            let current = parseInt(input.value, 10) || 1;
+
+            current += amount;
+
+            if (current < 1) {
+                current = 1;
+            }
+
+            input.value = current;
+
+            updateCalculations();
+        }
+
+
+        /* =========================================================
+           CALCULATIONS
+        ========================================================= */
+
+        function updateCalculations() {
+
+            const quantity = getTerminalQuantity();
+
+            const developmentTax =
+                CONFIG.developmentSubtotal *
+                CONFIG.developmentTaxRate;
+
+            const developmentTotal =
+                CONFIG.developmentSubtotal +
+                developmentTax;
+
+
+            const hardwareSubtotal =
+                CONFIG.terminalUnitPrice *
+                quantity;
+
+            const hardwareTax =
+                hardwareSubtotal *
+                CONFIG.terminalTaxRate;
+
+            const hardwareTotal =
+                hardwareSubtotal +
+                hardwareTax;
+
+
+            const grandTotal =
+                developmentTotal +
+                hardwareTotal;
+
+
+            document.getElementById("hardwareSubtotal").textContent =
+                formatPKR(hardwareSubtotal);
+
+            document.getElementById("hardwareTax").textContent =
+                formatPKR(hardwareTax);
+
+            document.getElementById("hardwareTotal").textContent =
+                formatPKR(hardwareTotal);
+
+            document.getElementById("summaryTerminalCount").textContent =
+                "(" + quantity + ")";
+
+            document.getElementById("summaryHardwareTotal").textContent =
+                formatPKR(hardwareTotal);
+
+            document.getElementById("grandTotal").textContent =
+                formatPKR(grandTotal);
+
+            document.getElementById("printQuantity").textContent =
+                quantity;
+        }
+
+
+        /* =========================================================
+           QUOTATION NUMBER
+        ========================================================= */
+
+        function generateQuotationNumber() {
+
+            const now = new Date();
+
+            const year = now.getFullYear();
+
+            const month =
+                String(now.getMonth() + 1).padStart(2, "0");
+
+            const day =
+                String(now.getDate()).padStart(2, "0");
+
+            const random =
+                Math.floor(100 + Math.random() * 900);
+
+            const quotationNumber =
+                `${CONFIG.quotationPrefix}-${year}${month}${day}-${random}`;
+
+            document.getElementById("quotationNumber").textContent =
+                quotationNumber;
+        }
+
+
+        /* =========================================================
+           DATE
+        ========================================================= */
+
+        function setQuotationDate() {
+
+            const date = new Date();
+
+            const formatted =
+                date.toLocaleDateString("en-PK", {
+                    day: "2-digit",
+                    month: "long",
+                    year: "numeric"
+                });
+
+            document.getElementById("quotationDate").textContent =
+                formatted;
+        }
+
+
+        /* =========================================================
+           PRINT HANDLING
+        ========================================================= */
+
+        window.addEventListener("beforeprint", function () {
+
+            const quantity = getTerminalQuantity();
+
+            document.getElementById("printQuantity").style.display = "block";
+
+            const controls =
+                document.querySelector(".quantity-control");
+
+            if (controls) {
+                controls.style.display = "none";
+            }
+
+            updateCalculations();
+        });
+
+
+        window.addEventListener("afterprint", function () {
+
+            const controls =
+                document.querySelector(".quantity-control");
+
+            if (controls) {
+                controls.style.display = "flex";
+            }
+
+            document.getElementById("printQuantity").style.display = "none";
+        });
+
+
+        /* =========================================================
+           INITIALIZATION
+        ========================================================= */
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            generateQuotationNumber();
+
+            setQuotationDate();
+
+            updateCalculations();
+
+        });
+
+    </script>
+
+</body>
+
+</html>
