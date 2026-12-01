@@ -1,12 +1,13 @@
 // Site footer — services, company links, contact details, company profile download and legal links.
 const site = require('../data/site');
 const services = require('../data/services');
+const products = require('../data/products');
 const icons = require('./icons');
 const { href, homeAnchor } = require('../lib');
 
 module.exports = function footer(ctx) {
   const year = new Date().getFullYear();
-  const serviceLinks = services.map(s => `<li><a href="${href(ctx, `services/${s.slug}/`)}">${s.name}</a></li>`).join('\n          ');
+  const serviceLinks = [...services, ...products].map(s => `<li><a href="${href(ctx, `services/${s.slug}/`)}">${s.name}</a></li>`).join('\n          ');
 
   return `<footer>
   <div class="wrap">

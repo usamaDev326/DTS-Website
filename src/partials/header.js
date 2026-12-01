@@ -1,6 +1,7 @@
 // Site header: desktop navigation (with Services dropdown) + mobile menu.
 const site = require('../data/site');
 const services = require('../data/services');
+const products = require('../data/products');
 const { href, homeAnchor } = require('../lib');
 
 const act = (ctx, key) => (ctx.active === key ? ' class="active"' : '');
@@ -10,11 +11,19 @@ module.exports = function header(ctx) {
     .map(s => `<li><a href="${href(ctx, `services/${s.slug}/`)}"${ctx.serviceSlug === s.slug ? ' class="active"' : ''}><span class="si">${s.icon('currentColor').replace(/width="20" height="20"/, 'width="14" height="14"')}</span>${s.name}</a></li>`)
     .join('\n        ');
 
-  const mobServices = services
-    .map(s => `<a href="${href(ctx, `services/${s.slug}/`)}" class="mob-sub">${s.name}</a>`)
-    .join('\n    ');
+  const productLinks = products
+    .map(p => `<li><a href="${href(ctx, `services/${p.slug}/`)}"${ctx.serviceSlug === p.slug ? ' class="active"' : ''}><span class="si"><img src="${ctx.root}${p.mark}" alt="" width="16" height="16"></span>${p.name}<span class="n-sub-badge">eQMS</span></a></li>`)
+    .join('\n        ');
+
+  const mobServices = [
+    ...services.map(s => `<a href="${href(ctx, `services/${s.slug}/`)}" class="mob-sub">${s.name}</a>`),
+    ...products.map(p => `<a href="${href(ctx, `services/${p.slug}/`)}" class="mob-sub">${p.name}</a>`),
+  ].join('\n    ');
 
   const quote = ctx.isHome ? '#contact' : href(ctx, 'contact/');
+  // "Request a Demo" goes to the demo form on the eQualitySphere page (just the anchor when already there).
+  const demoPage = `services/${products[0].slug}/`;
+  const demo = ctx.path === demoPage ? '#demo' : `${href(ctx, demoPage)}#demo`;
 
   return `<nav id="nav">
   <a href="${ctx.isHome ? '#home' : href(ctx, '')}" class="n-logo" aria-label="${site.name} — Home">
@@ -34,6 +43,8 @@ module.exports = function header(ctx) {
       <a href="${homeAnchor(ctx, 'services')}" data-section="services" aria-haspopup="true"${act(ctx, 'services')}>Services</a>
       <ul class="n-sub">
         ${serviceLinks}
+        <li class="n-sub-label">Our Products</li>
+        ${productLinks}
       </ul>
     </li>
     <li><a href="${href(ctx, 'case-studies/')}" data-section="case-studies"${act(ctx, 'case-studies')}>Case Studies</a></li>
@@ -43,6 +54,7 @@ module.exports = function header(ctx) {
   </ul>
 
   <div class="n-actions">
+    <a href="${demo}" class="n-btn ghost">Request a Demo</a>
     <a href="${quote}" class="n-btn fill">Get a Quote</a>
   </div>
 
@@ -62,5 +74,9 @@ module.exports = function header(ctx) {
   <a href="${homeAnchor(ctx, 'clients')}">Clients</a>
   <a href="${homeAnchor(ctx, 'team')}">Team</a>
   <a href="${href(ctx, 'contact/')}">Contact Us</a>
+  <div class="mob-acts">
+    <a href="${demo}" class="n-btn ghost">Request a Demo</a>
+    <a href="${quote}" class="n-btn fill">Get a Quote</a>
+  </div>
 </div>`;
 };
