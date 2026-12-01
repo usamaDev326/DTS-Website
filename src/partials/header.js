@@ -20,10 +20,12 @@ module.exports = function header(ctx) {
     ...products.map(p => `<a href="${href(ctx, `services/${p.slug}/`)}" class="mob-sub">${p.name}</a>`),
   ].join('\n    ');
 
-  const quote = ctx.isHome ? '#contact' : href(ctx, 'contact/');
-  // "Request a Demo" goes to the demo form on the eQualitySphere page (just the anchor when already there).
+  // Header buttons: open the eQualitySphere page, and "Request a Demo" = the demo form on that page
+  // (just the anchor when already there).
   const demoPage = `services/${products[0].slug}/`;
-  const demo = ctx.path === demoPage ? '#demo' : `${href(ctx, demoPage)}#demo`;
+  const onProduct = ctx.path === demoPage;
+  const productHref = onProduct ? '#' : href(ctx, demoPage);
+  const demo = onProduct ? '#demo' : `${href(ctx, demoPage)}#demo`;
 
   return `<nav id="nav">
   <a href="${ctx.isHome ? '#home' : href(ctx, '')}" class="n-logo" aria-label="${site.name} — Home">
@@ -54,8 +56,8 @@ module.exports = function header(ctx) {
   </ul>
 
   <div class="n-actions">
-    <a href="${demo}" class="n-btn ghost">Request a Demo</a>
-    <a href="${quote}" class="n-btn fill">Get a Quote</a>
+    <a href="${productHref}" class="n-btn ghost n-new"><img src="${ctx.root}${products[0].mark}" alt="" width="16" height="16">${products[0].name}</a>
+    <a href="${demo}" class="n-btn fill">Request a Demo</a>
   </div>
 
   <button class="n-burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobMenu">
@@ -75,8 +77,8 @@ module.exports = function header(ctx) {
   <a href="${homeAnchor(ctx, 'team')}">Team</a>
   <a href="${href(ctx, 'contact/')}">Contact Us</a>
   <div class="mob-acts">
-    <a href="${demo}" class="n-btn ghost">Request a Demo</a>
-    <a href="${quote}" class="n-btn fill">Get a Quote</a>
+    <a href="${productHref}" class="n-btn ghost n-new">${products[0].name}</a>
+    <a href="${demo}" class="n-btn fill">Request a Demo</a>
   </div>
 </div>`;
 };
