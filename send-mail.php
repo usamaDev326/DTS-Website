@@ -15,6 +15,11 @@ $FROM_EMAIL = 'no-reply@dtspk.com';          // must be an address on this domai
 $FROM_NAME  = 'DTS Website';
 $MAX_PER_WINDOW = 5;                         // max submissions per IP ...
 $WINDOW_SECONDS = 600;                       // ... in this many seconds
+// Automatic "thank you" email to the visitor. Demo requests always get one;
+// set this to true to send one for every contact / quote form as well.
+$THANK_YOU_FOR_ALL_FORMS = false;
+
+require __DIR__ . '/mail-templates.php';     // email designs and wording
 
 // SMTP login lives in mail-config.php (kept separate so this file can be shared safely).
 $SMTP = is_file(__DIR__ . '/mail-config.php') ? (array)(include __DIR__ . '/mail-config.php') : [];
@@ -51,6 +56,29 @@ function line($key, $max = 200) {
 
 function encode_header($text) {
     return '=?UTF-8?B?' . base64_encode($text) . '?=';
+}
+
+// Sends one email with a plain-text and an HTML version. $extraHeaders: e.g. Reply-To.
+// Returns true, or an error string for the log.
+function send_email($to, $subject, $text, $html, $extraHeaders = '', $fromName = null) {
+    global $SMTP, $useSmtp, $FROM_EMAIL, $FROM_NAME;
+    $boundary = '=_dts_' . bin2hex(random_bytes(8));
+    $headers  = 'From: ' . encode_header($fromName ?? $FROM_NAME) . " <$FROM_EMAIL>\r\n";
+    $headers .= $extraHeaders;
+    $headers .= "MIME-Version: 1.0\r\n";
+    $headers .= "Content-Type: multipart/alternative; boundary=\"$boundary\"\r\n";
+    $headers .= "X-Mailer: DTS-Website\r\n";
+
+    $body  = "--$boundary\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n";
+    $body .= chunk_split(base64_encode($text));
+    $body .= "--$boundary\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n";
+    $body .= chunk_split(base64_encode($html));
+    $body .= "--$boundary--\r\n";
+
+    if ($useSmtp) {
+        return smtp_send($SMTP, $FROM_EMAIL, $to, encode_header($subject), $body, $headers);
+    }
+    return @mail($to, encode_header($subject), $body, $headers, '-f' . $FROM_EMAIL) ? true : 'mail() failed';
 }
 
 // Minimal SMTP client (implicit TLS, AUTH LOGIN). Returns true, or an error string.
@@ -147,38 +175,36 @@ if (count($hits) >= $MAX_PER_WINDOW) {
 }
 
 /* ---------- Build and send the email ---------- */
-$subject = 'New website enquiry: ' . $name . ($service !== '' ? ' (' . $service . ')' : '');
+// Demo request? The demo form sends the service as "<Product> demo" (e.g. "eQualitySphere demo").
+$product = '';
+foreach ($MAIL_PRODUCTS as $p) {
+    if (strcasecmp($service, $p . ' demo') === 0) { $product = $p; break; }
+}
+$sendThankYou = $product !== '' || $THANK_YOU_FOR_ALL_FORMS;
 
-$body  = "New enquiry from the DTS website\n";
-$body .= "================================\n\n";
-$body .= "Name:     $name\n";
-$body .= "Email:    $email\n";
-$body .= "Company:  " . ($company !== '' ? $company : '-') . "\n";
-$body .= "Phone:    " . ($phone !== '' ? $phone : '-') . "\n";
-$body .= "Service:  " . ($service !== '' ? $service : '-') . "\n";
-$body .= "Sent from: " . ($page !== '' ? $page : '-') . "\n\n";
-$body .= "Message:\n--------\n$message\n\n";
-$body .= "--\nSent " . date('d M Y, H:i') . " · IP $ip\n";
-$body .= "Reply to this email to answer $name directly.\n";
+$data = [
+    'name' => $name, 'email' => $email, 'company' => $company, 'phone' => $phone,
+    'service' => $service, 'page' => $page, 'message' => $message,
+    'product' => $product, 'ip' => $ip, 'date' => date('d M Y, H:i'),
+    'autoReplied' => $sendThankYou,
+];
 
-$headers  = 'From: ' . encode_header($FROM_NAME) . " <$FROM_EMAIL>\r\n";
-$headers .= 'Reply-To: ' . encode_header($name) . " <$email>\r\n";
-$headers .= "MIME-Version: 1.0\r\n";
-$headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
-$headers .= "Content-Transfer-Encoding: 8bit\r\n";
-$headers .= "X-Mailer: DTS-Website\r\n";
-
-if ($useSmtp) {
-    $result = smtp_send($SMTP, $FROM_EMAIL, $TO_EMAIL, encode_header($subject), $body, $headers);
-    $sent = $result === true;
-    if (!$sent) error_log('DTS contact form: SMTP failed for ' . $email . ' - ' . $result);
-} else {
-    $sent = @mail($TO_EMAIL, encode_header($subject), $body, $headers, '-f' . $FROM_EMAIL);
-    if (!$sent) error_log('DTS contact form: mail() failed for ' . $email);
+// 1. Email to DTS. This one must succeed; Reply goes straight to the visitor.
+$mail = notification_email($data);
+$result = send_email($TO_EMAIL, $mail['subject'], $mail['text'], $mail['html'],
+    'Reply-To: ' . encode_header($name) . " <$email>\r\n");
+if ($result !== true) {
+    error_log('DTS contact form: sending failed for ' . $email . ' - ' . $result);
+    respond(false, 'Could not send your message right now. Please email us at ' . $TO_EMAIL . '.', 500);
 }
 
-if (!$sent) {
-    respond(false, 'Could not send your message right now. Please email us at ' . $TO_EMAIL . '.', 500);
+// 2. Thank-you email to the visitor. A failure here is only logged: their message already reached DTS.
+if ($sendThankYou) {
+    $thanks = thank_you_email($data);
+    $r = send_email($email, $thanks['subject'], $thanks['text'], $thanks['html'],
+        'Reply-To: ' . encode_header($MAIL_SITE['name']) . ' <' . $TO_EMAIL . ">\r\nAuto-Submitted: auto-replied\r\n",
+        $MAIL_SITE['name']);
+    if ($r !== true) error_log('DTS contact form: thank-you email failed for ' . $email . ' - ' . $r);
 }
 
 $hits[] = $now;
