@@ -60,6 +60,7 @@ function build() {
   for (const dir of ASSETS) fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true });
   for (const p of products) copyProductAssets(p);
   fs.copyFileSync(path.join(ROOT, 'send-mail.php'), path.join(OUT, 'send-mail.php'));
+  fs.copyFileSync(path.join(ROOT, 'mail-templates.php'), path.join(OUT, 'mail-templates.php'));
   fs.copyFileSync(path.join(ROOT, 'mail-config.php'), path.join(OUT, 'mail-config.php'));
 
   for (const p of pages) {
