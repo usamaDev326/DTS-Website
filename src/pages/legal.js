@@ -59,6 +59,7 @@ function privacy(ctx) {
         <p>We use these third parties to display parts of the website:</p>
         <ul>
           <li><strong>Google Fonts</strong> and <strong>Google Maps</strong> — deliver fonts and the map on our contact page; Google may receive your IP address when these load.</li>
+          ${site.recaptchaSiteKey ? '<li><strong>Google reCAPTCHA</strong> — protects our forms from spam; Google may receive your IP address and browser information and set cookies when a form loads.</li>' : ''}
         </ul>
         <p>These providers process data under their own privacy policies.</p>`],
       ['Cookies', `<p>Our website does not use advertising or tracking cookies. Third-party services such as Google Maps may set their own cookies when their content loads. You can block or delete cookies in your browser settings.</p>`],
