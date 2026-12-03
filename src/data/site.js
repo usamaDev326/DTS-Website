@@ -17,6 +17,9 @@ module.exports = {
   profilePdf: 'docs/DTS-Profile.pdf',
   // Handled by send-mail.php on the hosting server (emails go to info@dtspk.com — set inside that file).
   formEndpoint: '/send-mail.php',
+  // Google reCAPTCHA v2 checkbox SITE key (public). The SECRET key goes in mail-config.php.
+  // Set both or neither; empty = no checkbox.
+  recaptchaSiteKey: '6LcbGj4uAAAAABvOjTnXOgM7mKWkZ3MwpbzNO1pw',
   social: {
     facebook: 'https://www.facebook.com/DynamicsTechnologySystems',
     linkedin: 'https://www.linkedin.com/company/dynamics-technology-systems/',
