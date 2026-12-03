@@ -145,6 +145,34 @@ function showToast(title, body, color) {
   showToast.t = setTimeout(() => toast.classList.remove('on'), 4500);
 }
 
+// reCAPTCHA: Google's script is loaded only when a form comes near the screen.
+let captchaReady;
+function loadCaptcha() {
+  return captchaReady = captchaReady || new Promise((resolve, reject) => {
+    window.onCaptchaLoad = () => resolve(window.grecaptcha);
+    const s = document.createElement('script');
+    s.src = 'https://www.google.com/recaptcha/api.js?onload=onCaptchaLoad&render=explicit';
+    s.async = true;
+    s.onerror = () => reject(new Error('reCAPTCHA blocked'));
+    document.head.appendChild(s);
+  });
+}
+const captchaObs = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  const box = e.target;
+  captchaObs.unobserve(box);
+  loadCaptcha().then(g => {
+    box.dataset.widget = g.render(box, {
+      sitekey: box.dataset.sitekey,
+      theme: 'dark',
+      size: box.clientWidth < 304 ? 'compact' : 'normal', // the normal box is 304px wide
+    });
+  }).catch(() => {
+    box.textContent = 'The security check could not load. Please turn off your ad blocker or email info@dtspk.com.';
+  });
+}), { rootMargin: '400px' });
+$$('.f-captcha').forEach(b => captchaObs.observe(b));
+
 $$('.js-form').forEach(form => {
   form.addEventListener('submit', async e => {
     e.preventDefault();
@@ -159,6 +187,13 @@ $$('.js-form').forEach(form => {
     }
     if (!/\S+@\S+\.\S+/.test(email)) {
       showToast('Invalid Email', 'Please enter a valid email address.', 'var(--amber)');
+      return;
+    }
+
+    const captcha = $('.f-captcha', form);
+    const widget = captcha && captcha.dataset.widget !== undefined ? Number(captcha.dataset.widget) : null;
+    if (captcha && (widget === null || !grecaptcha.getResponse(widget))) {
+      showToast('Security Check', 'Please tick "I\'m not a robot" before sending.', 'var(--amber)');
       return;
     }
 
@@ -184,6 +219,7 @@ $$('.js-form').forEach(form => {
       showToast('Error', 'Could not send. Check your connection.', 'var(--amber)');
     } finally {
       btn.disabled = false;
+      if (widget !== null) grecaptcha.reset(widget); // each tick is valid for one attempt
       btn.innerHTML = label;
     }
   });
