@@ -1080,3 +1080,6 @@ footer{
 }
 @keyframes nbShine{0%,55%{left:-60%}85%,100%{left:120%}}
 @media(prefers-reduced-motion:reduce){.n-btn.ghost.n-new,.n-btn.ghost.n-new::after{animation:none}}
+
+/* reCAPTCHA box above the send button */
+.f-captcha{color-scheme:light;min-height:78px;margin-bottom:16px;font-size:.85rem}

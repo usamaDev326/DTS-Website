@@ -134,6 +134,25 @@ function smtp_send($cfg, $from, $to, $subject, $body, $headers) {
     return true;
 }
 
+// Asks Google whether the visitor passed the "I'm not a robot" check. Returns true, or a reason for the log.
+function recaptcha_check($secret, $token, $ip) {
+    if ($token === '') return 'missing token';
+    $fields = http_build_query(['secret' => $secret, 'response' => $token, 'remoteip' => $ip]);
+    $url = 'https://www.google.com/recaptcha/api/siteverify';
+    if (function_exists('curl_init')) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $fields, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10]);
+        $reply = curl_exec($ch);
+    } else {
+        $reply = @file_get_contents($url, false, stream_context_create(['http' => [
+            'method' => 'POST', 'header' => 'Content-Type: application/x-www-form-urlencoded', 'content' => $fields, 'timeout' => 10,
+        ]]));
+    }
+    $json = json_decode((string)$reply, true);
+    if (!is_array($json)) return 'no reply from Google';
+    return !empty($json['success']) ? true : (implode(', ', $json['error-codes'] ?? []) ?: 'rejected');
+}
+
 /* ---------- Checks ---------- */
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     respond(false, 'Method not allowed.', 405);
@@ -172,6 +191,17 @@ if (is_file($rateFile)) {
 }
 if (count($hits) >= $MAX_PER_WINDOW) {
     respond(false, 'Too many messages from your connection. Please try again in a few minutes.', 429);
+}
+
+// reCAPTCHA: on when mail-config.php has a 'recaptcha_secret'. Must be checked here
+// because bots post straight to this file without opening the page.
+if (!empty($SMTP['recaptcha_secret'])) {
+    $token = is_string($_POST['g-recaptcha-response'] ?? null) ? $_POST['g-recaptcha-response'] : '';
+    $check = recaptcha_check($SMTP['recaptcha_secret'], $token, $ip);
+    if ($check !== true) {
+        error_log('DTS contact form: reCAPTCHA failed - ' . $check);
+        respond(false, 'Security check failed. Please tick "I\'m not a robot" and try again.', 422);
+    }
 }
 
 /* ---------- Build and send the email ---------- */
