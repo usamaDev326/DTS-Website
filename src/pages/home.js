@@ -35,15 +35,6 @@ module.exports = function home(ctx) {
           <a href="#services" class="btn-p">Explore Services ${icons.arrow()}</a>
           <a href="#contact" class="btn-s">Talk to Us</a>
         </div>
-        <div class="pseb-chip">
-          <img src="images/pseb.png" alt="PSEB" width="18" height="18">
-          PSEB Registered &nbsp;·&nbsp; <strong>Reg No: ${site.pseb}</strong>
-        </div>
-        <div class="hero-meta">
-          <div><div class="hm-num">${years}</div><div class="hm-lab">Years of Excellence</div></div>
-          <div><div class="hm-num">200+</div><div class="hm-lab">Projects Delivered</div></div>
-          <div><div class="hm-num">20+</div><div class="hm-lab">Global Clients</div></div>
-        </div>
       </div>
 
       <div class="hero-right" aria-hidden="true">
@@ -66,6 +57,18 @@ module.exports = function home(ctx) {
           <div class="hero-card hcard-3"><div class="hc-top">PSEB</div><div class="hc-val hc-val-sm">Registered</div><div class="hc-label">${site.pseb}</div></div>
         </div>
       </div>
+
+      <div class="hero-strip">
+        <div class="hero-meta">
+          <div><div class="hm-num">${years}</div><div class="hm-lab">Years of Excellence</div></div>
+          <div><div class="hm-num">200+</div><div class="hm-lab">Projects Delivered</div></div>
+          <div><div class="hm-num">20+</div><div class="hm-lab">Global Clients</div></div>
+        </div>
+        <div class="pseb-chip">
+          <img src="images/pseb.png" alt="PSEB" width="18" height="18">
+          PSEB Registered &nbsp;·&nbsp; <strong>Reg No: ${site.pseb}</strong>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -81,6 +84,10 @@ module.exports = function home(ctx) {
 
 <section id="about">
   <div class="wrap pad">
+    <div class="about-head rv">
+      <div class="tag">About DTS</div>
+      <h2>Delivering <em>Dynamic IT</em> Solutions Since ${site.founded}</h2>
+    </div>
     <div class="about-grid">
       <div class="about-visual rv">
         <div class="about-svg-wrap">
@@ -135,36 +142,34 @@ module.exports = function home(ctx) {
       </div>
 
       <div class="rv d2">
-        <div class="tag">About DTS</div>
-        <h2>Delivering <em>Dynamic IT</em><br>Solutions Since ${site.founded}</h2>
-        <p class="body-text" style="margin-top:18px;max-width:100%">
+        <p class="body-text" style="margin-top:0;max-width:100%">
           <span class="dts-highlight">${site.name}</span> is a privately-owned, PSEB-registered technology company based in Karachi, Pakistan. Founded in ${site.founded}, we have grown into a trusted partner for businesses across multiple sectors — from national enterprises to international organizations.
         </p>
         <p class="body-text" style="margin-top:12px;max-width:100%">
           We bring deep hands-on expertise in web applications, enterprise software, mobile apps, IT infrastructure, and AI-powered solutions. Our team of engineers, designers, and analysts treats quality and punctuality as core values — delivering every project with precision and professionalism.
         </p>
-        <div class="mv-pair">
-          <div class="mv">
-            <svg class="mi" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <circle cx="14" cy="14" r="13" stroke="rgba(56,189,248,.18)" stroke-width="1"/>
-              <circle cx="14" cy="14" r="4" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
-              <line x1="14" y1="2" x2="14" y2="7" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-              <line x1="14" y1="21" x2="14" y2="26" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-              <line x1="2" y1="14" x2="7" y2="14" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-              <line x1="21" y1="14" x2="26" y2="14" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-            <h4>Mission</h4>
-            <p>To empower businesses with innovative, reliable, and cost-effective IT solutions that drive real, measurable growth.</p>
-          </div>
-          <div class="mv">
-            <svg class="mi" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-              <path d="M14 3L6 8v6c0 5 3.6 9.6 8 11 4.4-1.4 8-6 8-11V8L14 3z" stroke="#2dd4bf" stroke-width="1.5" fill="none"/>
-              <polyline points="9,14 13,18 19,11" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <h4>Vision</h4>
-            <p>To be Pakistan's most trusted digital partner — renowned for excellence, innovation, and lasting client relationships.</p>
-          </div>
-        </div>
+      </div>
+    </div>
+    <div class="mv-pair about-mv rv">
+      <div class="mv">
+        <svg class="mi" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="13" stroke="rgba(56,189,248,.18)" stroke-width="1"/>
+          <circle cx="14" cy="14" r="4" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+          <line x1="14" y1="2" x2="14" y2="7" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="14" y1="21" x2="14" y2="26" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="2" y1="14" x2="7" y2="14" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="21" y1="14" x2="26" y2="14" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <h4>Mission</h4>
+        <p>To empower businesses with innovative, reliable, and cost-effective IT solutions that drive real, measurable growth.</p>
+      </div>
+      <div class="mv">
+        <svg class="mi" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 3L6 8v6c0 5 3.6 9.6 8 11 4.4-1.4 8-6 8-11V8L14 3z" stroke="#2dd4bf" stroke-width="1.5" fill="none"/>
+          <polyline points="9,14 13,18 19,11" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h4>Vision</h4>
+        <p>To be Pakistan's most trusted digital partner — renowned for excellence, innovation, and lasting client relationships.</p>
       </div>
     </div>
   </div>
@@ -174,10 +179,10 @@ module.exports = function home(ctx) {
 
 <section id="services">
   <div class="wrap pad">
-    <div class="srv-head">
+    <div class="srv-head stack">
       <div class="rv">
         <div class="tag">What We Do</div>
-        <h2>Services That <em>Shape</em><br>Your Digital Future</h2>
+        <h2>Services That <em>Shape</em> Your Digital Future</h2>
       </div>
       <div class="rv d2">
         <p class="body-text">From concept to deployment — <span class="dts-highlight">${site.name}</span> builds the digital infrastructure modern businesses depend on.</p>
@@ -193,10 +198,10 @@ module.exports = function home(ctx) {
 
 <section id="case-studies">
   <div class="wrap pad">
-    <div class="srv-head">
+    <div class="srv-head stack">
       <div class="rv">
         <div class="tag">Case Studies</div>
-        <h2>Work That <em>Delivers</em><br>Real Results</h2>
+        <h2>Work That <em>Delivers</em> Real Results</h2>
       </div>
       <div class="rv d2">
         <p class="body-text">A look at how we've helped automotive brands, humanitarian organizations and enterprises build the apps and platforms they run on.</p>
@@ -272,9 +277,11 @@ module.exports = function home(ctx) {
     <div class="owner-section rv">
       <div class="owner-grid">
         <div class="owner-avatar"><img src="images/zarghampg.jpg" alt="Zargham Ullah Khan" width="110" height="110" loading="lazy"></div>
-        <div>
+        <div class="owner-id">
           <div class="owner-name">Zargham Ullah Khan</div>
           <div class="owner-title">Founder &amp; CEO · ${site.name}</div>
+        </div>
+        <div class="owner-body">
           <p class="owner-bio">
             Zargham Ullah Khan is a seasoned technology entrepreneur and the visionary behind <span class="dts-highlight">${site.name}</span>. With over 25 years of experience in the IT industry spanning software engineering, IT infrastructure, and digital transformation, Zargham founded DTS in ${site.founded} and has led it from a startup to one of Pakistan's respected PSEB-registered IT firms.
           </p>
@@ -288,11 +295,6 @@ module.exports = function home(ctx) {
             <span class="o-tag">AI &amp; Automation</span>
             <span class="o-tag">PSEB Certified</span>
             <span class="o-tag">Global Delivery</span>
-          </div>
-          <div class="owner-achievements">
-            <div class="oa-item"><div class="oa-val">25+</div><div class="oa-lab">Years in IT</div></div>
-            <div class="oa-item"><div class="oa-val">5+</div><div class="oa-lab">Countries Served</div></div>
-            <div class="oa-item"><div class="oa-val">200+</div><div class="oa-lab">Projects Delivered</div></div>
           </div>
         </div>
       </div>
