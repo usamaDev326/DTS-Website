@@ -7,7 +7,8 @@ const { href, homeAnchor } = require('../lib');
 
 module.exports = function footer(ctx) {
   const year = new Date().getFullYear();
-  const serviceLinks = [...services, ...products].map(s => `<li><a href="${href(ctx, `services/${s.slug}/`)}">${s.name}</a></li>`).join('\n          ');
+  const serviceLinks = services.map(s => `<li><a href="${href(ctx, `services/${s.slug}/`)}">${s.name}</a></li>`).join('\n          ');
+  const productLinks = products.map(p => `<li><a href="${href(ctx, `products/${p.slug}/`)}">${p.name}</a></li>`).join('\n          ');
 
   return `<footer>
   <div class="wrap">
@@ -30,6 +31,12 @@ module.exports = function footer(ctx) {
         </ul>
       </div>
       <div class="ft-col">
+        <h5>Products</h5>
+        <ul>
+          ${productLinks}
+        </ul>
+      </div>
+      <div class="ft-col">
         <h5>Company</h5>
         <ul>
           <li><a href="${homeAnchor(ctx, 'about')}">About DTS</a></li>
@@ -40,9 +47,8 @@ module.exports = function footer(ctx) {
         </ul>
       </div>
       <div class="ft-col">
-        <h5>Get In Touch</h5>
         <ul class="ft-contact">
-          <li>${icons.pin(14)}<span>${site.address.line1},<br>${site.address.line2}</span></li>
+          <li>${icons.pin(14)}<span class="ft-addr"><span>C-222, 1st Floor,</span> <span>Block 6, Gulshan-e-Iqbal,</span> <span>Karachi, Pakistan</span></span></li>
           <li>${icons.phone(14)}<a href="${site.phoneHref}">${site.phone}</a></li>
           <li>${icons.mail(14)}<a href="mailto:${site.email}">${site.email}</a></li>
         </ul>
