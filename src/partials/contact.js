@@ -10,7 +10,7 @@ let formCount = 0;
 
 // Contact form. `source` is sent with the message so you know which page the lead came from.
 // A `service` that isn't one of the six (e.g. a product demo) is added as an extra, pre-selected option.
-function contactForm({ source, service = '', compact = false, title = 'Send a Message', submit = 'Send Message', placeholder = 'Tell us about your project...' }) {
+function contactForm({ source, service = '', compact = false, title = 'Send a Message', submit = 'Send Message' }) {
   const titles = [...services.map(s => s.title), ...products.map(p => `${p.name} demo`)];
   if (service && !titles.includes(service)) titles.push(service);
   const options = titles
@@ -24,12 +24,12 @@ function contactForm({ source, service = '', compact = false, title = 'Send a Me
       <input type="hidden" name="page" value="${esc(source)}">
       <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="frow">
-        <div class="fg"><label for="${id('n')}">Name *</label><input id="${id('n')}" name="name" type="text" placeholder="Your full name" autocomplete="name" required></div>
-        <div class="fg"><label for="${id('e')}">Email *</label><input id="${id('e')}" name="email" type="email" placeholder="your@email.com" autocomplete="email" required></div>
+        <div class="fg"><label for="${id('n')}">Name *</label><input id="${id('n')}" name="name" type="text" autocomplete="name" required></div>
+        <div class="fg"><label for="${id('e')}">Email *</label><input id="${id('e')}" name="email" type="email" autocomplete="email" required></div>
       </div>
       <div class="frow">
-        <div class="fg"><label for="${id('c')}">Company</label><input id="${id('c')}" name="company" type="text" placeholder="Your company name" autocomplete="organization"></div>
-        <div class="fg"><label for="${id('p')}">Phone</label><input id="${id('p')}" name="phone" type="tel" placeholder="Your phone number" autocomplete="tel"></div>
+        <div class="fg"><label for="${id('c')}">Company</label><input id="${id('c')}" name="company" type="text" autocomplete="organization"></div>
+        <div class="fg"><label for="${id('p')}">Phone</label><input id="${id('p')}" name="phone" type="tel" autocomplete="tel"></div>
       </div>
       <div class="fg">
         <label for="${id('s')}">Service Interested In</label>
@@ -39,7 +39,7 @@ function contactForm({ source, service = '', compact = false, title = 'Send a Me
           <option>Other / Not Sure</option>
         </select>
       </div>
-      <div class="fg"><label for="${id('m')}">Message *</label><textarea id="${id('m')}" name="message" placeholder="${esc(placeholder)}" required></textarea></div>
+      <div class="fg"><label for="${id('m')}">Message *</label><textarea id="${id('m')}" name="message" required></textarea></div>
       ${site.recaptchaSiteKey ? `<div class="f-captcha" data-sitekey="${site.recaptchaSiteKey}"></div>` : ''}
       <button class="f-submit" type="submit">${submit}${icons.arrow()}</button>
       <p class="f-note">We respond within 24 hours · No spam, ever.</p>
