@@ -3,6 +3,7 @@ const site = require('../data/site');
 const services = require('../data/services');
 const products = require('../data/products');
 const { href, homeAnchor } = require('../lib');
+const { badge } = require('./product-badge');
 
 const act = (ctx, key) => (ctx.active === key ? ' class="active"' : '');
 
@@ -12,20 +13,18 @@ module.exports = function header(ctx) {
     .join('\n        ');
 
   const productLinks = products
-    .map(p => `<li><a href="${href(ctx, `services/${p.slug}/`)}"${ctx.serviceSlug === p.slug ? ' class="active"' : ''}><span class="si"><img src="${ctx.root}${p.mark}" alt="" width="16" height="16"></span>${p.name}<span class="n-sub-badge">eQMS</span></a></li>`)
+    .map(p => `<li><a href="${href(ctx, `products/${p.slug}/`)}"${ctx.productSlug === p.slug ? ' class="active"' : ''}><span class="si">${badge(ctx, p, 'sm')}</span><span class="n-sub-txt">${p.name}<small>${p.category}</small></span></a></li>`)
     .join('\n        ');
 
-  const mobServices = [
-    ...services.map(s => `<a href="${href(ctx, `services/${s.slug}/`)}" class="mob-sub">${s.name}</a>`),
-    ...products.map(p => `<a href="${href(ctx, `services/${p.slug}/`)}" class="mob-sub">${p.name}</a>`),
-  ].join('\n    ');
+  const mobServices = services.map(s => `<a href="${href(ctx, `services/${s.slug}/`)}" class="mob-sub">${s.name}</a>`).join('\n    ');
+  const mobProducts = products.map(p => `<a href="${href(ctx, `products/${p.slug}/`)}" class="mob-sub">${p.name}</a>`).join('\n    ');
 
-  // Header buttons: open the eQualitySphere page, and "Request a Demo" = the demo form on that page
-  // (just the anchor when already there).
-  const demoPage = `services/${products[0].slug}/`;
+  // Header buttons: open the eQualitySphere page, and "Request a Demo" = the demo form of the
+  // product being viewed (eQualitySphere's on every other page).
+  const demoPage = `products/${products[0].slug}/`;
   const onProduct = ctx.path === demoPage;
   const productHref = onProduct ? '#' : href(ctx, demoPage);
-  const demo = onProduct ? '#demo' : `${href(ctx, demoPage)}#demo`;
+  const demo = ctx.productSlug ? '#demo' : `${href(ctx, demoPage)}#demo`;
 
   return `<nav id="nav">
   <a href="${ctx.isHome ? '#home' : href(ctx, '')}" class="n-logo" aria-label="${site.name} — Home">
@@ -45,7 +44,11 @@ module.exports = function header(ctx) {
       <a href="${homeAnchor(ctx, 'services')}" data-section="services" aria-haspopup="true"${act(ctx, 'services')}>Services</a>
       <ul class="n-sub">
         ${serviceLinks}
-        <li class="n-sub-label">Our Products</li>
+      </ul>
+    </li>
+    <li class="n-drop">
+      <a href="${href(ctx, 'products/')}" aria-haspopup="true"${act(ctx, 'products')}>Products</a>
+      <ul class="n-sub n-sub-products">
         ${productLinks}
       </ul>
     </li>
@@ -71,6 +74,10 @@ module.exports = function header(ctx) {
   <div class="mob-group">
     <a href="${homeAnchor(ctx, 'services')}">Services</a>
     ${mobServices}
+  </div>
+  <div class="mob-group">
+    <a href="${href(ctx, 'products/')}">Products</a>
+    ${mobProducts}
   </div>
   <a href="${href(ctx, 'case-studies/')}">Case Studies</a>
   <a href="${homeAnchor(ctx, 'clients')}">Clients</a>
