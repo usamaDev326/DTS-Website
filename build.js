@@ -16,7 +16,7 @@ const products = require('./src/data/products');
 const caseStudies = require('./src/data/case-studies');
 const home = require('./src/pages/home');
 const servicePage = require('./src/pages/service');
-const productPage = require('./src/pages/equalitysphere');
+const { productPage, productsIndex, redirectPage } = require('./src/pages/product');
 const { listPage, detailPage } = require('./src/pages/case-studies');
 const contactPage = require('./src/pages/contact');
 const { privacy, terms } = require('./src/pages/legal');
@@ -26,7 +26,8 @@ const notFound = require('./src/pages/not-found');
 const pages = [
   { path: '', active: 'home', isHome: true, render: home },
   ...services.map(s => ({ path: `services/${s.slug}/`, active: 'services', serviceSlug: s.slug, render: ctx => servicePage(ctx, s) })),
-  ...products.map(p => ({ path: `services/${p.slug}/`, active: 'services', serviceSlug: p.slug, render: ctx => productPage(ctx, p) })),
+  { path: 'products/', active: 'products', render: productsIndex },
+  ...products.map(p => ({ path: `products/${p.slug}/`, active: 'products', productSlug: p.slug, render: ctx => productPage(ctx, p) })),
   { path: 'case-studies/', active: 'case-studies', render: listPage },
   ...caseStudies.map(c => ({ path: `case-studies/${c.slug}/`, active: 'case-studies', render: ctx => detailPage(ctx, c) })),
   { path: 'contact/', active: 'contact', render: contactPage },
@@ -44,8 +45,9 @@ function check() {
   }
 }
 
-// A product's screenshots and logo live in its own folder (e.g. equalitysphere/images/) and are served from images/<slug>/.
+// A product with its own folder (e.g. equalitysphere/) has its logo there; it is served from images/<slug>/.
 function copyProductAssets(p) {
+  if (!p.dir) return;
   const dest = path.join(OUT, 'images', p.slug);
   fs.cpSync(path.join(ROOT, p.dir, 'images'), dest, { recursive: true });
   // The mark picks its colours from the OS theme; the site is always dark, so pin the dark-theme colours.
@@ -70,6 +72,9 @@ function build() {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, p.render(ctx));
   }
+  // eQualitySphere used to live at /services/equalitysphere/: keep that address working.
+  fs.mkdirSync(path.join(OUT, 'services', 'equalitysphere'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'services', 'equalitysphere', 'index.html'), redirectPage(`${site.url}/products/equalitysphere/`));
   fs.writeFileSync(path.join(OUT, '404.html'), notFound({ path: '404.html', root: '/', noindex: true }));
 
   const today = new Date().toISOString().slice(0, 10);
