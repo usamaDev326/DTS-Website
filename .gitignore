@@ -2,3 +2,9 @@ mail-config.php
 dist/mail-config.php
 node_modules/
 Thumbs.db
+
+# Product flyers (kept locally, not in the repo)
+*_Flyer.pdf
+
+# Local archives
+*.rar
