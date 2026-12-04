@@ -22,7 +22,7 @@ $MAIL_SITE = [
     'address' => 'C-222, 1st Floor, Block 6, Gulshan-e-Iqbal, Karachi, Pakistan',
 ];
 // Products with a demo form (matched against the "service" field, e.g. "eQualitySphere demo").
-$MAIL_PRODUCTS = ['eQualitySphere'];
+$MAIL_PRODUCTS = ['eQualitySphere', 'Fleet Desk', 'Data Warden', 'PartnerHub', 'Campus360'];
 
 /* ---------- Helpers ---------- */
 function m_e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
