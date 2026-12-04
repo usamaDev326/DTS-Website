@@ -19,7 +19,7 @@ Run `npm run build` again after every change. Don't edit files inside `dist/`, b
 | Phone, email, address, PSEB no., social links | `src/data/site.js` |
 | The 6 services (menu, footer, home cards, service pages) | `src/data/services.js` |
 | Case studies | `src/data/case-studies.js` |
-| eQualitySphere product page (`/services/equalitysphere/`) | content: `equalitysphere/equalitysphere-overview.html` + `equalitysphere/images/`; page wrapper + demo form: `src/pages/equalitysphere.js`; menu entry: `src/data/products.js` |
+| Products (menu, `/products/`, product pages `/products/<slug>/`, demo forms) | content: `src/data/products.js`; page template: `src/pages/product.js`; product icons: `src/partials/product-badge.js` |
 | Header / menu | `src/partials/header.js` |
 | Footer | `src/partials/footer.js` |
 | Contact section + forms | `src/partials/contact.js` |
@@ -32,6 +32,12 @@ Run `npm run build` again after every change. Don't edit files inside `dist/`, b
 2. In `src/data/case-studies.js`, copy an existing entry and give it a new unique `slug`. The slug becomes the URL `/case-studies/<slug>/`.
 3. Set `featured: true` to show it on the Home page (the first 3 featured ones are shown).
 4. Run `npm run build`. The listing page, detail page, filters, related links and `sitemap.xml` update automatically.
+
+## Adding a product
+
+1. In `src/data/products.js`, copy an existing product and give it a new `slug` and `name`. Its page is `/products/<slug>/`; the menu, footer, `/products/` and sitemap update on build.
+2. Add its name to `$MAIL_PRODUCTS` in `mail-templates.php` so demo requests get the thank-you email.
+3. Keep the content to what the product does: no accuracy figures, test results or guarantees.
 
 ## Notes
 
