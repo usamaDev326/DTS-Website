@@ -42,7 +42,7 @@ function contactForm({ source, service = '', compact = false, title = 'Send a Me
       <div class="fg"><label for="${id('m')}">Message *</label><textarea id="${id('m')}" name="message" required></textarea></div>
       ${site.recaptchaSiteKey ? `<div class="f-captcha" data-sitekey="${site.recaptchaSiteKey}"></div>` : ''}
       <button class="f-submit" type="submit">${submit}${icons.arrow()}</button>
-      <p class="f-note">We respond within 24 hours · No spam, ever.</p>
+      <p class="f-note">We will respond within 24 hours.</p>
     </form>`;
 }
 
