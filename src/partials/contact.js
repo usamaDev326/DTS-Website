@@ -11,11 +11,13 @@ let formCount = 0;
 // Contact form. `source` is sent with the message so you know which page the lead came from.
 // A `service` that isn't one of the six (e.g. a product demo) is added as an extra, pre-selected option.
 function contactForm({ source, service = '', compact = false, title = 'Send a Message', submit = 'Send Message' }) {
-  const titles = [...services.map(s => s.title), ...products.map(p => `${p.name} demo`)];
-  if (service && !titles.includes(service)) titles.push(service);
-  const options = titles
-    .map(t => `<option${t === service ? ' selected' : ''}>${esc(t)}</option>`)
-    .join('\n          ');
+  // Options grouped as Services / Product demos.
+  const opt = t => `<option${t === service ? ' selected' : ''}>${esc(t)}</option>`;
+  const serviceTitles = services.map(s => s.title);
+  const demoTitles = products.map(p => `${p.name} demo`);
+  if (service && !serviceTitles.includes(service) && !demoTitles.includes(service)) demoTitles.push(service);
+  const options = `<optgroup label="Services">${serviceTitles.map(opt).join('')}</optgroup>
+          <optgroup label="Product demos">${demoTitles.map(opt).join('')}</optgroup>`;
   const uid = ++formCount;
   const id = name => `f${uid}-${name}`;
 
@@ -34,9 +36,9 @@ function contactForm({ source, service = '', compact = false, title = 'Send a Me
       <div class="fg">
         <label for="${id('s')}">Service Interested In</label>
         <select id="${id('s')}" name="service">
-          <option value="">Select a service...</option>
+          <option value="">Select a service</option>
           ${options}
-          <option>Other / Not Sure</option>
+          <option>Other / Not sure</option>
         </select>
       </div>
       <div class="fg"><label for="${id('m')}">Message *</label><textarea id="${id('m')}" name="message" required></textarea></div>
