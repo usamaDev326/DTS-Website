@@ -248,7 +248,7 @@ const captchaObs = new IntersectionObserver(entries => entries.forEach(e => {
     box.dataset.widget = g.render(box, {
       sitekey: box.dataset.sitekey,
       theme: 'dark',
-      size: box.clientWidth < 262 ? 'compact' : 'normal', // the normal box is 304px wide, shown at 86% (see CSS)
+      size: box.clientWidth < 304 ? 'compact' : 'normal', // the normal box is 304px wide
     });
   }).catch(() => {
     box.textContent = 'The security check could not load. Please turn off your ad blocker or email info@dtspk.com.';
@@ -293,8 +293,7 @@ $$('.js-form').forEach(form => {
         showToast('Message Sent ✓', "We'll get back to you within 24 hours.", 'var(--teal)');
         const keepService = form.elements.service.value;
         form.reset();
-        if (form.classList.contains('compact')) form.elements.service.value = keepService;
-        form.elements.service.dispatchEvent(new Event('change')); // update the custom dropdown's label
+        if (form.classList.contains('compact')) form.elements.service.value = keepService;
       } else {
         const data = await res.json().catch(() => ({}));
         showToast('Error', data.message || 'Something went wrong. Please try again.', 'var(--amber)');
