@@ -293,7 +293,8 @@ $$('.js-form').forEach(form => {
         showToast('Message Sent ✓', "We'll get back to you within 24 hours.", 'var(--teal)');
         const keepService = form.elements.service.value;
         form.reset();
-        if (form.classList.contains('compact')) form.elements.service.value = keepService;
+        if (form.classList.contains('compact')) form.elements.service.value = keepService;
+        form.elements.service.dispatchEvent(new Event('change')); // update the custom dropdown's label
       } else {
         const data = await res.json().catch(() => ({}));
         showToast('Error', data.message || 'Something went wrong. Please try again.', 'var(--amber)');
