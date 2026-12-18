@@ -1428,3 +1428,7 @@ footer{
 .dd-opt:hover,.dd-opt.active{background:rgba(56,189,248,.08);color:var(--text)}
 .dd-opt[aria-selected="true"]{color:var(--sky)}
 .dd-opt[aria-selected="true"]::after{content:'';position:absolute;right:12px;top:50%;width:10px;height:5px;border-left:2px solid var(--sky);border-bottom:2px solid var(--sky);transform:translateY(-70%) rotate(-45deg)}
+
+/* reCAPTCHA shown a little smaller so it sits neatly above the button */
+.f-captcha{min-height:68px;margin-bottom:14px}
+.f-captcha>div{transform:scale(.86);transform-origin:0 0}

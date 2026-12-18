@@ -248,7 +248,7 @@ const captchaObs = new IntersectionObserver(entries => entries.forEach(e => {
     box.dataset.widget = g.render(box, {
       sitekey: box.dataset.sitekey,
       theme: 'dark',
-      size: box.clientWidth < 304 ? 'compact' : 'normal', // the normal box is 304px wide
+      size: box.clientWidth < 262 ? 'compact' : 'normal', // the normal box is 304px wide, shown at 86% (see CSS)
     });
   }).catch(() => {
     box.textContent = 'The security check could not load. Please turn off your ad blocker or email info@dtspk.com.';
