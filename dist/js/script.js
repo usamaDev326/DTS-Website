@@ -145,6 +145,89 @@ function showToast(title, body, color) {
   showToast.t = setTimeout(() => toast.classList.remove('on'), 4500);
 }
 
+// Custom dropdown for the form <select>s: the native list can't be styled, so a button + list is
+// drawn on top. The real <select> stays in the form (hidden) and is what gets submitted.
+$$('.fg select').forEach(sel => {
+  const dd = document.createElement('div');
+  dd.className = 'dd';
+  sel.parentNode.insertBefore(dd, sel);
+  dd.appendChild(sel);
+  sel.classList.add('dd-native');
+  sel.tabIndex = -1;
+  sel.setAttribute('aria-hidden', 'true');
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'dd-btn';
+  btn.id = sel.id;            // the <label for> now points at the button
+  sel.id = sel.id + '-native';
+  btn.setAttribute('aria-haspopup', 'listbox');
+  btn.setAttribute('aria-expanded', 'false');
+  const list = document.createElement('div');
+  list.className = 'dd-list';
+  list.setAttribute('role', 'listbox');
+  dd.append(btn, list);
+
+  const items = [];
+  const addOpt = (o, parent) => {
+    const it = document.createElement('div');
+    it.className = 'dd-opt';
+    it.setAttribute('role', 'option');
+    it.textContent = o.textContent;
+    it.dataset.value = o.value;
+    it.addEventListener('click', () => { choose(it); close(); btn.focus(); });
+    parent.appendChild(it);
+    items.push(it);
+  };
+  [...sel.children].forEach(ch => {
+    if (ch.tagName === 'OPTGROUP') {
+      const g = document.createElement('div');
+      g.className = 'dd-group';
+      g.innerHTML = `<div class="dd-group-label"></div>`;
+      g.firstChild.textContent = ch.label;
+      [...ch.children].forEach(o => addOpt(o, g));
+      list.appendChild(g);
+    } else if (ch.value !== '') addOpt(ch, list);  // the empty "Select a service" is only the button text
+  });
+
+  const sync = () => {
+    const o = sel.options[sel.selectedIndex];
+    btn.textContent = o ? o.textContent : '';
+    btn.classList.toggle('empty', !sel.value);
+    items.forEach(it => it.setAttribute('aria-selected', String(it.dataset.value === sel.value && !!sel.value)));
+  };
+  const choose = it => { sel.value = it.dataset.value; sel.dispatchEvent(new Event('change', { bubbles: true })); };
+  let active = -1;
+  const setActive = i => {
+    items.forEach(x => x.classList.remove('active'));
+    active = (i + items.length) % items.length;
+    items[active].classList.add('active');
+    items[active].scrollIntoView({ block: 'nearest' });
+  };
+  const open = () => {
+    $$('.dd.open').forEach(o => o !== dd && o.classList.remove('open'));
+    dd.classList.add('open');
+    btn.setAttribute('aria-expanded', 'true');
+    setActive(Math.max(0, items.findIndex(x => x.dataset.value === sel.value)));
+  };
+  const close = () => { dd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+
+  btn.addEventListener('click', () => (dd.classList.contains('open') ? close() : open()));
+  btn.addEventListener('keydown', e => {
+    const isOpen = dd.classList.contains('open');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!isOpen) return open();
+      setActive(active + (e.key === 'ArrowDown' ? 1 : -1));
+    } else if ((e.key === 'Enter' || e.key === ' ') && isOpen) {
+      e.preventDefault(); choose(items[active]); close();
+    } else if (e.key === 'Escape' || e.key === 'Tab') close();
+  });
+  document.addEventListener('click', e => { if (!dd.contains(e.target)) close(); });
+  sel.addEventListener('change', sync);
+  sync();
+});
+
 // reCAPTCHA: Google's script is loaded only when a form comes near the screen.
 let captchaReady;
 function loadCaptcha() {
@@ -165,7 +248,7 @@ const captchaObs = new IntersectionObserver(entries => entries.forEach(e => {
     box.dataset.widget = g.render(box, {
       sitekey: box.dataset.sitekey,
       theme: 'dark',
-      size: box.clientWidth < 304 ? 'compact' : 'normal', // the normal box is 304px wide
+      size: box.clientWidth < 262 ? 'compact' : 'normal', // the normal box is 304px wide, shown at 86% (see CSS)
     });
   }).catch(() => {
     box.textContent = 'The security check could not load. Please turn off your ad blocker or email info@dtspk.com.';
@@ -211,6 +294,7 @@ $$('.js-form').forEach(form => {
         const keepService = form.elements.service.value;
         form.reset();
         if (form.classList.contains('compact')) form.elements.service.value = keepService;
+        form.elements.service.dispatchEvent(new Event('change')); // update the custom dropdown's label
       } else {
         const data = await res.json().catch(() => ({}));
         showToast('Error', data.message || 'Something went wrong. Please try again.', 'var(--amber)');
