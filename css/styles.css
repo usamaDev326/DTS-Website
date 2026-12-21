@@ -502,7 +502,7 @@ h1.hero-h .accent-word{
   transition:transform .22s,box-shadow .22s;
 }
 .cl-chip:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(56,189,248,.18)}
-.cl-chip img{width:100%;height:100%;object-fit:contain}
+.cl-chip img{max-width:100%;max-height:100%;object-fit:contain}
 .cl-name{font-family:var(--font-head);font-size:.92rem;font-weight:700;color:#0b1a33;text-align:center;line-height:1.3}
 
 /* ---------- Team ---------- */
@@ -1432,3 +1432,46 @@ footer{
 /* reCAPTCHA shown a little smaller so it sits neatly above the button */
 .f-captcha{min-height:68px;margin-bottom:14px}
 .f-captcha>div{transform:scale(.86);transform-origin:0 0}
+/* Client names with a small country flag in the founder bio */
+.o-client{white-space:nowrap;color:var(--text)}
+.o-flag{display:inline-block;vertical-align:-1px;margin-left:5px;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
+/* Extra service sections (Dynamics 365, SharePoint) */
+.sx-what{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:center}
+.sx-what h2{margin-bottom:16px}
+.sx-what .body-text{max-width:none;margin-bottom:14px}
+.sx-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.sx-list li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem;color:var(--text)}
+.sx-list svg{flex-shrink:0;margin-top:6px}
+.sx-note{padding:32px;border-radius:var(--r);background:var(--highlight-bg);border:1px solid var(--highlight-border)}
+.sx-note h3{font-family:var(--font-head);font-size:1.2rem;margin-bottom:10px}
+.sx-note p{color:var(--muted2);line-height:1.8}
+.sx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sx-card{padding:26px;border-radius:var(--r);background:var(--card);border:1px solid var(--line)}
+.sx-kicker{display:inline-block;margin-bottom:12px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.sx-card h3{font-family:var(--font-head);font-size:1.1rem;margin-bottom:8px}
+.sx-card p{font-size:.92rem;color:var(--muted2);line-height:1.7}
+.sx-card ul{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:7px}
+.sx-card li{display:flex;gap:8px;align-items:center;font-size:.86rem;color:var(--text)}
+.sx-table-wrap{margin-top:40px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);overflow:hidden}
+.sx-table-title{padding:20px 24px;font-family:var(--font-head);font-size:1.05rem;border-bottom:1px solid var(--line)}
+.sx-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.sx-table thead th{padding:12px 24px;text-align:left;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);background:rgba(255,255,255,.02)}
+.sx-table tbody th,.sx-table td{padding:14px 24px;border-top:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.6}
+.sx-table tbody th{width:24%;font-weight:600;color:var(--text)}
+.sx-table td{color:var(--muted2)}
+.sx-faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.sx-rel{display:flex;align-items:center;gap:14px;margin-top:28px;padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line2);transition:border-color .2s}
+.sx-rel:hover{border-color:var(--sky)}
+.sx-rel small{display:block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.sx-rel>span:nth-child(2){flex:1;font-weight:600}
+.sx-faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.sx-faq details:first-child{border-top:1px solid var(--line)}
+.sx-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:600;color:var(--text)}
+.sx-faq summary::-webkit-details-marker{display:none}
+.sx-faq summary::after{content:'+';color:var(--sky);font-size:1.3rem;line-height:1;transition:transform .2s}
+.sx-faq details[open] summary::after{transform:rotate(45deg)}
+.sx-faq p{margin-top:10px;color:var(--muted2);line-height:1.75;font-size:.94rem}
+@media(max-width:1024px){.sx-what,.sx-faq-grid{grid-template-columns:1fr;gap:28px}.sx-cards{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.sx-cards{grid-template-columns:1fr}.sx-table thead{display:none}.sx-table tr{display:block;padding:12px 18px;border-top:1px solid var(--line)}.sx-table tbody th,.sx-table td{display:block;width:auto;padding:2px 0;border:0}}
+/* Home: 8 services fit in two rows of four */
+@media(min-width:1061px){.srv-grid{grid-template-columns:repeat(4,1fr)}}
