@@ -4,6 +4,7 @@ module.exports = {
   short: 'DTS',
   url: 'https://dtspk.com',
   founded: 2013,
+  experienceYears: 14, // shown as "14+ years" across the site
   phone: '+92-333-3123428',
   phoneHref: 'tel:+923333123428',
   email: 'info@dtspk.com',

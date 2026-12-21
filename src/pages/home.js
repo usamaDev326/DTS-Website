@@ -8,9 +8,19 @@ const { contactSection } = require('../partials/contact');
 const icons = require('../partials/icons');
 const { href } = require('../lib');
 
+// Small country flags (inline SVG, 3:2) shown after client names in the founder bio.
+const FLAGS = {
+  pk: ['Pakistan', '<rect width="30" height="20" fill="#01411C"/><rect width="7.5" height="20" fill="#fff"/><circle cx="19" cy="10" r="5.6" fill="#fff"/><circle cx="20.6" cy="8.9" r="5" fill="#01411C"/><polygon points="22.3,6.1 22.9,7.9 24.8,7.9 23.3,9 23.8,10.8 22.3,9.7 20.8,10.8 21.3,9 19.8,7.9 21.7,7.9" fill="#fff"/>'],
+  ae: ['United Arab Emirates', '<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#00732F"/><rect y="13.33" width="30" height="6.67" fill="#000"/><rect width="8" height="20" fill="#FF0000"/>'],
+  kw: ['Kuwait', '<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#007A3D"/><rect y="13.33" width="30" height="6.67" fill="#CE1126"/><polygon points="0,0 7.5,6.67 7.5,13.33 0,20" fill="#000"/>'],
+  jo: ['Jordan', '<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#000"/><rect y="13.33" width="30" height="6.67" fill="#007A3D"/><polygon points="0,0 15,10 0,20" fill="#CE1126"/><circle cx="5" cy="10" r="1.4" fill="#fff"/>'],
+  au: ['Australia', '<rect width="30" height="20" fill="#012169"/><path d="M0,0 15,10M15,0 0,10" stroke="#fff" stroke-width="2"/><path d="M0,0 15,10M15,0 0,10" stroke="#E4002B" stroke-width=".8"/><path d="M7.5,0V10M0,5H15" stroke="#fff" stroke-width="3"/><path d="M7.5,0V10M0,5H15" stroke="#E4002B" stroke-width="1.6"/><circle cx="7.5" cy="15" r="1.7" fill="#fff"/><circle cx="22.5" cy="4" r=".9" fill="#fff"/><circle cx="19" cy="9" r=".9" fill="#fff"/><circle cx="25.5" cy="8" r=".9" fill="#fff"/><circle cx="22.5" cy="16" r="1" fill="#fff"/>'],
+};
+const client = (name, cc) => `<span class="o-client">${name}<svg class="o-flag" viewBox="0 0 30 20" width="18" height="12" role="img" aria-label="${FLAGS[cc][0]}"><title>${FLAGS[cc][0]}</title>${FLAGS[cc][1]}</svg></span>`;
+
 module.exports = function home(ctx) {
   const year = new Date().getFullYear();
-  const years = `${year - site.founded - 1}+`; // conservative "12+" style figure
+  const years = `${site.experienceYears}+`;
   const featured = caseStudies.filter(c => c.featured).slice(0, 3);
   const H = "font-family='Plus Jakarta Sans,sans-serif'";
   const M = "font-family='Inter,sans-serif'";
@@ -245,7 +255,7 @@ module.exports = function home(ctx) {
           Our diverse team collaborates across disciplines to deliver exceptional results. Each member brings deep expertise and a passion for technology — all under the leadership of <span class="dts-highlight">${site.name}</span>.
         </p>
         <div class="bars" id="teamBars">
-          ${[['Web Development', 95], ['Mobile App Development', 92], ['Custom Software & ERP', 90], ['UI/UX Design', 90], ['Microsoft Dynamics & Power Platform', 88], ['IT Infrastructure', 87], ['AI Chatbots & Automation', 85]]
+          ${[['Microsoft Dynamics & Power Platform', 88], ['Microsoft SharePoint', 86], ['Web Development', 95], ['Mobile App Development', 92], ['Custom Software & ERP', 90], ['AI Chatbots & Automation', 85]]
             .map(([n, w]) => `<div class="bar"><div class="bar-top"><span class="bar-name">${n.replace('&', '&amp;')}</span><span class="bar-val">${w}%</span></div><div class="bar-track"><div class="bar-fill" data-w="${w}"></div></div></div>`)
             .join('\n          ')}
         </div>
@@ -276,17 +286,17 @@ module.exports = function home(ctx) {
 
     <div class="owner-section rv">
       <div class="owner-grid">
-        <div class="owner-avatar"><img src="images/zarghampg.jpg" alt="Zargham Ullah Khan" width="110" height="110" loading="lazy"></div>
+        <div class="owner-avatar"><img src="images/zargham-avatar.png" alt="Zargham Ullah Khan" width="110" height="110" loading="lazy"></div>
         <div class="owner-id">
           <div class="owner-name">Zargham Ullah Khan</div>
           <div class="owner-title">Founder &amp; CEO · ${site.name}</div>
         </div>
         <div class="owner-body">
           <p class="owner-bio">
-            Zargham Ullah Khan is a seasoned technology entrepreneur and the visionary behind <span class="dts-highlight">${site.name}</span>. With over 25 years of experience in the IT industry spanning software engineering, IT infrastructure, and digital transformation, Zargham founded DTS in ${site.founded} and has led it from a startup to one of Pakistan's respected PSEB-registered IT firms.
+            Zargham Ullah Khan is a seasoned technology entrepreneur and the visionary behind <span class="dts-highlight">${site.name}</span>. With over 30 years of experience in the IT industry spanning software engineering, IT infrastructure, and digital transformation, Zargham founded DTS in ${site.founded} and has led it from a startup to one of Pakistan's respected PSEB-registered IT firms.
           </p>
           <p class="owner-bio">
-            His international exposure spans collaborations with clients and technology partners across the Middle East, South Asia, and beyond — including organizations in the UAE, Jordan, and Australia. He has steered projects for marquee clients such as Lucky Cement, Changan, KCCI, Mazaya Holding, and Abu-Ghazaleh Intellectual Property, among others. A firm believer in delivering value through cutting-edge technology, Zargham has built a team culture rooted in precision, accountability, and client-first thinking.
+            His international exposure spans collaborations with clients and technology partners across the Middle East, South Asia, and beyond — including organizations in the UAE, Jordan, and Australia. He has steered projects for marquee clients such as ${client('MAA International', 'au')}, ${client('Lucky Cement', 'pk')}, ${client('Changan', 'pk')}, ${client('KCCI', 'ae')}, ${client('Mazaya Holding', 'kw')} and ${client('Abu-Ghazaleh Intellectual Property', 'jo')}, among others. A firm believer in delivering value through cutting-edge technology, Zargham has built a team culture rooted in precision, accountability, and client-first thinking.
           </p>
           <div class="owner-tags">
             <span class="o-tag">IT Leadership</span>
