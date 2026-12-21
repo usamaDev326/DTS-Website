@@ -17,7 +17,7 @@ Run `npm run build` again after every change. Don't edit files inside `dist/`, b
 | What | File |
 |---|---|
 | Phone, email, address, PSEB no., social links | `src/data/site.js` |
-| The 6 services (menu, footer, home cards, service pages) | `src/data/services.js` |
+| Services (menu, footer, home cards, service pages) | `src/data/services.js` |
 | Case studies | `src/data/case-studies.js` |
 | Products (menu, `/products/`, product pages `/products/<slug>/`, demo forms) | content: `src/data/products.js`; page template: `src/pages/product.js`; product icons: `src/partials/product-badge.js` |
 | Header / menu | `src/partials/header.js` |
