@@ -11,3 +11,12 @@ Thumbs.db
 
 # Built site (run "npm run build" to create it)
 dist/
+
+# Client proposals and documents
+*Proposal*.pdf
+
+# Product brochures (kept locally; the site uses copies in images/<product>/)
+brochure/
+
+# Full-size original of the founder photo (the site uses zargham-avatar.png)
+images/Zargham.png
