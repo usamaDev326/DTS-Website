@@ -79,26 +79,26 @@ if (team) {
 
 /* ---------- Clients carousel ---------- */
 const clients = [
-  { src: 'images/changan_150x150.webp', name: 'Changan' },
-  { src: 'images/kcci.png', name: 'KCCI' },
-  { src: 'images/lucky.png', name: 'Lucky Cement' },
-  { src: 'images/Abu-Ghazaleh-Intellectual-Property.jpg', name: 'Abu-Ghazaleh IP' },
-  { src: 'images/tip.png', name: 'Textile Institute' },
-  { src: 'images/enar.png', name: 'Enar Petrotech' },
-  { src: 'images/kh_international.jpg', name: 'KH International' },
-  { src: 'images/kwt.jpg', name: 'Karachi Water Tech' },
-  { src: 'images/maanew.png', name: 'Maa International' },
-  { src: 'images/mazayaholding.png', name: 'Mazaya Holding' },
-  { src: 'images/nexgenme.jpg', name: 'NexGen Technologies' },
-  { src: 'images/Pakistan-Automobile.jpg', name: 'Pakistan Automobile' },
-  { src: 'images/uniferoz-pharma.png', name: 'Uniferoz Pharma' },
-  { src: 'images/indigo.png', name: 'Indigo' },
-  { src: 'images/Permaculture-Research-Institute.png', name: 'Permaculture Research' },
-  { src: 'images/zaytunacrop.png', name: 'Zaytuna Farm' },
-  { src: 'images/mob-logo.png', name: 'Smart Machine' },
-  { src: 'images/over-IP_150x150.jpg', name: 'Over IP' },
-  { src: 'images/Isra.jpg', name: 'Islamic Scholars Academy' },
-  { src: 'images/Henx1.jpg', name: 'HENX Investment' },
+  { src: 'images/changan_150x150.webp', name: 'Changan', scale: 1.45 }, // webp has empty margins, so shown larger
+  { src: 'images/clients/kcci.png', name: 'KCCI' },
+  { src: 'images/clients/lucky.png', name: 'Lucky Cement' },
+  { src: 'images/clients/Abu-Ghazaleh-Intellectual-Property.png', name: 'Abu-Ghazaleh IP' },
+  { src: 'images/clients/tip.png', name: 'Textile Institute' },
+  { src: 'images/clients/enar.png', name: 'Enar Petrotech' },
+  { src: 'images/clients/kh_international.png', name: 'KH International' },
+  { src: 'images/clients/kwt.png', name: 'Karachi Water Tech' },
+  { src: 'images/clients/maanew.png', name: 'Maa International' },
+  { src: 'images/clients/mazayaholding.png', name: 'Mazaya Holding' },
+  { src: 'images/clients/nexgenme.png', name: 'NexGen Technologies' },
+  { src: 'images/clients/Pakistan-Automobile.png', name: 'Pakistan Automobile' },
+  { src: 'images/clients/uniferoz-pharma.png', name: 'Uniferoz Pharma' },
+  { src: 'images/clients/indigo.png', name: 'Indigo' },
+  { src: 'images/clients/Permaculture-Research-Institute.png', name: 'Permaculture Research' },
+  { src: 'images/clients/zaytunacrop.png', name: 'Zaytuna Farm' },
+  { src: 'images/clients/mob-logo.png', name: 'Smart Machine' },
+  { src: 'images/clients/over-IP_150x150.png', name: 'Over IP' },
+  { src: 'images/clients/Isra.png', name: 'Islamic Scholars Academy' },
+  { src: 'images/clients/Henx1.png', name: 'HENX Investment' },
 ];
 const track = $('#clTrack');
 if (track) {
@@ -108,6 +108,15 @@ if (track) {
     if (i >= clients.length) chip.setAttribute('aria-hidden', 'true');
     const img = document.createElement('img');
     img.src = c.src; img.alt = c.name; img.title = c.name; img.loading = 'lazy';
+    // Same visual weight for every logo: wide logos get more width, tall/square ones less.
+    img.onload = () => {
+      const r = img.naturalWidth / img.naturalHeight;
+      const k = c.scale || 1, AREA = 9900 * k * k, MAX_W = 205 * k, MAX_H = 92 * k;
+      let w = Math.sqrt(AREA * r), h = w / r;
+      if (w > MAX_W) { w = MAX_W; h = w / r; }
+      if (h > MAX_H) { h = MAX_H; w = h * r; }
+      img.style.width = Math.round(w) + 'px'; img.style.height = Math.round(h) + 'px';
+    };
     img.onerror = () => {
       img.remove();
       const span = document.createElement('span');
