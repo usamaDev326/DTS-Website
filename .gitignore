@@ -8,3 +8,6 @@ Thumbs.db
 
 # Local archives
 *.rar
+
+# Built site (run "npm run build" to create it)
+dist/
