@@ -79,8 +79,8 @@ if (team) {
 
 /* ---------- Clients carousel ---------- */
 const clients = [
-  { src: 'images/changan_150x150.webp', name: 'Changan', scale: 1.45 }, // webp has empty margins, so shown larger
-  { src: 'images/clients/kcci.png', name: 'KCCI' },
+  { src: 'images/clients/changan-pakistan.png', name: 'Changan Pakistan' },
+  { src: 'images/clients/kcci.png', name: 'Karachi Chamber of Commerce & Industry' },
   { src: 'images/clients/lucky.png', name: 'Lucky Cement' },
   { src: 'images/clients/Abu-Ghazaleh-Intellectual-Property.png', name: 'Abu-Ghazaleh IP' },
   { src: 'images/clients/tip.png', name: 'Textile Institute' },
@@ -100,35 +100,40 @@ const clients = [
   { src: 'images/clients/Isra.png', name: 'Islamic Scholars Academy' },
   { src: 'images/clients/Henx1.png', name: 'HENX Investment' },
 ];
-const track = $('#clTrack');
-if (track) {
-  [...clients, ...clients].forEach((c, i) => {
-    const chip = document.createElement('div');
-    chip.className = 'cl-chip';
-    if (i >= clients.length) chip.setAttribute('aria-hidden', 'true');
-    const img = document.createElement('img');
-    img.src = c.src; img.alt = c.name; img.title = c.name; img.loading = 'lazy';
-    // Same visual weight for every logo: wide logos get more width, tall/square ones less.
-    img.onload = () => {
-      const r = img.naturalWidth / img.naturalHeight;
-      const k = c.scale || 1, AREA = 9900 * k * k, MAX_W = 205 * k, MAX_H = 92 * k;
-      let w = Math.sqrt(AREA * r), h = w / r;
-      if (w > MAX_W) { w = MAX_W; h = w / r; }
-      if (h > MAX_H) { h = MAX_H; w = h * r; }
-      img.style.width = Math.round(w) + 'px'; img.style.height = Math.round(h) + 'px';
-    };
-    img.onerror = () => {
-      img.remove();
-      const span = document.createElement('span');
-      span.className = 'cl-name'; span.textContent = c.name;
-      chip.appendChild(span);
-    };
-    chip.appendChild(img);
-    track.appendChild(chip);
+// Two rows moving in opposite directions; each row is repeated once so the loop is seamless.
+const rows = [$('#clTrack'), $('#clTrack2')];
+if (rows[0] && rows[1]) {
+  const half = Math.ceil(clients.length / 2);
+  [clients.slice(0, half), clients.slice(half)].forEach((list, r) => {
+    const track = rows[r];
+    [...list, ...list].forEach((c, i) => {
+      const chip = document.createElement('div');
+      chip.className = 'cl-chip';
+      if (i >= list.length) chip.setAttribute('aria-hidden', 'true');
+      const img = document.createElement('img');
+      img.src = c.src; img.alt = c.name; img.title = c.name; img.loading = 'lazy';
+      // Same visual weight for every logo: wide logos get more width, tall/square ones less.
+      img.onload = () => {
+        const ratio = img.naturalWidth / img.naturalHeight;
+        const k = c.scale || 1, AREA = 5200 * k * k, MAX_W = 165 * k, MAX_H = 62 * k;
+        let w = Math.sqrt(AREA * ratio), h = w / ratio;
+        if (w > MAX_W) { w = MAX_W; h = w / ratio; }
+        if (h > MAX_H) { h = MAX_H; w = h * ratio; }
+        img.style.width = Math.round(w) + 'px'; img.style.height = Math.round(h) + 'px';
+      };
+      img.onerror = () => {
+        img.remove();
+        const span = document.createElement('span');
+        span.className = 'cl-name'; span.textContent = c.name;
+        chip.appendChild(span);
+      };
+      chip.appendChild(img);
+      track.appendChild(chip);
+    });
   });
-  const scroller = $('.cl-scroll');
-  scroller.addEventListener('mouseenter', () => track.style.animationPlayState = 'paused');
-  scroller.addEventListener('mouseleave', () => track.style.animationPlayState = 'running');
+  const panel = $('.cl-panel');
+  panel.addEventListener('mouseenter', () => rows.forEach(t => t.style.animationPlayState = 'paused'));
+  panel.addEventListener('mouseleave', () => rows.forEach(t => t.style.animationPlayState = 'running'));
 }
 
 /* ---------- Case study filters ---------- */
@@ -264,6 +269,12 @@ const captchaObs = new IntersectionObserver(entries => entries.forEach(e => {
   });
 }), { rootMargin: '400px' });
 $$('.f-captcha').forEach(b => captchaObs.observe(b));
+
+// Demo forms: the heading follows the product chosen in the list ("DeepDMS demo" → "Request a DeepDMS Demo").
+$$('.js-form[data-demo]').forEach(form => {
+  const sel = form.elements.service, h = $('h4', form);
+  sel.addEventListener('change', () => { if (sel.value) { const n = sel.value.replace(/ demo$/i, ''); const span = document.createElement('span'); span.className = 'f-prod'; span.textContent = n; h.replaceChildren('Request ' + (/^[aeiou]/i.test(n) ? 'an ' : 'a '), span, ' Demo'); } });
+});
 
 $$('.js-form').forEach(form => {
   form.addEventListener('submit', async e => {
