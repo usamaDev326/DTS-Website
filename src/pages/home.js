@@ -57,7 +57,7 @@ module.exports = function home(ctx) {
             <div class="orbit-node on2-b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="#a78bfa"/></svg></div>
             <div class="orbit-node on2-c"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
           </div>
-          <div class="orb-center"><img src="images/logo.png" alt=""></div>
+          <div class="orb-center"><img src="images/logo.png" alt="DTS logo"></div>
           <div class="hero-card hcard-1"><div class="hc-top">Founded</div><div class="hc-val">${site.founded}</div><div class="hc-label">Karachi, Pakistan</div></div>
           <div class="hero-card hcard-2"><div class="hc-top">Projects</div><div class="hc-val">200+</div><div class="hc-label">Successfully Delivered</div></div>
           <div class="hero-card hcard-3"><div class="hc-top">Products</div><div class="hc-val">3</div><div class="hc-label">Built in-house</div></div>
@@ -310,7 +310,7 @@ ${contactSection(ctx, { source: 'Home' })}`;
 
   return layout(ctx, {
     title: `${site.name} | IT & Software Solutions Pakistan`,
-    description: `${site.name} (DTS) is Pakistan's trusted IT company since ${site.founded}: Microsoft D365 CRM, SharePoint Online, AI chatbots, web, mobile and custom software development.`,
+    description: `${site.name} (DTS), Karachi: Microsoft D365 CRM, SharePoint Online, AI chatbots, web, mobile and custom software development since ${site.founded}.`,
     bodyClass: 'is-home',
     jsonLd: [{
       '@context': 'https://schema.org',
