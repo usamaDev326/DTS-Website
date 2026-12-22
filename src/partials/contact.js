@@ -10,41 +10,43 @@ let formCount = 0;
 
 // Contact form. `source` is sent with the message so you know which page the lead came from.
 // A `service` that isn't one of the six (e.g. a product demo) is added as an extra, pre-selected option.
-function contactForm({ source, service = '', compact = false, title = 'Send a Message', submit = 'Send Message' }) {
-  // Options grouped as Services / Product demos.
-  const opt = t => `<option${t === service ? ' selected' : ''}>${esc(t)}</option>`;
+// demo: true → product demo form: only products in the list, and the heading follows the chosen product.
+function contactForm({ source, service = '', compact = false, title = 'Send a Message', submit = 'Send Message', demo = false, kicker = '', sub = '', single = false }) {
+  // Options grouped as Services / Product demos (demo forms: products only).
+  const opt = t => `<option value="${esc(t)}"${t === service ? ' selected' : ''}>${esc(t.replace(/ demo$/i, ''))}</option>`;
   const serviceTitles = services.map(s => s.title);
   const demoTitles = products.map(p => `${p.name} demo`);
   if (service && !serviceTitles.includes(service) && !demoTitles.includes(service)) demoTitles.push(service);
-  const options = `<optgroup label="Services">${serviceTitles.map(opt).join('')}</optgroup>
+  const options = demo
+    ? demoTitles.map(opt).join('')
+    : `<optgroup label="Services">${serviceTitles.map(opt).join('')}</optgroup>
           <optgroup label="Product demos">${demoTitles.map(opt).join('')}</optgroup>`;
   const uid = ++formCount;
   const id = name => `f${uid}-${name}`;
 
-  return `<form class="c-form js-form${compact ? ' compact' : ''}" action="${site.formEndpoint}" method="POST" novalidate>
-      <h4>${title}</h4>
+  return `<form class="c-form js-form${compact ? ' compact' : ''}${single ? ' single' : ''}"${demo ? ' data-demo' : ''} action="${site.formEndpoint}" method="POST" novalidate>
+      ${kicker ? `<div class="f-kicker">${kicker}</div>` : ''}<h4>${title}</h4>${sub ? `<p class="f-sub">${sub}</p>` : ''}
       <input type="hidden" name="page" value="${esc(source)}">
       <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="frow">
-        <div class="fg"><label for="${id('n')}">Name *</label><input id="${id('n')}" name="name" type="text" autocomplete="name" required></div>
-        <div class="fg"><label for="${id('e')}">Email *</label><input id="${id('e')}" name="email" type="email" autocomplete="email" required></div>
+        <div class="fg"><label for="${id('n')}">Name <span class="req">*</span></label><input id="${id('n')}" name="name" type="text" autocomplete="name" required></div>
+        <div class="fg"><label for="${id('e')}">Email <span class="req">*</span></label><input id="${id('e')}" name="email" type="email" autocomplete="email" required></div>
       </div>
       <div class="frow">
         <div class="fg"><label for="${id('c')}">Company</label><input id="${id('c')}" name="company" type="text" autocomplete="organization"></div>
         <div class="fg"><label for="${id('p')}">Phone</label><input id="${id('p')}" name="phone" type="tel" autocomplete="tel"></div>
       </div>
       <div class="fg">
-        <label for="${id('s')}">Service Interested In</label>
+        <label for="${id('s')}">${demo ? 'Product' : 'Interested in'}</label>
         <select id="${id('s')}" name="service">
-          <option value="">Select a service</option>
+          <option value="">${demo ? 'Select a product' : 'Select an option'}</option>
           ${options}
-          <option>Other / Not sure</option>
+          ${demo ? '' : '<option>Other / Not sure</option>'}
         </select>
       </div>
-      <div class="fg"><label for="${id('m')}">Message *</label><textarea id="${id('m')}" name="message" required></textarea></div>
+      <div class="fg"><label for="${id('m')}">Message <span class="req">*</span></label><textarea id="${id('m')}" name="message" required></textarea></div>
       ${site.recaptchaSiteKey ? `<div class="f-captcha" data-sitekey="${site.recaptchaSiteKey}"></div>` : ''}
       <button class="f-submit" type="submit">${submit}${icons.arrow()}</button>
-      <p class="f-note">We will respond within 24 hours.</p>
     </form>`;
 }
 
@@ -62,10 +64,6 @@ function contactInfo() {
           <div class="ci">
             <div class="ci-ico">${icons.mail()}</div>
             <div class="ci-body"><div class="cil">Email</div><div class="civ"><a href="mailto:${site.email}">${site.email}</a></div></div>
-          </div>
-          <div class="ci">
-            <div class="ci-ico">${icons.doc()}</div>
-            <div class="ci-body"><div class="cil">PSEB Registration</div><div class="civ">${site.pseb}</div></div>
           </div>
         </div>`;
 }
