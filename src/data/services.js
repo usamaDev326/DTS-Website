@@ -11,8 +11,8 @@ module.exports = [
     color: '#a78bfa',
     icon: c => icon(c, '<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>'),
     card: 'Microsoft D365 CRM, Power Apps, Power Automate and Power Pages, delivered by a dedicated offshore team.',
-    metaTitle: 'Microsoft D365 CRM Offshore Development Partner | Power Apps & CRM Services',
-    metaDescription: 'Dynamics Technology Systems gives Microsoft partners, ISVs and enterprises a dedicated offshore team for Microsoft D365 CRM, Power Apps, Power Automate and Power Pages.',
+    metaTitle: 'Microsoft D365 CRM & Power Platform Offshore Development',
+    metaDescription: 'Dedicated offshore team for Microsoft D365 CRM, Power Apps, Power Automate and Power Pages, for Microsoft partners, ISVs and enterprises.',
     headline: 'Your offshore <em>Microsoft D365 CRM</em> development team',
     intro: [
       'Dynamics Technology Systems (DTS) gives Microsoft partners, ISVs and enterprises a dedicated offshore team for Microsoft D365 CRM, Power Apps, Power Automate and Power Pages.',
@@ -95,7 +95,7 @@ module.exports = [
     color: '#2dd4bf',
     icon: c => icon(c, '<circle cx="9" cy="9" r="6"/><circle cx="15.5" cy="15" r="5"/><rect x="2" y="7" width="9" height="10" rx="1.5"/>'),
     card: 'Intranets, document management, SPFx solutions, migration and workflow automation on SharePoint and Microsoft 365.',
-    metaTitle: 'SharePoint Offshore Development Services | SPFx, Intranet & Migration',
+    metaTitle: 'Microsoft SharePoint Online Development Services',
     metaDescription: 'Dedicated SharePoint engineers from Dynamics Technology Systems for intranets, document management, SPFx solutions, migration and workflow automation.',
     headline: 'SharePoint that fits <em>how you work</em>',
     intro: [
