@@ -1,5 +1,7 @@
 // DTS's own software products. Each one has its own page at /products/<slug>/, is listed in the
-// "Products" menu, on /products/ and in the footer, and gets a demo form.
+// "Products" menu and in the footer, and gets a demo form.
+//   hidden: true  → no page, not listed anywhere
+//   soon: true    → listed as "Coming soon", no page
 //
 // Content is based on the product flyers, kept to what the product does. Avoid adding test
 // results, accuracy figures or guarantees here: the page is a public commitment.
@@ -13,9 +15,10 @@
 //   steps    { eyebrow, title, steps: [[title, text]] }                            getting-started arrows
 //   split    { left: [...parts], right: [...parts] }   parts: { h, chips } | { h, text } | { h, steps } | { h, table } | { h, list } | { dark: true, h, defs }
 //   facts    { items: [[icon, title, text]] }                                       small icon facts row
+//   shot     { eyebrow, title, text, items, img, alt, flip }                       screenshot next to text
 //   chips    { eyebrow, items, note }
 //   spotlight { ... }                                                              MindPop360 feature box
-module.exports = [
+const all = [
   {
     slug: 'equalitysphere',
     name: 'eQualitySphere',
@@ -23,7 +26,7 @@ module.exports = [
     mark: 'images/equalitysphere/logo.svg',   // optional: own logo in place of the code tile
     logo: 'images/equalitysphere/logo.png',
     dir: 'equalitysphere',                     // optional: folder whose images/ and logo.svg are copied to images/<slug>/
-    category: 'Pharma Quality & Safety',
+    category: 'Quality & Safety',
     short: 'GMP quality management and pharmacovigilance on one governed core, with one audit trail.',
     kicker: 'Electronic Quality Management & Pharmacovigilance',
     title: 'GMP quality and drug safety in one system, <em>with one audit trail.</em>',
@@ -83,7 +86,200 @@ module.exports = [
   },
 
   {
+    slug: 'stewardarc',
+    name: 'StewardArc',
+    fullName: 'Enterprise StewardArc',
+    nameHtml: 'Enterprise Steward<em>Arc</em>',
+    theme: 'arc',
+    // optional: sample shown beside the hero text
+    panel: { title: 'New supplier request', sub: 'Sample request', tag: 'Example', steps: [
+      ['Submitted', 'Smart form completed by the requester'],
+      ['Validated', 'Field and cross-field rules checked'],
+      ['No duplicate found', 'Compared with existing records'],
+      ['Approved', 'Purchasing and finance reviewed'],
+      ['Posted to ERP', 'Recorded in the audit trail'],
+    ] },
+    code: 'SA',
+    category: 'Master Data Governance',
+    short: 'One governed path for every master record: request, validate, approve and post to your ERP, with a built-in AI assistant in English and Arabic.',
+    kicker: 'For items, suppliers, customers, finance & manufacturing data',
+    title: 'One governed path <em>for every master record.</em>',
+    intro: 'Request, validate, approve and post master data to your ERP on one platform, with a full audit trail and a built-in AI assistant in English and Arabic.',
+    tags: ['Web', 'Mobile app', 'On-premise or private cloud'],
+    stats: [
+      ['5', 'steps from request to ERP posting and audit'],
+      ['No-code', 'workflows, forms, rules, roles and lists'],
+      ['EN \u00b7 AR', 'AI assistant in English, Arabic and more'],
+      ['SSO', 'sign-in with Microsoft Entra ID'],
+    ],
+    blocks: [
+      { type: 'flow', eyebrow: 'How it works', title: 'From request to ERP, in one closed loop',
+        steps: [
+          ['send', 'Request', 'New, change or block requests on smart forms'],
+          ['check', 'Enrich & validate', 'Sections filled by their owners, rules checked on the server'],
+          ['search', 'De-duplicate', 'Probable duplicates flagged before approval'],
+          ['users', 'Approve', 'No-code workflows with due times and escalation'],
+          ['cloud', 'Post & audit', 'Posted to the ERP after approval, every step recorded'],
+        ],
+        note: '<strong>Every step has an owner and a due time.</strong> Each decision is recorded with who, when and why.' },
+      { type: 'split',
+        left: [
+          { dark: true, h: 'Amin, the built-in AI assistant', defs: [
+            ['Answers', 'from live data in the user\u2019s language, showing only what that user may see.'],
+            ['Finds', 'requests and explains where things are, with answers exported to Excel.'],
+            ['Drafts', 'new requests from a prompt or an Excel file.'],
+            ['A person decides', 'nothing is saved until the user reviews it and asks to save.'],
+          ] },
+        ],
+        right: [
+          { h: 'Your choice of AI', text: 'Use a local model on your own servers, or a cloud model chosen by your administrator.' },
+          { h: 'Mobile app for approvers and requesters', list: ['Approve or reject with a comment, wherever you are', 'See each request and its current step', 'Push notifications for new tasks and decisions'] },
+        ] },
+      { type: 'cards', eyebrow: 'Master data domains', title: 'The records your business runs on', cols: 2,
+        items: [
+          ['layers', 'Items & products', 'Items and materials, retail articles and retail sales prices.'],
+          ['users', 'Suppliers & customers', 'Created once, checked for duplicates and kept consistent across sites.'],
+          ['wallet', 'Finance', 'Chart of accounts, cost centres and profit centres.'],
+          ['wrench', 'Manufacturing & purchasing', 'Bills of materials, recipes and purchasing agreements.'],
+        ] },
+      { type: 'cards', eyebrow: 'Governance core', title: 'Request, check, approve',
+        items: [
+          ['file', 'Request portal', 'Create, change and deactivate requests, with drafts, comments and a full timeline.'],
+          ['layout', 'Smart forms', 'Dependent fields, line items and lookups; changes shown against the ERP record.'],
+          ['check', 'Validation rules', 'Field and cross-field rules. Errors block, warnings inform.'],
+          ['search', 'Duplicate detection', 'Configurable rules per record type; overrides need a reason.'],
+          ['users', 'Approval workflows', 'Multi-level and parallel review, with reminders and escalation.'],
+          ['userPlus', 'Collaborative entry', 'Form sections routed to their owners, such as purchasing or finance.'],
+          ['upload', 'Bulk upload', 'Excel templates, with every row validated and errors shown per row.'],
+          ['table', 'Reference data', 'Company codes, plants, units and lists synchronised from the ERP.'],
+        ] },
+      { type: 'checks', panels: [
+        { icon: 'cloud', title: 'ERP posting', items: ['Approved records posted by background jobs, after pre-checks', 'Failed or uncertain postings retried or reconciled against the ERP', 'Integration monitor showing each attempt and its outcome'] },
+        { icon: 'shield', title: 'Audit & control', items: ['Hash-chained, tamper-evident audit trail', 'One-click verification and export', 'Segregation of duties: nobody approves their own request', 'Data access by company, with hidden fields kept hidden'] },
+        { icon: 'chart', title: 'Reporting', items: ['A home page with tasks and counts for each role', 'Request register with status, step and duplicate flags', 'Cycle times, rejections, duplicates and posting outcomes', 'Excel exports from lists'] },
+      ] },
+      { type: 'facts', items: [
+        ['server', 'On-premise or private cloud', 'Your data stays under your control'],
+        ['sliders', 'Configured without code', 'Workflows, forms, rules, roles and branding'],
+        ['lock', 'Microsoft Entra ID', 'Single sign-on and a permission matrix'],
+      ] },
+      { type: 'chips', eyebrow: 'Integrations',
+        items: ['Oracle ERP', 'Microsoft Entra ID', 'E-mail (SMTP)', 'Mobile push', 'REST API \u00b7 OpenAPI', 'Excel import & export'],
+        note: 'Using another ERP? Tell us which one and we will confirm the integration with you.' },
+    ],
+    demo: {
+      title: 'Let\u2019s talk master data.',
+      text: 'Book a live walkthrough of StewardArc. We follow one record from request and duplicate check to approval, ERP posting and the audit trail.',
+      points: ['An online session at a time that suits you', 'Requester, approver and administrator views shown', 'Questions on your ERP and rollout answered'],
+    },
+    metaTitle: 'Enterprise StewardArc: Master Data Governance for Your ERP',
+    metaDescription: 'Enterprise StewardArc governs items, suppliers, customers, finance and manufacturing master data: smart requests, validation, duplicate checks, approvals, ERP posting and a tamper-evident audit trail. Request a demo.',
+  },
+
+  {
+    slug: 'deepdms',
+    name: 'DeepDMS',
+    nameHtml: 'Deep<em>DMS</em>',
+    theme: 'deep',      // optional: colours and card style, see .t-deep / .t-arc in styles.css
+    // optional: sample shown beside the hero text
+    panel: { title: 'One car, one record', sub: 'Sample journey', tag: 'Example', steps: [
+      ['Inquiry logged', 'Walk-in assigned to a salesperson'],
+      ['Quotation accepted', 'Becomes the sale order'],
+      ['Payment released', 'Deposit slip verified by the distributor'],
+      ['Car delivered', 'Pre-delivery service and handover'],
+      ['Back for service', 'Job card opened on the same record'],
+    ] },
+    code: 'DMS',
+    mark: 'images/deepdms/mark.svg',
+    category: 'Automotive Dealer Management System',
+    short: 'Sales, service, parts, finance, people and used cars for car dealers and their distributor, on one platform.',
+    kicker: 'Dealer management for dealers, distributors & OEMs',
+    title: 'Run the whole dealership <em>on one platform.</em>',
+    intro: 'From the first customer inquiry to the final balance sheet: sales, service, parts, finance, HR and used cars, connected for every dealer and the head office.',
+    tags: ['Web', 'Android & iOS', 'Distributor + dealer network'],
+    stats: [
+      ['8', 'modules on one shared database'],
+      ['5', 'dashboards: distributor, pre-sales, service, parts and HR'],
+      ['2', 'mobile apps, for inspectors and for dealer staff'],
+      ['1', 'customer record, from inquiry to accounts'],
+    ],
+    blocks: [
+      { type: 'cards', eyebrow: 'One platform', title: 'Every desk. One system.',
+        note: 'Eight modules share one database, so information entered in one place is available everywhere it is needed.',
+        items: [
+          ['userPlus', 'Pre-Sales & CRM', 'Inquiries, prospects, test drives, campaigns, complaints and the service due list.'],
+          ['receipt', 'Vehicle Sales', 'Quotations, sale orders, payments, deposit slips and deliveries.'],
+          ['wrench', 'Service & Workshop', 'Appointments, estimates, job cards, workshop load and billing.'],
+          ['shield', 'Warranty (DQIR)', 'Quality reports between dealer and OEM, approved line by line.'],
+          ['layers', 'Parts', 'Purchasing, counter sales, bin chart, stock checks and returns.'],
+          ['chart', 'Finance', 'Vouchers, ledgers, trial balance and financial statements.'],
+          ['users', 'HR & Payroll', 'Attendance, leave, payroll runs, loans and payslips.'],
+          ['truck', 'Used Cars', 'Inspect, value, buy, trade in, refurbish and resell.'],
+        ] },
+      { type: 'flow', eyebrow: 'The customer journey', title: 'One customer, one record, start to finish',
+        steps: [
+          ['chat', 'Inquiry', 'Walk-in, call or campaign'],
+          ['file', 'Quotation', 'Price, discount and taxes'],
+          ['wallet', 'Sale & payments', 'Booking, deposit and release'],
+          ['truck', 'Delivery', 'Pre-delivery service and handover'],
+          ['wrench', 'Service', 'Job cards, warranty and follow-up'],
+        ],
+        note: '<strong>Enter it once:</strong> the prospect becomes the customer on the quotation, and the car that was sold is the one that later comes in for service.' },
+      { type: 'shot', flip: true, eyebrow: 'For the distributor', title: 'The whole network on one dashboard',
+        img: 'images/deepdms/distributor-dashboard.png', alt: 'Distributor dashboard with sales journey, bookings by model and dealer targets',
+        text: 'The distributor follows sales, workshop, parts and payments of each dealer in the same system, without collecting spreadsheets.',
+        items: ['Targets compared with actual sales, dealer by dealer', 'Filters by dealer, year and month', 'Reports exported to Excel and PDF'] },
+      { type: 'shot', eyebrow: 'Service & workshop', title: 'A workshop you can see at a glance',
+        img: 'images/deepdms/workshop-load.png', alt: 'Workshop Load screen with planned and actual lanes for each technician',
+        text: 'Workshop Load is the foreman\u2019s board. Each technician has a planned lane with the jobs scheduled for them, and an actual lane showing when work really started and stopped.',
+        items: ['Estimates become job cards once the customer agrees', 'Shifts, lunch breaks, suspended jobs and idle time all visible', 'Technicians mark time in and out on the phone', 'One job card billed to insurance, OEM and customer, each for its own share'] },
+      { type: 'shot', flip: true, eyebrow: 'Warranty with the OEM', title: 'Quality reports that close the loop',
+        img: 'images/deepdms/dqir.png', alt: 'DQIR screen where the OEM approves warranty lines',
+        text: 'The dealer raises a Dealer Quality Inspection Report from the job card, with the fault, failed parts and photos. The OEM reviews it inside DeepDMS.',
+        items: ['Each part and job approved, rejected or sent back for more information', 'Approved amounts flow into the job card bill', 'Every step kept in the report\u2019s history'] },
+      { type: 'shot', eyebrow: 'Parts & stock', title: 'The right part, on the right shelf',
+        img: 'images/deepdms/parts-dashboard.png', alt: 'Parts dashboard with targets, fast moving parts and low stock alerts',
+        text: 'The counter and the workshop draw from the same stock, and each change to it is backed by a document: a receipt, a sale, an issue, a return or an approved adjustment.',
+        items: ['Demand, purchase order, goods received and supplier invoice matched', 'Bin chart, stock checks, reserved parts and back orders', 'Fast moving and low stock reports for reordering'] },
+      { type: 'checks', panels: [
+        { icon: 'chart', title: 'Finance built in', items: ['Sales, job cards, parts and refunds post their own vouchers', 'Customer, vendor and account ledgers', 'Trial balance, profit & loss, balance sheet and cash flow'] },
+        { icon: 'briefcase', title: 'HR & payroll', items: ['Attendance marked daily or imported', 'Leave requests, balances and approvals', 'Payroll with incentives, loans and tax slabs', 'Payslips and final settlement'] },
+        { icon: 'phone', title: 'On the phone', items: ['Inspection app with a 209-point checklist', 'Damage marked on a drawing of the car, with photos', 'Managers approve requests on the go', 'Technicians see their own job cards'] },
+      ] },
+      { type: 'split',
+        left: [
+          { h: 'Built for a dealer network', text: 'The distributor or OEM sets targets and quotas, supplies vehicles, reviews warranty claims and releases payments. Each dealer runs its own day-to-day business and sees only its own data.' },
+          { h: 'Approvals inside the system', text: 'Payments, sale changes, warranty claims and parts requests are approved on screen, with the decision kept on record.' },
+          { h: 'Set up for your dealership', chips: ['Makes, models & variants', 'Banks', 'Taxes', 'Code prefixes', 'Fiscal calendar', 'Vendors', 'Insurance companies', 'Job categories', 'Departments'] },
+        ],
+        right: [
+          { h: 'A view for every role', table: [
+            ['Sales consultant', 'Leads, test drives and quotations'],
+            ['Service advisor', 'Appointments, estimates and job cards'],
+            ['Technician', 'Assigned jobs, time in and time out'],
+            ['Parts staff', 'Stock, counter sales and purchases'],
+            ['Accountant', 'Vouchers, ledgers and statements'],
+            ['HR', 'Attendance, leave and payroll'],
+            ['Dealer management', 'Approvals and dashboards'],
+            ['Distributor / OEM', 'The whole network, dealer by dealer'],
+          ] },
+        ] },
+      { type: 'chips', eyebrow: 'Available on request',
+        items: ['Certified pre-owned grading', 'Online used-car catalog', 'Price suggestions', 'VIN history lookup', 'Dealer commissions', 'SMS & WhatsApp alerts', 'Delivery logistics', 'Customer feedback', 'Integrations', 'Custom screens & reports'],
+        note: 'These are not part of the standard system; they can be scoped and built for your dealership. Screens on this page show demonstration data.' },
+    ],
+    demo: {
+      title: 'Want to see it running?',
+      text: 'Book a live walkthrough of DeepDMS. We follow a car from inquiry to delivery, then through the workshop, parts and accounts.',
+      points: ['An online session at a time that suits you', 'Dealer and distributor views shown', 'Questions on setup and rollout answered'],
+    },
+    metaTitle: 'DeepDMS: Dealer Management System for Car Dealers & Distributors',
+    metaDescription: 'DeepDMS connects vehicle sales, CRM, workshop, warranty, parts, finance, HR and used cars for car dealers and their distributor on one platform, on web and mobile. Request a demo.',
+  },
+
+  {
     slug: 'fleet-desk',
+    hidden: true, // not shown for now; remove this line to bring the product back
     name: 'Fleet Desk',
     code: 'FD',
     category: 'Oil & Gas Logistics',
@@ -146,6 +342,7 @@ module.exports = [
 
   {
     slug: 'data-warden',
+    hidden: true, // not shown for now; remove this line to bring the product back
     name: 'Data Warden',
     fullName: 'Enterprise Data Warden',
     code: 'DW',
@@ -227,6 +424,7 @@ module.exports = [
 
   {
     slug: 'partnerhub',
+    hidden: true, // not shown for now; remove this line to bring the product back
     name: 'PartnerHub',
     code: 'PH',
     category: 'Supplier Portal',
@@ -277,6 +475,7 @@ module.exports = [
 
   {
     slug: 'campus360',
+    hidden: true, // not shown for now; remove this line to bring the product back
     name: 'Campus360',
     code: 'C360',
     icon: 'cap',
@@ -318,7 +517,7 @@ module.exports = [
         example: {
           who: 'Student profile', sub: 'Example · morning check-in',
           checks: [['Mood', 'Tired'], ['Sleep', 'Poor'], ['Breakfast', 'Partial'], ['Energy', 'Low']],
-          note: '“Slept late last night and may be a little tired today.” — Parent',
+          note: 'Parent: “Slept late last night and may be a little tired today.”',
           area: 'Language & communication', terms: [['Term 1', 'Developing'], ['Term 2', 'Achieved'], ['Term 3', 'Exceeding']],
           foot: 'Every note flows into the learner’s portfolio and reports',
         } },
@@ -332,3 +531,7 @@ module.exports = [
     metaDescription: 'Campus360 connects admissions, attendance, academics, exams, fees, finance, HR and parent communication for single schools and multi-campus groups, with MindPop360 for inclusive education. Request a demo.',
   },
 ];
+
+// Products with a page; `listed` also includes the coming-soon ones (menu and footer).
+module.exports = all.filter(p => !p.hidden && !p.soon);
+module.exports.listed = all.filter(p => !p.hidden);
