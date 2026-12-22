@@ -54,11 +54,65 @@ function copyProductAssets(p) {
   fs.writeFileSync(path.join(dest, 'logo.svg'), svg);
 }
 
+// Smaller CSS and JS for the live site (the files in css/ and js/ stay readable).
+// CSS: comments and extra spaces removed. JS: comment lines and indentation removed; line breaks are kept,
+// so the code still runs exactly the same.
+function minifyCss(css) {
+  return css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{};,>])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+}
+function minifyJs(js) {
+  return js
+    .replace(/^\s*\/\*[\s\S]*?\*\/\s*$/gm, '')
+    .split('\n')
+    .map(l => l.trim())
+    .filter(l => l && !l.startsWith('//'))
+    .join('\n');
+}
+
+// Apache / LiteSpeed rules for the host: one address for the site (https, no www), a 404 page,
+// compression, browser caching, and no web access to the mail settings file.
+const HTACCESS = `RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\\. [NC]
+RewriteRule ^ https://${new URL(site.url).host}%{REQUEST_URI} [L,R=301]
+
+ErrorDocument 404 /404.html
+
+<Files "mail-config.php">
+  Require all denied
+</Files>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml text/xml application/xml text/plain
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType application/pdf "access plus 1 month"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+`;
+
 function build() {
   check();
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   for (const dir of ASSETS) fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'css', 'styles.css'), minifyCss(fs.readFileSync(path.join(ROOT, 'css', 'styles.css'), 'utf8')));
+  fs.writeFileSync(path.join(OUT, 'js', 'script.js'), minifyJs(fs.readFileSync(path.join(ROOT, 'js', 'script.js'), 'utf8')));
+  fs.writeFileSync(path.join(OUT, '.htaccess'), HTACCESS);
   for (const p of products) copyProductAssets(p);
   fs.copyFileSync(path.join(ROOT, 'send-mail.php'), path.join(OUT, 'send-mail.php'));
   fs.copyFileSync(path.join(ROOT, 'mail-templates.php'), path.join(OUT, 'mail-templates.php'));
