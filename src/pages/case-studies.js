@@ -16,7 +16,7 @@ function listPage(ctx) {
   <div class="wrap">
     <div class="tag">Case Studies</div>
     <h1>Our work, <em>in detail</em></h1>
-    <p class="lead">Selected projects from ${caseStudies.length} engagements across automotive, humanitarian, real estate, education and technology — designed, built and supported by ${site.name}.</p>
+    <p class="lead">Selected projects from ${caseStudies.length} engagements across automotive, humanitarian, real estate, education and technology, designed, built and supported by ${site.name}.</p>
   </div>
 </section>
 
@@ -39,7 +39,7 @@ function listPage(ctx) {
     <div class="cta-inner rv">
       <div>
         <h2>Have a project <em>like these?</em></h2>
-        <p class="body-text">Tell us what you're building — we'll get back to you within 24 hours.</p>
+        <p class="body-text">Tell us what you're building and we'll get back to you within 24 hours.</p>
       </div>
       <a href="${href(ctx, 'contact/')}" class="btn-p">Start a Conversation ${icons.arrow()}</a>
     </div>
@@ -47,8 +47,8 @@ function listPage(ctx) {
 </section>`;
 
   return layout(ctx, {
-    title: 'Case Studies — Apps, Websites & Software We Built',
-    description: `Case studies from ${site.name}: mobile apps, websites, ERP, SharePoint and AI projects for Changan, MAA International, Mazaya Holding and more.`,
+    title: 'Case Studies: Apps, Websites & Software We Built',
+    description: `Case studies from ${site.name}: mobile apps, websites, ERP, SharePoint and AI projects for Changan Pakistan, MAA International, Mazaya Holding and more.`,
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -158,7 +158,7 @@ function detailPage(ctx, cs) {
 ${contactSection(ctx, { source: `Case Study: ${cs.client}`, service: svc[0] ? svc[0].title : '' })}`;
 
   return layout(ctx, {
-    title: `${cs.client} Case Study — ${svc.map(s => s.name).join(', ')}`,
+    title: `${cs.client} Case Study: ${svc.map(s => s.name).join(', ')}`,
     description: cs.summary,
     ogImage: cs.logo || 'images/logo.png',
     jsonLd: [
