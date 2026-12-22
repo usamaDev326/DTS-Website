@@ -61,7 +61,7 @@ module.exports = function header(ctx) {
   </ul>
 
   <div class="n-actions">
-    <a href="${productHref}" class="n-btn ghost n-new"><img src="${ctx.root}${products[0].mark}" alt="" width="16" height="16">${products[0].name}</a>
+    <a href="${productHref}" class="n-btn ghost n-new"><img src="${ctx.root}${products[0].mark}" alt="${products[0].name} logo" width="16" height="16">${products[0].name}</a>
     <a href="${demo}" class="n-btn fill">Request a Demo</a>
   </div>
 
@@ -69,6 +69,8 @@ module.exports = function header(ctx) {
     <span></span><span></span><span></span>
   </button>
 </nav>
+
+<div class="nav-veil" aria-hidden="true"></div>
 
 <div class="mob-menu" id="mobMenu">
   <a href="${homeAnchor(ctx, 'home')}">Home</a>
