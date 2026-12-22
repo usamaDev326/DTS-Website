@@ -176,7 +176,7 @@ main section,.ticker,main .divider{position:relative;z-index:1}
 .mob-menu .mob-sub{padding:8px 0 8px 16px;font-size:.92rem;color:var(--muted);border-left:1px solid var(--line2);margin-left:2px}
 
 /* ---------- Layout & typography ---------- */
-.wrap{max-width:1180px;margin:0 auto;padding:0 52px;position:relative;z-index:1}
+.wrap{max-width:1280px;margin:0 auto;padding:0 52px;position:relative;z-index:1}
 .pad{padding-top:108px;padding-bottom:108px}
 .pad-sm{padding-top:72px;padding-bottom:72px}
 .pad-top{padding-top:56px;padding-bottom:108px}
@@ -1352,7 +1352,7 @@ footer{
 .owner-side .oa-val{font-size:1.3rem;min-width:56px}.owner-side .oa-lab{white-space:nowrap;font-size:.8rem}
 /* Hero cards: gradient text keeps its descenders (g, y); Projects card sits lower, under the orbit */
 .hc-val{line-height:1.2;padding-bottom:2px}
-.hcard-2{bottom:-56px;right:40px}
+.hcard-2{bottom:-56px;right:110px}
 
 /* Section heads: heading across the full width, intro text under it */
 .srv-head.stack{display:block}
@@ -1606,3 +1606,62 @@ footer{
 
 /* Hero: the wrap fills the width like every other section (#home is a flex box, which would shrink it) */
 #home>.wrap{width:100%}
+
+/* ---------- Floating header: a black rounded bar inside the page width ---------- */
+:root{--nav-gap:14px}
+html{scroll-padding-top:100px}
+#nav{
+  top:var(--nav-gap);left:16px;right:16px;margin:0 auto;max-width:1280px;height:68px;
+  padding:0 22px;border-radius:16px;
+  background:rgba(5,8,17,.94);border:1px solid rgba(255,255,255,.08);
+  box-shadow:0 18px 50px rgba(0,0,0,.45);
+  transition:background .3s,border-color .3s,box-shadow .3s;
+}
+#nav.solid{background:#050811;border-color:rgba(56,189,248,.35);box-shadow:0 18px 50px rgba(0,0,0,.6)}
+/* Active page: a short sky-blue bar along the top edge of the header, above the link */
+.n-links a{position:relative}
+.n-links a.active::before{content:'';position:absolute;left:12px;right:12px;top:-17px;height:3px;border-radius:0 0 3px 3px;background:var(--sky);box-shadow:0 0 12px rgba(56,189,248,.6)}
+.n-drop>a.active::before{right:22px}
+.mob-menu{top:calc(var(--nav-gap) + 76px);left:16px;right:16px;border:1px solid rgba(255,255,255,.08);border-radius:16px;max-height:calc(100vh - var(--nav-gap) - 92px)}
+@media(max-width:1240px) and (min-width:1061px){#nav{padding:0 16px}}
+@media(max-width:768px){:root{--nav-gap:10px}#nav{left:10px;right:10px;padding:0 14px;height:60px;border-radius:14px}.mob-menu{top:calc(var(--nav-gap) + 66px);left:10px;right:10px}}
+
+/* Header at the very top: no card, it sits on the hero. Once the page scrolls (.solid) it becomes
+   the floating card, dark and see-through with the content behind it blurred. */
+#nav{
+  top:0;left:0;right:0;max-width:100%;border-radius:0;padding:0 44px;
+  background:transparent;border-color:transparent;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  transition:top .35s ease,left .35s ease,right .35s ease,max-width .35s ease,border-radius .35s ease,padding .35s ease,background .35s ease,border-color .35s ease,box-shadow .35s ease;
+}
+#nav.solid{
+  top:var(--nav-gap);left:16px;right:16px;max-width:1280px;border-radius:16px;padding:0 22px;
+  background:rgba(5,8,17,.72);border-color:rgba(56,189,248,.3);box-shadow:0 18px 50px rgba(0,0,0,.5);
+  -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+}
+@media(max-width:1240px) and (min-width:1061px){#nav{padding:0 28px}#nav.solid{padding:0 16px}}
+@media(max-width:768px){#nav{left:0;right:0;padding:0 20px;border-radius:0}#nav.solid{left:10px;right:10px;padding:0 14px;border-radius:14px}}
+@media(prefers-reduced-motion:reduce){#nav{transition:none}}
+#nav:not(.solid)~.mob-menu{top:var(--nav);left:0;right:0;border-radius:0;border-width:0 0 1px}
+
+/* Header lines up with the page content (same left and right edges as .wrap), at the top and when floating */
+#nav{left:52px;right:52px;max-width:1176px;padding:0}
+#nav.solid{left:36px;right:36px;max-width:1208px;padding:0 16px;
+  background:rgba(5,8,17,.9);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4)}
+@media(max-width:1240px) and (min-width:1061px){#nav{padding:0}#nav.solid{padding:0 16px}}
+@media(max-width:768px){#nav{left:20px;right:20px;padding:0}#nav.solid{left:10px;right:10px;padding:0 10px}}
+#nav:not(.solid)~.mob-menu{left:20px;right:20px;border-radius:0 0 14px 14px}
+/* Active page: bar under the link, on the bottom edge of the header */
+.n-links a.active::before{top:auto;bottom:-16px;border-radius:3px 3px 0 0}
+/* Request a Demo: same colours as the main page buttons */
+.n-btn.fill,.mob-menu .mob-acts .n-btn.fill{background:linear-gradient(135deg,var(--sky),#0ea5e9);color:#050811;box-shadow:0 0 24px rgba(56,189,248,.25)}
+
+/* Behind the floating header: a dark, blurred band across the top of the screen, so the page
+   scrolling past around the card is not readable. Only shown once the page has scrolled. */
+.nav-veil{position:fixed;top:0;left:0;right:0;height:calc(var(--nav-gap) + 82px);z-index:998;pointer-events:none;
+  background:linear-gradient(180deg,rgba(5,8,17,.96) 0%,rgba(5,8,17,.9) 55%,rgba(5,8,17,0) 100%);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  -webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent);
+  opacity:0;transition:opacity .35s ease}
+#nav.solid~.nav-veil{opacity:1}
+@media(max-width:768px){.nav-veil{height:calc(var(--nav-gap) + 72px)}}
