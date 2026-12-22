@@ -50,7 +50,7 @@ const ic = (name, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24
 
 // Product badge: own logo if it has one, otherwise an icon or its code on a blue tile.
 function badge(ctx, p, size = 'md') {
-  if (p.mark) return `<span class="pp-badge pp-badge-${size} has-mark"><img src="${ctx.root}${p.mark}" alt="" width="28" height="28"></span>`;
+  if (p.mark) return `<span class="pp-badge pp-badge-${size} has-mark"><img src="${ctx.root}${p.mark}" alt="${p.name} logo" width="28" height="28"></span>`;
   return `<span class="pp-badge pp-badge-${size}${p.code.length > 2 ? ' long' : ''}">${p.icon ? ic(p.icon, size === 'sm' ? 12 : 22) : esc(p.code)}</span>`;
 }
 
