@@ -15,7 +15,7 @@ const process = [
   ['Launch & Support', 'Deployment, training and ongoing support after go-live.'],
 ];
 
-// Optional sections, used when a service's data has them (e.g. Dynamics 365, SharePoint).
+// Optional sections, used when a service's data has them (e.g. Microsoft D365 CRM, SharePoint).
 const sec = (inner, cls = 'pad') => `<hr class="divider">
 
 <section>
@@ -88,7 +88,7 @@ function faqBlock(s, ctx) {
 
 module.exports = function servicePage(ctx, s) {
   const related = caseStudies.filter(c => c.services.includes(s.slug)).slice(0, 3);
-  const others = services.filter(o => o.slug !== s.slug && o.slug !== 'it-infrastructure');
+  const others = services.filter(o => o.slug !== s.slug);
   const steps = s.process || process;
   const bc = breadcrumbs(ctx, [['Services', '#services'], [s.title, `services/${s.slug}/`]]);
 
@@ -100,11 +100,6 @@ module.exports = function servicePage(ctx, s) {
         <div class="tag">${s.title}</div>
         <h1>${s.headline}</h1>
         ${s.intro.map(p => `<p class="lead">${p}</p>`).join('\n        ')}
-        <ul class="svc-points">
-          <li>${icons.check()}${site.experienceYears}+ years of delivery experience</li>
-          <li>${icons.check()}PSEB-registered company · ${site.pseb}</li>
-          <li>${icons.check()}Response within 24 hours</li>
-        </ul>
         <div class="svc-direct">
           <a href="${site.phoneHref}">${icons.phone(15)}${site.phone}</a>
           <a href="mailto:${site.email}">${icons.mail(15)}${site.email}</a>
@@ -148,7 +143,7 @@ ${s.audiences ? audienceTableBlock(s) : ''}
       <div class="rv">
         <div class="tag">How We Work</div>
         <h2>A proven <em>delivery</em> process</h2>
-        <p class="body-text" style="margin-top:16px">Every engagement follows the same transparent process — so you always know what's happening, what's next and when it will be ready.</p>
+        <p class="body-text" style="margin-top:16px">Every engagement follows the same transparent process, so you always know what's happening, what's next and when it will be ready.</p>
       </div>
       <ol class="steps rv d2">
         ${steps.map(([t, d], i) => `<li><span class="step-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('\n        ')}
