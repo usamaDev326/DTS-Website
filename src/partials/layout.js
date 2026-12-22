@@ -29,7 +29,7 @@ function breadcrumbs(ctx, items) {
 
 function layout(ctx, { title, description, body, jsonLd = [], ogImage = 'images/logo.png', bodyClass = '' }) {
   const url = `${site.url}/${ctx.path}`;
-  const fullTitle = ctx.isHome ? title : `${title} | ${site.name}`;
+  const fullTitle = ctx.isHome ? title : `${title} | ${site.short}`;
   const ld = jsonLd.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
 
   return `<!DOCTYPE html>
