@@ -48,7 +48,7 @@ function listPage(ctx) {
 
   return layout(ctx, {
     title: 'Case Studies: Apps, Websites & Software We Built',
-    description: `Case studies from ${site.name}: mobile apps, websites, ERP, SharePoint and AI projects for Changan Pakistan, MAA International, Mazaya Holding and more.`,
+    description: `Case studies from ${site.name}: apps, websites, ERP, SharePoint and AI projects for Changan Pakistan, MAA International and more.`,
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -158,7 +158,7 @@ function detailPage(ctx, cs) {
 ${contactSection(ctx, { source: `Case Study: ${cs.client}`, service: svc[0] ? svc[0].title : '' })}`;
 
   return layout(ctx, {
-    title: `${cs.client} Case Study: ${svc.map(s => s.name).join(', ')}`,
+    title: `${cs.client} Case Study: ${svc[0].name}`,
     description: cs.summary,
     ogImage: cs.logo || 'images/logo.png',
     jsonLd: [
