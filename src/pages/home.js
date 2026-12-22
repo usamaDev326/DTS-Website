@@ -29,21 +29,17 @@ module.exports = function home(ctx) {
   <div class="wrap">
     <div class="hero-wrap">
       <div>
-        <div class="hero-eyebrow">
-          <span class="hero-dot"></span>
-          Pakistan's Leading IT Partner · Est. ${site.founded}
-        </div>
         <h1 class="hero-h">
           Technology That<br>
           <span class="accent-word">Moves Business</span>
           Forward
         </h1>
         <p class="hero-sub">
-          <span class="dts-highlight">${site.name}</span> delivers precision-crafted software, web solutions, mobile apps, AI chatbots, and IT infrastructure — built with ${years} years of deep technical expertise and a PSEB-registered reputation you can trust.
+          <span class="dts-highlight">${site.name}</span> delivers Microsoft D365 CRM, SharePoint, AI chatbots, web and mobile apps and custom software, built with ${years} years of deep technical expertise you can trust.
         </p>
         <div class="hero-acts">
           <a href="#services" class="btn-p">Explore Services ${icons.arrow()}</a>
-          <a href="#contact" class="btn-s">Talk to Us</a>
+          <a href="${href(ctx, 'contact/')}" class="btn-s">Talk to Us</a>
         </div>
       </div>
 
@@ -64,7 +60,7 @@ module.exports = function home(ctx) {
           <div class="orb-center"><img src="images/logo.png" alt=""></div>
           <div class="hero-card hcard-1"><div class="hc-top">Founded</div><div class="hc-val">${site.founded}</div><div class="hc-label">Karachi, Pakistan</div></div>
           <div class="hero-card hcard-2"><div class="hc-top">Projects</div><div class="hc-val">200+</div><div class="hc-label">Successfully Delivered</div></div>
-          <div class="hero-card hcard-3"><div class="hc-top">PSEB</div><div class="hc-val hc-val-sm">Registered</div><div class="hc-label">${site.pseb}</div></div>
+          <div class="hero-card hcard-3"><div class="hc-top">Products</div><div class="hc-val">3</div><div class="hc-label">Built in-house</div></div>
         </div>
       </div>
 
@@ -85,8 +81,8 @@ module.exports = function home(ctx) {
 
 <div class="ticker" aria-hidden="true">
   <div class="ticker-inner">
-    <em>WEB DEVELOPMENT</em> · MOBILE APPS · <em>SOFTWARE SOLUTIONS</em> · IT INFRASTRUCTURE · <em>AI CHATBOTS</em> · TIME &amp; ATTENDANCE · <em>PSEB REGISTERED</em> · SINCE ${site.founded} · KARACHI, PAKISTAN ·&nbsp;&nbsp;
-    <em>WEB DEVELOPMENT</em> · MOBILE APPS · <em>SOFTWARE SOLUTIONS</em> · IT INFRASTRUCTURE · <em>AI CHATBOTS</em> · TIME &amp; ATTENDANCE · <em>PSEB REGISTERED</em> · SINCE ${site.founded} · KARACHI, PAKISTAN ·&nbsp;&nbsp;
+    <em>MICROSOFT D365 CRM</em> · SHAREPOINT ONLINE · <em>AI CHATBOTS</em> · WEB DEVELOPMENT · <em>MOBILE APPS</em> · SOFTWARE DEVELOPMENT · SINCE ${site.founded} · KARACHI, PAKISTAN ·&nbsp;&nbsp;
+    <em>MICROSOFT D365 CRM</em> · SHAREPOINT ONLINE · <em>AI CHATBOTS</em> · WEB DEVELOPMENT · <em>MOBILE APPS</em> · SOFTWARE DEVELOPMENT · SINCE ${site.founded} · KARACHI, PAKISTAN ·&nbsp;&nbsp;
   </div>
 </div>
 
@@ -101,7 +97,7 @@ module.exports = function home(ctx) {
     <div class="about-grid">
       <div class="about-visual rv">
         <div class="about-svg-wrap">
-          <svg viewBox="0 0 460 330" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;padding:24px" role="img" aria-label="DTS timeline: founded ${site.founded}, expanded 2018, PSEB registered 2022">
+          <svg viewBox="0 0 460 330" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;padding:24px" role="img" aria-label="DTS timeline: founded ${site.founded}, expanded 2018">
             <defs>
               <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#38bdf8" stop-opacity=".85"/>
@@ -115,9 +111,6 @@ module.exports = function home(ctx) {
             <circle cx="184" cy="165" r="7" fill="#38bdf8" opacity=".65"><animate attributeName="opacity" values=".65;1;.65" dur="3.5s" repeatCount="indefinite"/></circle>
             <text x="184" y="145" text-anchor="middle" fill="#6b84a0" ${M} font-size="11">2018</text>
             <text x="184" y="189" text-anchor="middle" fill="#8aa4c0" ${H} font-size="10.5">Expanded</text>
-            <circle cx="284" cy="165" r="7" fill="#2dd4bf" opacity=".75"><animate attributeName="opacity" values=".75;1;.75" dur="2.8s" repeatCount="indefinite"/></circle>
-            <text x="284" y="145" text-anchor="middle" fill="#6b84a0" ${M} font-size="11">2022</text>
-            <text x="284" y="189" text-anchor="middle" fill="#8aa4c0" ${H} font-size="10.5">PSEB Reg.</text>
             <circle cx="394" cy="165" r="10" fill="url(#ga)"><animate attributeName="r" values="10;13;10" dur="2.5s" repeatCount="indefinite"/></circle>
             <text x="394" y="143" text-anchor="middle" fill="#38bdf8" ${M} font-size="11" font-weight="700">${year}</text>
             <text x="394" y="191" text-anchor="middle" fill="#8aa4c0" ${H} font-size="10.5">Today</text>
@@ -142,7 +135,7 @@ module.exports = function home(ctx) {
             <rect x="278" y="232" width="70" height="30" rx="7" fill="rgba(56,189,248,.07)" stroke="rgba(56,189,248,.2)" stroke-width="1"/>
             <text x="313" y="251" text-anchor="middle" fill="#38bdf8" ${H} font-size="10" font-weight="700">Software</text>
             <rect x="358" y="232" width="70" height="30" rx="7" fill="rgba(167,139,250,.07)" stroke="rgba(167,139,250,.2)" stroke-width="1"/>
-            <text x="393" y="251" text-anchor="middle" fill="#a78bfa" ${H} font-size="10" font-weight="700">IT Infra</text>
+            <text x="393" y="251" text-anchor="middle" fill="#a78bfa" ${H} font-size="10" font-weight="700">D365 CRM</text>
           </svg>
         </div>
         <div class="about-badge">
@@ -153,10 +146,10 @@ module.exports = function home(ctx) {
 
       <div class="rv d2">
         <p class="body-text" style="margin-top:0;max-width:100%">
-          <span class="dts-highlight">${site.name}</span> is a privately-owned, PSEB-registered technology company based in Karachi, Pakistan. Founded in ${site.founded}, we have grown into a trusted partner for businesses across multiple sectors — from national enterprises to international organizations.
+          <span class="dts-highlight">${site.name}</span> is a privately-owned technology company based in Karachi, Pakistan. Founded in ${site.founded}, we have grown into a trusted partner for businesses across multiple sectors, from national enterprises to international organizations.
         </p>
         <p class="body-text" style="margin-top:12px;max-width:100%">
-          We bring deep hands-on expertise in web applications, enterprise software, mobile apps, IT infrastructure, and AI-powered solutions. Our team of engineers, designers, and analysts treats quality and punctuality as core values — delivering every project with precision and professionalism.
+          We bring deep hands-on expertise in Microsoft D365 CRM, SharePoint, web applications, mobile apps, enterprise software and AI-powered solutions. Our team of engineers, designers, and analysts treats quality and punctuality as core values, delivering every project with precision and professionalism.
         </p>
       </div>
     </div>
@@ -179,7 +172,7 @@ module.exports = function home(ctx) {
           <polyline points="9,14 13,18 19,11" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <h4>Vision</h4>
-        <p>To be Pakistan's most trusted digital partner — renowned for excellence, innovation, and lasting client relationships.</p>
+        <p>To be Pakistan's most trusted digital partner, renowned for excellence, innovation, and lasting client relationships.</p>
       </div>
     </div>
   </div>
@@ -195,7 +188,7 @@ module.exports = function home(ctx) {
         <h2>Services That <em>Shape</em> Your Digital Future</h2>
       </div>
       <div class="rv d2">
-        <p class="body-text">From concept to deployment — <span class="dts-highlight">${site.name}</span> builds the digital infrastructure modern businesses depend on.</p>
+        <p class="body-text">From concept to deployment, <span class="dts-highlight">${site.name}</span> builds the digital infrastructure modern businesses depend on.</p>
       </div>
     </div>
     <div class="srv-grid">
@@ -233,12 +226,13 @@ module.exports = function home(ctx) {
     <div class="cl-head rv">
       <div class="tag tag-c">Trusted By</div>
       <h2>Clients Who <em>Trust</em> DTS</h2>
-      <p class="body-text" style="margin:14px auto 0">From national enterprises to international organizations — our clients rely on us to deliver.</p>
+      <p class="body-text" style="margin:14px auto 0">From national enterprises to international organizations, our clients rely on us to deliver.</p>
     </div>
   </div>
-  <div class="cl-wrap">
-    <div class="cl-scroll">
-      <div class="cl-track" id="clTrack"></div>
+  <div class="wrap cl-wrap">
+    <div class="cl-panel rv">
+      <div class="cl-scroll"><div class="cl-track" id="clTrack"></div></div>
+      <div class="cl-scroll"><div class="cl-track rev" id="clTrack2"></div></div>
     </div>
   </div>
 </section>
@@ -252,10 +246,10 @@ module.exports = function home(ctx) {
         <div class="tag">Our Team</div>
         <h2>Built by <em>Talented</em><br>Professionals</h2>
         <p class="body-text" style="margin-bottom:36px;max-width:100%;margin-top:16px">
-          Our diverse team collaborates across disciplines to deliver exceptional results. Each member brings deep expertise and a passion for technology — all under the leadership of <span class="dts-highlight">${site.name}</span>.
+          Our diverse team collaborates across disciplines to deliver exceptional results. Each member brings deep expertise and a passion for technology, all under the leadership of <span class="dts-highlight">${site.name}</span>.
         </p>
         <div class="bars" id="teamBars">
-          ${[['Microsoft Dynamics & Power Platform', 88], ['Microsoft SharePoint', 86], ['Web Development', 95], ['Mobile App Development', 92], ['Custom Software & ERP', 90], ['AI Chatbots & Automation', 85]]
+          ${[['Microsoft D365 CRM & Power Platform', 88], ['Microsoft SharePoint Online', 86], ['Web Development', 95], ['Mobile App Development', 92], ['Custom Software & ERP', 90], ['AI Chatbots & Automation', 85]]
             .map(([n, w]) => `<div class="bar"><div class="bar-top"><span class="bar-name">${n.replace('&', '&amp;')}</span><span class="bar-val">${w}%</span></div><div class="bar-track"><div class="bar-fill" data-w="${w}"></div></div></div>`)
             .join('\n          ')}
         </div>
@@ -271,7 +265,6 @@ module.exports = function home(ctx) {
             <li>End-to-end project management</li>
             <li>Quality &amp; punctuality as core values</li>
             <li>New &amp; challenging assignments welcomed</li>
-            <li>PSEB-certified organization</li>
             <li>${years} years of proven industry expertise</li>
             <li>Transparent communication throughout</li>
           </ul>
@@ -293,17 +286,16 @@ module.exports = function home(ctx) {
         </div>
         <div class="owner-body">
           <p class="owner-bio">
-            Zargham Ullah Khan is a seasoned technology entrepreneur and the visionary behind <span class="dts-highlight">${site.name}</span>. With over 30 years of experience in the IT industry spanning software engineering, IT infrastructure, and digital transformation, Zargham founded DTS in ${site.founded} and has led it from a startup to one of Pakistan's respected PSEB-registered IT firms.
+            Zargham Ullah Khan is a seasoned technology entrepreneur and the visionary behind <span class="dts-highlight">${site.name}</span>. With over 30 years of experience in the IT industry spanning software engineering, enterprise systems and digital transformation, Zargham founded DTS in ${site.founded} and has led it from a startup to one of Pakistan's respected IT firms.
           </p>
           <p class="owner-bio">
-            His international exposure spans collaborations with clients and technology partners across the Middle East, South Asia, and beyond — including organizations in the UAE, Jordan, and Australia. He has steered projects for marquee clients such as ${client('MAA International', 'au')}, ${client('Lucky Cement', 'pk')}, ${client('Changan', 'pk')}, ${client('KCCI', 'ae')}, ${client('Mazaya Holding', 'kw')} and ${client('Abu-Ghazaleh Intellectual Property', 'jo')}, among others. A firm believer in delivering value through cutting-edge technology, Zargham has built a team culture rooted in precision, accountability, and client-first thinking.
+            His international exposure spans collaborations with clients and technology partners across the Middle East, South Asia, and beyond, including organizations in the UAE, Jordan, and Australia. He has steered projects for marquee clients such as ${client('MAA International', 'au')}, ${client('Lucky Cement', 'pk')}, ${client('Changan Pakistan', 'pk')}, ${client('Karachi Chamber of Commerce & Industry', 'pk')}, ${client('NexGen Technologies', 'ae')}, ${client('Mazaya Holding', 'kw')} and ${client('Abu-Ghazaleh Intellectual Property', 'jo')}, among others. A firm believer in delivering value through cutting-edge technology, Zargham has built a team culture rooted in precision, accountability, and client-first thinking.
           </p>
           <div class="owner-tags">
             <span class="o-tag">IT Leadership</span>
             <span class="o-tag">Digital Transformation</span>
             <span class="o-tag">Enterprise Software</span>
             <span class="o-tag">AI &amp; Automation</span>
-            <span class="o-tag">PSEB Certified</span>
             <span class="o-tag">Global Delivery</span>
           </div>
         </div>
@@ -317,8 +309,8 @@ module.exports = function home(ctx) {
 ${contactSection(ctx, { source: 'Home' })}`;
 
   return layout(ctx, {
-    title: `${site.name} — IT & Software Solutions Pakistan`,
-    description: `${site.name} (DTS) — Pakistan's trusted IT company since ${site.founded}. Custom web development, software, mobile apps, AI chatbots, and IT infrastructure. PSEB Registered.`,
+    title: `${site.name} | IT & Software Solutions Pakistan`,
+    description: `${site.name} (DTS) is Pakistan's trusted IT company since ${site.founded}: Microsoft D365 CRM, SharePoint Online, AI chatbots, web, mobile and custom software development.`,
     bodyClass: 'is-home',
     jsonLd: [{
       '@context': 'https://schema.org',

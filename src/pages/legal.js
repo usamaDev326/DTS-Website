@@ -44,9 +44,9 @@ function privacy(ctx) {
     sections: [
       ['Information We Collect', `<p>We only collect information you choose to give us, and limited technical data needed to run the website:</p>
         <ul>
-          <li><strong>Contact form data</strong> — your name, email address, company, phone number, the service you are interested in and your message.</li>
-          <li><strong>Communications</strong> — information you share when you email, call or message us.</li>
-          <li><strong>Technical data</strong> — standard server logs such as IP address, browser type and pages visited, used for security and performance.</li>
+          <li><strong>Contact form data</strong>: your name, email address, company, phone number, the service you are interested in and your message.</li>
+          <li><strong>Communications</strong>: information you share when you email, call or message us.</li>
+          <li><strong>Technical data</strong>: standard server logs such as IP address, browser type and pages visited, used for security and performance.</li>
         </ul>`],
       ['How We Use Your Information', `<ul>
           <li>To respond to your enquiry and prepare quotes or proposals.</li>
@@ -58,8 +58,8 @@ function privacy(ctx) {
       ['Third-Party Services', `<p>Contact form submissions are sent directly from our own web server to our company email; no third-party form service is involved.</p>
         <p>We use these third parties to display parts of the website:</p>
         <ul>
-          <li><strong>Google Fonts</strong> and <strong>Google Maps</strong> — deliver fonts and the map on our contact page; Google may receive your IP address when these load.</li>
-          ${site.recaptchaSiteKey ? '<li><strong>Google reCAPTCHA</strong> — protects our forms from spam; Google may receive your IP address and browser information and set cookies when a form loads.</li>' : ''}
+          <li><strong>Google Fonts</strong> and <strong>Google Maps</strong>: deliver fonts and the map on our contact page; Google may receive your IP address when these load.</li>
+          ${site.recaptchaSiteKey ? '<li><strong>Google reCAPTCHA</strong>: protects our forms from spam; Google may receive your IP address and browser information and set cookies when a form loads.</li>' : ''}
         </ul>
         <p>These providers process data under their own privacy policies.</p>`],
       ['Cookies', `<p>Our website does not use advertising or tracking cookies. Third-party services such as Google Maps may set their own cookies when their content loads. You can block or delete cookies in your browser settings.</p>`],
@@ -80,9 +80,9 @@ function terms(ctx) {
     description: `Terms governing the use of the ${site.name} website, dtspk.com.`,
     intro: `These Terms of Service govern your use of dtspk.com, operated by ${site.name} (“DTS”, “we”, “us”). By using the website you agree to these terms.`,
     sections: [
-      ['Use of the Website', `<p>You may use this website for lawful purposes only. You agree not to misuse it — including attempting to gain unauthorised access, interfering with its operation, or submitting false or harmful content through our forms.</p>`],
+      ['Use of the Website', `<p>You may use this website for lawful purposes only. You agree not to misuse it, including attempting to gain unauthorised access, interfering with its operation, or submitting false or harmful content through our forms.</p>`],
       ['Information on the Website', `<p>Content on this website is provided for general information about DTS and our services. We work to keep it accurate and up to date, but it does not constitute a binding offer. Service scope, pricing and timelines are agreed only in a written proposal or contract.</p>`],
-      ['Services & Project Agreements', `<p>Any software, web, mobile, infrastructure or other services we provide are governed by a separate written agreement, proposal or statement of work. If those terms conflict with these Terms of Service, the project agreement prevails.</p>`],
+      ['Services & Project Agreements', `<p>Any software, web, mobile or other services we provide are governed by a separate written agreement, proposal or statement of work. If those terms conflict with these Terms of Service, the project agreement prevails.</p>`],
       ['Intellectual Property', `<p>The website design, text, graphics and the DTS name and logo are owned by ${site.name} unless otherwise stated. Client names, logos and trademarks shown in our client list and case studies belong to their respective owners and are used to describe work we have delivered. You may not copy or reuse website content without our written permission.</p>`],
       ['Case Studies & Client References', `<p>Case studies describe projects delivered by DTS based on our records. Features and technologies mentioned refer to the scope at the time of delivery and may have changed since.</p>`],
       ['Third-Party Links', `<p>The website may link to third-party websites such as social media profiles. We are not responsible for the content or practices of those websites.</p>`],
