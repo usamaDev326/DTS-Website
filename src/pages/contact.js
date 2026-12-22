@@ -8,40 +8,30 @@ module.exports = function contactPage(ctx) {
   const bc = breadcrumbs(ctx, [['Contact Us', 'contact/']]);
   const mapQuery = encodeURIComponent(site.address.full);
 
-  const cards = [
-    [icons.pin(20), 'Visit Us', `${site.address.line1},<br>${site.address.line2},<br>${site.address.region}`, `https://www.google.com/maps/search/?api=1&query=${mapQuery}`, 'Get Directions'],
-    [icons.phone(20), 'Call / WhatsApp', site.phone, site.phoneHref, 'Call Now'],
-    [icons.mail(20), 'Email Us', site.email, `mailto:${site.email}`, 'Send Email'],
-    [icons.doc(20), 'PSEB Registration', site.pseb, null, null],
+  const rows = [
+    [icons.phone(16), 'Call / WhatsApp', `<a href="${site.phoneHref}">${site.phone}</a>`],
+    [icons.mail(16), 'Email us', `<a href="mailto:${site.email}">${site.email}</a>`],
   ];
 
   const body = `<section class="page-hero">
   <div class="wrap">
     <div class="tag">Contact Us</div>
     <h1>Let's build something <em>great together</em></h1>
-    <p class="lead">Tell us about your project, ask a question or request a quote — the ${site.name} team responds within 24 hours.</p>
+    <p class="lead">Tell us about your project, ask a question or request a quote. The ${site.name} team responds within 24 hours.</p>
   </div>
 </section>
 
-<section>
-  <div class="wrap pad-top">
-    <div class="cp-cards">
-      ${cards.map(([ic, label, value, link, cta], i) => `<div class="cp-card rv${['', ' d1', ' d2', ' d3'][i]}">
-        <div class="ci-ico lg">${ic}</div>
-        <div class="cil">${label}</div>
-        <div class="cp-val">${value}</div>
-        ${link ? `<a href="${link}"${link.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} class="cp-link">${cta} ${icons.arrow(12)}</a>` : '<span class="cp-link muted">Pakistan Software Export Board</span>'}
-      </div>`).join('\n      ')}
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap pad">
-    <div class="contact-grid">
-      <div class="rv">
-        <h2 class="cp-h2">Send us a <em>message</em></h2>
-        <p class="ci-intro">Fill in the form and we'll get back to you within one business day. Prefer to talk? Call or WhatsApp us on <a href="${site.phoneHref}">${site.phone}</a>.</p>
+<section id="contact" class="cp">
+  <div class="wrap">
+    <div class="cp-grid">
+      <div class="cp-info rv">
+        <div class="cp-rows">
+          ${rows.map(([ic, label, value]) => `<div class="cp-row"><span class="cp-row-ic">${ic}</span><div><small>${label}</small>${value}</div></div>`).join('\n          ')}
+        </div>
+        <div class="cp-loc">
+          <small>Our location</small>
+          <p>${site.address.full}</p>
+        </div>
         <div class="map-wrap">
           <iframe title="${site.name} office location on Google Maps" src="https://maps.google.com/maps?q=${mapQuery}&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
@@ -51,15 +41,15 @@ module.exports = function contactPage(ctx) {
         </div>
       </div>
       <div class="rv d2">
-        ${contactForm({ source: 'Contact Page' })}
+        ${contactForm({ source: 'Contact Page', title: 'Send us a message', sub: 'Fill in the form and we will get back to you within one business day.', single: true })}
       </div>
     </div>
   </div>
 </section>`;
 
   return layout(ctx, {
-    title: 'Contact Us — Get a Quote',
-    description: `Contact ${site.name} in Karachi. Call ${site.phone}, email ${site.email} or send us a message — we respond within 24 hours.`,
+    title: 'Contact Us | Get a Quote',
+    description: `Contact ${site.name} in Karachi. Call ${site.phone}, email ${site.email} or send us a message. We respond within 24 hours.`,
     jsonLd: [
       {
         '@context': 'https://schema.org',
