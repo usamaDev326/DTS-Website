@@ -1,13 +1,10 @@
-// Product pages (/products/<slug>/) and the products overview (/products/).
+// Product pages (/products/<slug>/).
 // Look follows the product flyers: dark navy hero, light content sections, dark demo band.
 // Content lives in src/data/products.js.
 const site = require('../data/site');
-const products = require('../data/products');
 const { layout, breadcrumbs } = require('../partials/layout');
 const { contactForm } = require('../partials/contact');
 const icons = require('../partials/icons');
-const { href, esc } = require('../lib');
-
 const { ic, badge } = require('../partials/product-badge');
 
 const head = (b, cls = '') => (b.eyebrow || b.title || b.note)
@@ -54,6 +51,10 @@ const blocks = {
     <ol class="pp-steps">${b.steps.map(([t, d], n) => `<li class="${n === b.steps.length - 1 ? 'last' : ''}"><b>${t}</b><small>${d}</small></li>`).join('')}</ol>`,
   facts: b => `<div class="pp-facts">${b.items.map(([i, t, d]) => `<div><span class="pp-ic solid">${ic(i, 16)}</span><p><b>${t}</b>${d}</p></div>`).join('')}</div>`,
   chips: b => `${head({ ...b, note: null })}<div class="pp-chips big">${b.items.map(c => `<span>${c}</span>`).join('')}</div>${b.note ? `<p class="pp-foot">${b.note}</p>` : ''}`,
+  shot: (b, ctx) => `<div class="pp-shot${b.flip ? ' flip' : ''}">
+      <div class="pp-shot-text">${b.eyebrow ? `<span class="pp-eyebrow">${b.eyebrow}</span>` : ''}<h2>${b.title}</h2><p>${b.text}</p>${ticks(b.items)}</div>
+      <a class="pp-shot-img" href="${ctx.root}${b.img}" target="_blank" rel="noopener"><img src="${ctx.root}${b.img}" alt="${b.alt}" width="1915" height="918" loading="lazy"></a>
+    </div>`,
   spotlight: b => {
     const e = b.example;
     return `<div class="pp-spot">
@@ -79,17 +80,26 @@ const blocks = {
 
 /* ---------- Product page ---------- */
 function productPage(ctx, p) {
-  const bc = breadcrumbs(ctx, [['Products', 'products/'], [p.name, `products/${p.slug}/`]]);
+  const bc = breadcrumbs(ctx, [[p.name, `products/${p.slug}/`]]);
   const display = p.fullName || p.name;
-  const sections = p.blocks.map((b, i) => `<section class="pp-sec${i % 2 ? ' alt' : ''}"><div class="wrap">${blocks[b.type](b)}</div></section>`).join('\n');
+  const sections = p.blocks.map((b, i) => `<section class="pp-sec${i % 2 ? ' alt' : ''}"><div class="wrap">${blocks[b.type](b, ctx)}</div></section>`).join('\n');
 
-  const body = `<div class="pp">
+  // The hero can show a sample panel beside the text (p.panel).
+  const theme = p.theme ? ` t-${p.theme}` : '';
+  const panel = p.panel ? `<div class="pp-req">
+      <div class="pp-req-head"><div><b>${p.panel.title}</b><small>${p.panel.sub}</small></div><span class="pp-req-tag">${p.panel.tag}</span></div>
+      <ol>${p.panel.steps.map(([t, d]) => `<li><span>${ic('tick', 12)}</span><b>${t}</b><small>${d}</small></li>`).join('')}</ol>
+    </div>` : '';
+  const stats = `<div class="pp-stats">${p.stats.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>`;
+
+  const body = `<div class="pp${theme}">
 <section class="pp-hero">
   <div class="wrap">
     <div class="pp-hero-top">
-      <div class="pp-brand">${badge(ctx, p, 'lg')}<span class="pp-name">${display.replace(/(\S+)$/, '<em>$1</em>')}</span></div>
+      <div class="pp-brand">${badge(ctx, p, 'lg')}<span class="pp-name">${p.nameHtml || display.replace(/(\S+)$/, '<em>$1</em>')}</span></div>
       <span class="pp-pill">${p.category}</span>
     </div>
+    <div class="${panel ? 'pp-hero-grid' : ''}"><div>
     <p class="pp-kicker">${p.kicker}</p>
     <h1>${p.title}</h1>
     <p class="pp-intro">${p.intro}</p>
@@ -100,7 +110,8 @@ function productPage(ctx, p) {
       <a href="#demo" class="btn-p">Request a Demo ${icons.arrow()}</a>
       <a href="${site.phoneHref}" class="btn-s">${icons.phone(15, 'currentColor')}${site.phone}</a>
     </div>
-    <div class="pp-stats">${p.stats.map(([n, l]) => `<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+    </div>${panel}</div>
+    ${stats}
   </div>
 </section>
 <div class="pp-body">
@@ -108,7 +119,7 @@ ${sections}
 </div>
 </div>
 
-<section id="demo" class="pp-demo">
+<section id="demo" class="pp-demo${theme}">
   <div class="wrap pad">
     <div class="svc-hero-grid">
       <div class="rv">
@@ -126,8 +137,9 @@ ${sections}
           source: `Demo request: ${p.name}`,
           service: `${p.name} demo`,
           compact: true,
-          title: `Request a ${p.name} Demo`,
+          title: `Request ${/^[aeiou]/i.test(p.name) ? 'an' : 'a'} <span class="f-prod">${p.name}</span> Demo`,
           submit: 'Request Demo',
+          demo: true,
         })}
       </div>
     </div>
@@ -154,42 +166,13 @@ ${sections}
   });
 }
 
-/* ---------- /products/ overview ---------- */
-function productsIndex(ctx) {
-  const bc = breadcrumbs(ctx, [['Products', 'products/']]);
-  const body = `<div class="pp">
-<section class="pp-hero short">
-  <div class="wrap">
-    <span class="pp-pill">Products by ${site.short || 'DTS'}</span>
-    <h1>Software we build, <em>run and support ourselves.</em></h1>
-    <p class="pp-intro">Products for quality and safety, logistics, ERP data, suppliers and education. Each one can be configured to your processes, and every product comes with a live demo.</p>
-  </div>
-</section>
-<section class="pp-body pp-sec"><div class="wrap">
-  <div class="pp-list">
-    ${products.map(p => `<a class="pp-item rv" href="${href(ctx, `products/${p.slug}/`)}">
-      <div class="pp-brand">${badge(ctx, p, 'md')}<span class="pp-name">${p.fullName || p.name}</span></div>
-      <span class="pp-eyebrow">${p.category}</span>
-      <p>${p.short}</p>
-      <span class="pp-more">View product ${icons.arrow()}</span>
-    </a>`).join('\n    ')}
-  </div>
-</div></section>
-</div>`;
-  return layout(ctx, {
-    title: `Products | ${site.name}`,
-    description: `Software products by ${site.name}: ${products.map(p => p.fullName || p.name).join(', ')}.`,
-    jsonLd: [bc.ld],
-    body,
-  });
-}
-
-// Old address of the eQualitySphere page: sends visitors (and search engines) to the new one.
-function redirectPage(to) {
+// Page that sends visitors on to another one. `to` is relative (works in the local preview too);
+// `canonical` is the full address, for search engines.
+function redirectPage(to, canonical) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Moved</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="${to}"><meta http-equiv="refresh" content="0; url=${to}">
+<meta name="robots" content="noindex"><link rel="canonical" href="${canonical}"><meta http-equiv="refresh" content="0; url=${to}">
 <script>location.replace(${JSON.stringify(to)} + location.hash)</script></head>
-<body><p>This page has moved to <a href="${to}">${to}</a>.</p></body></html>`;
+<body><p>This page has moved to <a href="${to}">${canonical}</a>.</p></body></html>`;
 }
 
-module.exports = { productPage, productsIndex, redirectPage };
+module.exports = { productPage, redirectPage };
