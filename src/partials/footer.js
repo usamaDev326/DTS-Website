@@ -14,7 +14,7 @@ module.exports = function footer(ctx) {
   <div class="wrap">
     <div class="ft-top">
       <a href="${ctx.isHome ? '#home' : href(ctx, '')}" class="ft-logo">
-        <img src="${ctx.root}images/logo.png" alt="" width="44" height="44">
+        <img src="${ctx.root}images/logo.png" alt="DTS logo" width="44" height="44">
         <span class="ft-logo-name">${site.name}</span>
       </a>
       <div class="ft-social">
