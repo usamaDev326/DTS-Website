@@ -81,8 +81,8 @@ const all = [
       text: 'Book a live walkthrough. We take a deviation through its lifecycle and show each role on real screens, and answer your questions on validation, deployment and pricing.',
       points: ['An online session at a time that suits you', 'Each role shown on real screens', 'Help with setup, training and validation'],
     },
-    metaTitle: 'eQualitySphere: Electronic Quality Management & Pharmacovigilance',
-    metaDescription: 'eQualitySphere brings GMP quality management (deviations, CAPA, change control, lab, documents, training) and pharmacovigilance case processing into one system with one audit trail. Request a demo.',
+    metaTitle: 'eQualitySphere: eQMS & Pharmacovigilance Software',
+    metaDescription: 'eQualitySphere: GMP quality management and pharmacovigilance in one system: deviations, CAPA, change control, lab, documents and training. Request a demo.',
   },
 
   {
@@ -172,8 +172,8 @@ const all = [
       text: 'Book a live walkthrough of StewardArc. We follow one record from request and duplicate check to approval, ERP posting and the audit trail.',
       points: ['An online session at a time that suits you', 'Requester, approver and administrator views shown', 'Questions on your ERP and rollout answered'],
     },
-    metaTitle: 'Enterprise StewardArc: Master Data Governance for Your ERP',
-    metaDescription: 'Enterprise StewardArc governs items, suppliers, customers, finance and manufacturing master data: smart requests, validation, duplicate checks, approvals, ERP posting and a tamper-evident audit trail. Request a demo.',
+    metaTitle: 'StewardArc: Master Data Governance for Your ERP',
+    metaDescription: 'Enterprise StewardArc governs ERP master data: smart requests, validation, duplicate checks, approvals, ERP posting and an audit trail. Request a demo.',
   },
 
   {
@@ -273,8 +273,8 @@ const all = [
       text: 'Book a live walkthrough of DeepDMS. We follow a car from inquiry to delivery, then through the workshop, parts and accounts.',
       points: ['An online session at a time that suits you', 'Dealer and distributor views shown', 'Questions on setup and rollout answered'],
     },
-    metaTitle: 'DeepDMS: Dealer Management System for Car Dealers & Distributors',
-    metaDescription: 'DeepDMS connects vehicle sales, CRM, workshop, warranty, parts, finance, HR and used cars for car dealers and their distributor on one platform, on web and mobile. Request a demo.',
+    metaTitle: 'DeepDMS: Dealer Management System for Car Dealers',
+    metaDescription: 'DeepDMS runs car dealerships on one platform: sales, CRM, workshop, warranty, parts, finance, HR and used cars, on web and mobile. Request a demo.',
   },
 
   {
