@@ -16,7 +16,7 @@ const products = require('./src/data/products');
 const caseStudies = require('./src/data/case-studies');
 const home = require('./src/pages/home');
 const servicePage = require('./src/pages/service');
-const { productPage, productsIndex, redirectPage } = require('./src/pages/product');
+const { productPage, redirectPage } = require('./src/pages/product');
 const { listPage, detailPage } = require('./src/pages/case-studies');
 const contactPage = require('./src/pages/contact');
 const { privacy, terms } = require('./src/pages/legal');
@@ -26,7 +26,6 @@ const notFound = require('./src/pages/not-found');
 const pages = [
   { path: '', active: 'home', isHome: true, render: home },
   ...services.map(s => ({ path: `services/${s.slug}/`, active: 'services', serviceSlug: s.slug, render: ctx => servicePage(ctx, s) })),
-  { path: 'products/', active: 'products', render: productsIndex },
   ...products.map(p => ({ path: `products/${p.slug}/`, active: 'products', productSlug: p.slug, render: ctx => productPage(ctx, p) })),
   { path: 'case-studies/', active: 'case-studies', render: listPage },
   ...caseStudies.map(c => ({ path: `case-studies/${c.slug}/`, active: 'case-studies', render: ctx => detailPage(ctx, c) })),
@@ -74,7 +73,14 @@ function build() {
   }
   // eQualitySphere used to live at /services/equalitysphere/: keep that address working.
   fs.mkdirSync(path.join(OUT, 'services', 'equalitysphere'), { recursive: true });
-  fs.writeFileSync(path.join(OUT, 'services', 'equalitysphere', 'index.html'), redirectPage(`${site.url}/products/equalitysphere/`));
+  fs.writeFileSync(path.join(OUT, 'services', 'equalitysphere', 'index.html'), redirectPage('../../products/equalitysphere/', `${site.url}/products/equalitysphere/`));
+  // Removed services: their old addresses open the services section of the home page.
+  for (const slug of ['it-infrastructure', 'time-attendance']) {
+    fs.mkdirSync(path.join(OUT, 'services', slug), { recursive: true });
+    fs.writeFileSync(path.join(OUT, 'services', slug, 'index.html'), redirectPage('../../#services', `${site.url}/`));
+  }
+  // There is no products list page: /products/ opens the first product.
+  fs.writeFileSync(path.join(OUT, 'products', 'index.html'), redirectPage(`${products[0].slug}/`, `${site.url}/products/${products[0].slug}/`));
   fs.writeFileSync(path.join(OUT, '404.html'), notFound({ path: '404.html', root: '/', noindex: true }));
 
   const today = new Date().toISOString().slice(0, 10);
