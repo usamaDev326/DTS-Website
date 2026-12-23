@@ -20,7 +20,7 @@ module.exports = {
   formEndpoint: '/send-mail.php',
   // Google reCAPTCHA v2 checkbox SITE key (public). The SECRET key goes in mail-config.php.
   // Set both or neither; empty = no checkbox.
-  recaptchaSiteKey: '6LcbGj4uAAAAABvOjTnXOgM7mKWkZ3MwpbzNO1pw',
+  recaptchaSiteKey: '6Lc3G08uAAAAAC4jdj0gwU0TvCHE4WwYOVCScxNJ',
   social: {
     facebook: 'https://www.facebook.com/DynamicsTechnologySystems',
     linkedin: 'https://www.linkedin.com/company/dynamics-technology-systems/',

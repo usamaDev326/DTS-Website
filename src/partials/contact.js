@@ -47,6 +47,7 @@ function contactForm({ source, service = '', compact = false, title = 'Send a Me
       <div class="fg"><label for="${id('m')}">Message <span class="req">*</span></label><textarea id="${id('m')}" name="message" required></textarea></div>
       ${site.recaptchaSiteKey ? `<div class="f-captcha" data-sitekey="${site.recaptchaSiteKey}"></div>` : ''}
       <button class="f-submit" type="submit">${submit}${icons.arrow()}</button>
+      ${site.recaptchaSiteKey ? '<p class="f-legal">Protected by reCAPTCHA. Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a> &amp; <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply.</p>' : ''}
     </form>`;
 }
 
