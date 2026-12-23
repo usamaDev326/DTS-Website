@@ -23,12 +23,10 @@ module.exports = function header(ctx) {
     ? `<span class="mob-sub">${p.name}<span class="soon-tag">Coming soon</span></span>`
     : `<a href="${href(ctx, `products/${p.slug}/`)}" class="mob-sub">${p.name}</a>`).join('\n    ');
 
-  // Header buttons: open the eQualitySphere page, and "Request a Demo" = the demo form of the
-  // product being viewed (eQualitySphere's on every other page).
+  // Header button: opens the eQualitySphere page.
   const demoPage = `products/${products[0].slug}/`;
   const onProduct = ctx.path === demoPage;
   const productHref = onProduct ? '#' : href(ctx, demoPage);
-  const demo = ctx.productSlug ? '#demo' : `${href(ctx, demoPage)}#demo`;
 
   return `<nav id="nav">
   <a href="${ctx.isHome ? '#home' : href(ctx, '')}" class="n-logo" aria-label="${site.name}, Home">
@@ -62,7 +60,6 @@ module.exports = function header(ctx) {
 
   <div class="n-actions">
     <a href="${productHref}" class="n-btn ghost n-new"><img src="${ctx.root}${products[0].mark}" alt="${products[0].name} logo" width="16" height="16">${products[0].name}</a>
-    <a href="${demo}" class="n-btn fill">Request a Demo</a>
   </div>
 
   <button class="n-burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobMenu">
@@ -75,19 +72,19 @@ module.exports = function header(ctx) {
 <div class="mob-menu" id="mobMenu">
   <a href="${homeAnchor(ctx, 'home')}">Home</a>
   <a href="${homeAnchor(ctx, 'about')}">About Us</a>
-  <div class="mob-group">
-    <a href="${homeAnchor(ctx, 'services')}">Services</a>
+  <details class="mob-group">
+    <summary>Services</summary>
     ${mobServices}
-  </div>
-  <div class="mob-group">
-    <a href="${href(ctx, demoPage)}">Products</a>
+  </details>
+  <details class="mob-group">
+    <summary>Products</summary>
     ${mobProducts}
-  </div>
+  </details>
   <a href="${href(ctx, 'case-studies/')}">Case Studies</a>
   <a href="${homeAnchor(ctx, 'clients')}">Clients</a>
   <div class="mob-acts">
     <a href="${productHref}" class="n-btn ghost n-new">${products[0].name}</a>
-    <a href="${demo}" class="n-btn fill">Request a Demo</a>
+    <a href="${href(ctx, 'contact/')}" class="n-btn ghost">Contact Us</a>
   </div>
 </div>`;
 };
