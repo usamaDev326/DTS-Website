@@ -773,7 +773,8 @@ footer{
 .feat p{font-size:.93rem;color:var(--muted2);line-height:1.75}
 
 .two-col{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
-.steps{list-style:none;display:flex;flex-direction:column;gap:14px}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:768px){.steps{grid-template-columns:1fr}}
 .steps li{
   display:flex;gap:18px;align-items:flex-start;
   background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 24px;
@@ -983,7 +984,7 @@ footer{
   margin-left:auto;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.08em;
   color:var(--teal);border:1px solid rgba(45,212,191,.3);border-radius:6px;padding:1px 6px;
 }
-.mob-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mob-acts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px}
 .mob-menu .mob-acts a{border-bottom:none;padding:12px 10px;font-size:.88rem;text-align:center}
 .mob-menu .mob-acts .n-btn.fill{color:#fff}
 .mob-menu .mob-acts .n-btn.ghost{color:var(--text)}
@@ -1652,7 +1653,7 @@ html{scroll-padding-top:100px}
 @media(max-width:768px){#nav{left:20px;right:20px;padding:0}#nav.solid{left:10px;right:10px;padding:0 10px}}
 #nav:not(.solid)~.mob-menu{left:20px;right:20px;border-radius:0 0 14px 14px}
 /* Active page: bar under the link, on the bottom edge of the header */
-.n-links a.active::before{top:auto;bottom:-16px;border-radius:3px 3px 0 0}
+.n-links a.active::before{top:auto;bottom:-14px;border-radius:3px 3px 0 0}
 /* Request a Demo: same colours as the main page buttons */
 .n-btn.fill,.mob-menu .mob-acts .n-btn.fill{background:linear-gradient(135deg,var(--sky),#0ea5e9);color:#050811;box-shadow:0 0 24px rgba(56,189,248,.25)}
 
@@ -1665,3 +1666,63 @@ html{scroll-padding-top:100px}
   opacity:0;transition:opacity .35s ease}
 #nav.solid~.nav-veil{opacity:1}
 @media(max-width:768px){.nav-veil{height:calc(var(--nav-gap) + 72px)}}
+
+/* Client logos supplied in white: shown dark on the white panel */
+.cl-panel .cl-chip img.cl-dark{filter:brightness(0) saturate(100%) invert(10%) sepia(30%) saturate(1500%) hue-rotate(195deg)}
+
+/* The active line is only for the top menu, not for items inside the dropdowns */
+.n-links .n-sub a.active::before{display:none}
+
+/* Mobile menu: Services and Products start closed and open on tap (arrow turns down) */
+.mob-group{padding-bottom:0}
+.mob-group summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:13px 0;font-family:'Inter',sans-serif;font-size:1rem;color:var(--muted2);transition:color .2s}
+.mob-group summary::-webkit-details-marker{display:none}
+.mob-group summary::after{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:6px;transition:transform .25s}
+.mob-group.is-open summary{color:var(--sky)}
+.mob-group.is-open summary::after{transform:rotate(45deg)}
+.mob-group .mob-sub:last-child{margin-bottom:8px}
+/* No grey/blue flash when tapping menu items on phones */
+.mob-menu a,.mob-menu summary,.n-burger{-webkit-tap-highlight-color:transparent}
+.mob-group summary:focus{outline:none}
+.mob-group summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+/* Mobile menu a little tighter so it fits on short screens without cutting off the buttons */
+@media(max-width:768px){
+  .mob-menu{padding:8px 20px 18px;max-height:calc(100vh - var(--nav-gap) - 76px);max-height:calc(100dvh - var(--nav-gap) - 76px)}
+  .mob-menu a,.mob-group summary{padding:11px 0}
+  .mob-menu .mob-sub{padding:7px 0 7px 16px}
+  .mob-acts{margin-top:14px}
+}
+/* Small phones: keep the company name and tagline next to the logo, just smaller */
+@media(max-width:400px){
+  .n-logo-text{display:flex}
+  .n-logo img{height:38px}
+  .n-logo-wrap{gap:8px}
+  .n-logo-main{font-size:.8rem}
+  .n-logo-sub{font-size:.62rem}
+}
+
+/* Mobile only: less empty space at the top of the hero and between sections */
+@media(max-width:768px){
+  #home{min-height:auto;align-items:flex-start}
+  .hero-wrap{padding:28px 0 56px;row-gap:32px}
+  .pad{padding-top:56px;padding-bottom:56px}
+  .pad-sm{padding-top:44px;padding-bottom:44px}
+  .pad-top{padding-top:32px;padding-bottom:56px}
+  .sec-head{margin-bottom:32px}
+  .page-hero{padding:calc(var(--nav) + 24px) 0 36px}
+  .pp-hero{padding:calc(var(--nav) + 24px) 0 40px}
+  .svc-hero{padding-bottom:48px}
+}
+
+/* Invisible reCAPTCHA: Google's badge is hidden (allowed when the notice below the button is shown) */
+.f-captcha{min-height:0;margin:0;color-scheme:normal}
+.f-captcha>div{transform:none}
+.f-captcha .grecaptcha-badge{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0;pointer-events:none}
+.f-legal{margin-top:10px;font-size:.72rem;color:var(--muted);text-align:center;line-height:1.5}
+.f-legal a{color:var(--muted2);text-decoration:underline;text-underline-offset:2px}
+.f-legal a:hover{color:var(--sky)}
+/* Mobile menu buttons keep their full border (the menu's link rule removes bottom borders) */
+.mob-menu .mob-acts .n-btn.ghost{border-bottom:2px solid var(--sky)}
+.mob-menu .mob-acts .n-btn.ghost.n-new{border-bottom-color:transparent}
+/* A little more room between the message box and the send button */
+.c-form .f-submit{margin-top:8px}

@@ -51,6 +51,27 @@ burger.addEventListener('click', () => setMob(!mobMenu.classList.contains('open'
 $$('a', mobMenu).forEach(a => a.addEventListener('click', () => setMob(false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') setMob(false); });
 
+// Services / Products lists in the mobile menu: slide open and closed, only one open at a time
+function slideGroup(g, open) {
+  if (g._anim) g._anim.cancel();
+  const sum = g.querySelector('summary');
+  const from = g.offsetHeight;
+  if (open) g.open = true;
+  const to = open ? g.scrollHeight : sum.offsetHeight;
+  g.classList.toggle('is-open', open);
+  g.style.overflow = 'hidden';
+  g._anim = g.animate({ height: [from + 'px', to + 'px'] }, { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)' });
+  g._anim.onfinish = () => { if (!open) g.open = false; g.style.overflow = ''; g._anim = null; };
+}
+$$('.mob-group', mobMenu).forEach(g => {
+  g.querySelector('summary').addEventListener('click', e => {
+    e.preventDefault();
+    const open = !g.classList.contains('is-open');
+    if (open) $$('.mob-group.is-open', mobMenu).forEach(o => o !== g && slideGroup(o, false));
+    slideGroup(g, open);
+  });
+});
+
 /* ---------- Smooth scroll for same-page anchors ---------- */
 $$('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
@@ -99,6 +120,7 @@ const clients = [
   { src: 'images/clients/over-IP_150x150.png', name: 'Over IP' },
   { src: 'images/clients/Isra.png', name: 'Islamic Scholars Academy' },
   { src: 'images/clients/Henx1.png', name: 'HENX Investment' },
+  { src: 'images/clients/jamjoom.png', name: 'Jamjoom Pharma', dark: true }, // white logo file, shown dark
 ];
 // Two rows moving in opposite directions; each row is repeated once so the loop is seamless.
 const rows = [$('#clTrack'), $('#clTrack2')];
@@ -112,6 +134,7 @@ if (rows[0] && rows[1]) {
       if (i >= list.length) chip.setAttribute('aria-hidden', 'true');
       const img = document.createElement('img');
       img.src = c.src; img.alt = c.name; img.title = c.name; img.loading = 'lazy';
+      if (c.dark) img.classList.add('cl-dark');
       // Same visual weight for every logo: wide logos get more width, tall/square ones less.
       img.onload = () => {
         const ratio = img.naturalWidth / img.naturalHeight;
@@ -259,16 +282,62 @@ const captchaObs = new IntersectionObserver(entries => entries.forEach(e => {
   const box = e.target;
   captchaObs.unobserve(box);
   loadCaptcha().then(g => {
+    // Invisible reCAPTCHA: no box in the form. Google checks the visitor when the form is sent
+    // and shows a picture test only if something looks suspicious.
     box.dataset.widget = g.render(box, {
       sitekey: box.dataset.sitekey,
-      theme: 'dark',
-      size: box.clientWidth < 262 ? 'compact' : 'normal', // the normal box is 304px wide, shown at 86% (see CSS)
+      size: 'invisible',
+      badge: 'inline',
+      callback: token => { if (box._done) box._done(token); },
+      'error-callback': () => { if (box._done) box._done(null); },
+      'expired-callback': () => { if (box._done) box._done(null); },
     });
   }).catch(() => {
     box.textContent = 'The security check could not load. Please turn off your ad blocker or email info@dtspk.com.';
   });
 }), { rootMargin: '400px' });
 $$('.f-captcha').forEach(b => captchaObs.observe(b));
+
+// Runs the invisible check and gives back a token, or null if the visitor closed the picture test.
+// Google has no "closed" event, so we watch its test window: it is hidden again when closed.
+function captchaToken(box, widget) {
+  return new Promise(resolve => {
+    let finished = false, shown = false, obs, timer, poll;
+    const done = token => {
+      if (finished) return;
+      finished = true;
+      box._done = null;
+      if (obs) obs.disconnect();
+      clearTimeout(timer);
+      clearInterval(poll);
+      resolve(token || null);
+    };
+    box._done = done;
+    const watch = () => {
+      $$('iframe[src*="recaptcha/api2/bframe"],iframe[src*="recaptcha/enterprise/bframe"]').forEach(f => {
+        const holder = f.parentNode && f.parentNode.parentNode;
+        if (!holder || holder._watched) return;
+        holder._watched = true;
+        obs = obs || new MutationObserver(check);
+        obs.observe(holder, { attributes: true, attributeFilter: ['style'] });
+      });
+      check();
+    };
+    function check() {
+      const open = $$('iframe[src*="bframe"]').some(f => {
+        const h = f.parentNode && f.parentNode.parentNode;
+        return h && getComputedStyle(h).visibility === 'visible';
+      });
+      if (open) shown = true;
+      else if (shown) setTimeout(() => done(null), 400); // closed without solving (a solved test sends the token first)
+    }
+    grecaptcha.reset(widget);
+    grecaptcha.execute(widget);
+    poll = setInterval(watch, 400); // Google adds its test window after the first check
+    // No answer and no test on screen after 20 seconds: give the button back
+    timer = setTimeout(() => { if (!shown) done(null); }, 20000);
+  });
+}
 
 // Demo forms: the heading follows the product chosen in the list ("DeepDMS demo" → "Request a DeepDMS Demo").
 $$('.js-form[data-demo]').forEach(form => {
@@ -293,14 +362,26 @@ $$('.js-form').forEach(form => {
       return;
     }
 
+    if (btn.disabled) return; // already verifying or sending
     const captcha = $('.f-captcha', form);
     const widget = captcha && captcha.dataset.widget !== undefined ? Number(captcha.dataset.widget) : null;
-    if (captcha && (widget === null || !grecaptcha.getResponse(widget))) {
-      showToast('Security Check', 'Please tick "I\'m not a robot" before sending.', 'var(--amber)');
-      return;
+    const label = btn.innerHTML;
+    if (captcha) {
+      if (widget === null) {
+        showToast('Security Check', 'The security check is still loading. Please try again in a moment.', 'var(--amber)');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'Verifying…';
+      const token = await captchaToken(captcha, widget);
+      if (!token) { // test closed or failed: let the visitor try again
+        showToast('Security Check', 'The security check was not completed. Please press the button again.', 'var(--amber)');
+        btn.disabled = false;
+        btn.innerHTML = label;
+        return;
+      }
     }
 
-    const label = btn.innerHTML;
     btn.disabled = true;
     btn.textContent = 'Sending…';
     try {
