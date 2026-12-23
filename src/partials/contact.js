@@ -41,7 +41,6 @@ function contactForm({ source, service = '', compact = false, title = 'Send a Me
         <select id="${id('s')}" name="service">
           <option value="">${demo ? 'Select a product' : 'Select an option'}</option>
           ${options}
-          ${demo ? '' : '<option>Other / Not sure</option>'}
         </select>
       </div>
       <div class="fg"><label for="${id('m')}">Message <span class="req">*</span></label><textarea id="${id('m')}" name="message" required></textarea></div>
