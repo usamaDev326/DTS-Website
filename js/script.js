@@ -13,7 +13,7 @@ if (aurora) {
 }
 const starsEl = $('#stars');
 if (starsEl) {
-  for (let i = 0; i < 140; i++) {
+  for (let i = 0; i < 70; i++) {
     const s = document.createElement('div');
     s.className = 'star';
     const sz = Math.random() < .68 ? 1 : Math.random() < .5 ? 1.5 : 2;
@@ -26,15 +26,21 @@ if (starsEl) {
 /* ---------- Nav: solid on scroll + active section (Home page) ---------- */
 const nav = $('#nav');
 const sectionLinks = $$('.n-links a[data-section]').filter(a => a.getAttribute('href').startsWith('#'));
+// Measure first, then change classes, once per frame (no forced layout while scrolling)
+let scrollQueued = false;
 function onScroll() {
-  nav.classList.toggle('solid', scrollY > 40);
-  if (!sectionLinks.length) return;
-  let current = null;
-  sectionLinks.forEach(a => {
-    const el = document.getElementById(a.dataset.section);
-    if (el) { const r = el.getBoundingClientRect(); if (r.top <= 90 && r.bottom >= 90) current = a; }
+  if (scrollQueued) return;
+  scrollQueued = true;
+  requestAnimationFrame(() => {
+    scrollQueued = false;
+    let current = null;
+    sectionLinks.forEach(a => {
+      const el = document.getElementById(a.dataset.section);
+      if (el) { const r = el.getBoundingClientRect(); if (r.top <= 90 && r.bottom >= 90) current = a; }
+    });
+    nav.classList.toggle('solid', scrollY > 40);
+    sectionLinks.forEach(a => a.classList.toggle('active', a === current));
   });
-  sectionLinks.forEach(a => a.classList.toggle('active', a === current));
 }
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();

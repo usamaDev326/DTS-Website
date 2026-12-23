@@ -417,7 +417,7 @@ h1.hero-h .accent-word{
 }
 .mv:hover{border-color:rgba(56,189,248,.22);transform:translateY(-3px)}
 .mi{width:26px;height:26px;margin-bottom:12px}
-.mv h4{font-family:var(--font-head);font-size:1rem;font-weight:700;color:var(--text);margin-bottom:8px}
+.mv h3{font-family:var(--font-head);font-size:1rem;font-weight:700;color:var(--text);margin-bottom:8px}
 .mv p{font-size:.92rem;color:var(--muted2);line-height:1.8}
 
 /* ---------- Services ---------- */
@@ -1285,30 +1285,36 @@ footer{
 .csd-nav-item span{display:inline-flex;align-items:center;gap:6px}
 
 /* eQualitySphere header button: a light runs around the border, a shine sweeps across
-   and the glow gently pulses, so it stands out from the rest of the header */
-@property --nb-angle{syntax:'<angle>';initial-value:0deg;inherits:false}
-.n-btn.ghost.n-new{
-  position:relative;overflow:hidden;isolation:isolate;
-  border:2px solid transparent;
-  background:
-    linear-gradient(#0a1020,#0a1020) padding-box,
-    conic-gradient(from var(--nb-angle),rgba(56,189,248,.3) 0deg,var(--sky) 50deg,#fff 95deg,var(--teal) 140deg,rgba(56,189,248,.3) 200deg,rgba(56,189,248,.3) 360deg) border-box;
-  animation:nbSpin 2.4s linear infinite,nbGlow 2.4s ease-in-out infinite;
+   and the glow gently pulses. Built only from transform and opacity animations, so the
+   browser does not repaint or recalculate styles every frame (keeps phones smooth).
+   Layers (inside .nb-fx): ::before = rotating colour wheel, <i> = dark fill, ::after = shine.
+   The glow is the button's own ::before, outside the clipped layer. */
+.n-btn.ghost.n-new{position:relative;isolation:isolate;border:2px solid transparent;background:transparent}
+.n-new .nb-fx{position:absolute;inset:-2px;border-radius:inherit;overflow:hidden;z-index:-1;pointer-events:none}
+.n-new .nb-fx::before{
+  content:'';position:absolute;left:50%;top:50%;width:300%;aspect-ratio:1;
+  background:conic-gradient(rgba(56,189,248,.3) 0deg,var(--sky) 50deg,#fff 95deg,var(--teal) 140deg,rgba(56,189,248,.3) 200deg,rgba(56,189,248,.3) 360deg);
+  transform:translate(-50%,-50%) rotate(0deg);will-change:transform;
+  animation:nbSpin 2.4s linear infinite;
 }
-.n-btn.ghost.n-new::after{
-  content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;z-index:-1;
+.n-new .nb-fx i{position:absolute;inset:2px;border-radius:8px;background:#0a1020;transition:background .22s}
+.n-new:hover .nb-fx i{background:#0c1a2e}
+.n-new .nb-fx::after{
+  content:'';position:absolute;top:0;bottom:0;left:0;width:45%;
   background:linear-gradient(100deg,transparent,rgba(125,211,252,.28),transparent);
-  transform:skewX(-20deg);
+  transform:translateX(-140%) skewX(-20deg);will-change:transform;
   animation:nbShine 3.6s ease-in-out infinite;
 }
-.n-btn.ghost.n-new:hover{color:var(--sky)}
-@keyframes nbSpin{to{--nb-angle:360deg}}
-@keyframes nbGlow{
-  0%,100%{box-shadow:0 0 10px rgba(56,189,248,.25)}
-  50%{box-shadow:0 0 30px 4px rgba(56,189,248,.5),0 0 60px 8px rgba(56,189,248,.18)}
+.n-btn.ghost.n-new::before{
+  content:'';position:absolute;inset:-2px;border-radius:inherit;z-index:-2;pointer-events:none;
+  box-shadow:0 0 30px 4px rgba(56,189,248,.5),0 0 60px 8px rgba(56,189,248,.18);
+  opacity:.2;will-change:opacity;animation:nbGlow 2.4s ease-in-out infinite;
 }
-@keyframes nbShine{0%,55%{left:-60%}85%,100%{left:120%}}
-@media(prefers-reduced-motion:reduce){.n-btn.ghost.n-new,.n-btn.ghost.n-new::after{animation:none}}
+.n-btn.ghost.n-new:hover{color:var(--sky);background:transparent}
+@keyframes nbSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes nbGlow{0%,100%{opacity:.2}50%{opacity:1}}
+@keyframes nbShine{0%,55%{transform:translateX(-140%) skewX(-20deg)}85%,100%{transform:translateX(280%) skewX(-20deg)}}
+@media(prefers-reduced-motion:reduce){.n-new .nb-fx::before,.n-new .nb-fx::after,.n-btn.ghost.n-new::before{animation:none}}
 
 /* reCAPTCHA box above the send button */
 .pp-body h2 em{background:none;-webkit-text-fill-color:currentColor;color:var(--pp-blue)}
@@ -1724,5 +1730,6 @@ html{scroll-padding-top:100px}
 /* Mobile menu buttons keep their full border (the menu's link rule removes bottom borders) */
 .mob-menu .mob-acts .n-btn.ghost{border-bottom:2px solid var(--sky)}
 .mob-menu .mob-acts .n-btn.ghost.n-new{border-bottom-color:transparent}
+.mob-menu .mob-acts .n-new .nb-fx i{border-radius:inherit}
 /* A little more room between the message box and the send button */
 .c-form .f-submit{margin-top:8px}

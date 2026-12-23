@@ -164,7 +164,7 @@ module.exports = function home(ctx) {
           <line x1="2" y1="14" x2="7" y2="14" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
           <line x1="21" y1="14" x2="26" y2="14" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
-        <h4>Mission</h4>
+        <h3>Mission</h3>
         <p>To empower businesses with innovative, reliable, and cost-effective IT solutions that drive real, measurable growth.</p>
       </div>
       <div class="mv">
@@ -172,7 +172,7 @@ module.exports = function home(ctx) {
           <path d="M14 3L6 8v6c0 5 3.6 9.6 8 11 4.4-1.4 8-6 8-11V8L14 3z" stroke="#2dd4bf" stroke-width="1.5" fill="none"/>
           <polyline points="9,14 13,18 19,11" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <h4>Vision</h4>
+        <h3>Vision</h3>
         <p>To be Pakistan's most trusted digital partner, renowned for excellence, innovation, and lasting client relationships.</p>
       </div>
     </div>

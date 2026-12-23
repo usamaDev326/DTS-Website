@@ -59,7 +59,7 @@ module.exports = function header(ctx) {
   </ul>
 
   <div class="n-actions">
-    <a href="${productHref}" class="n-btn ghost n-new"><img src="${ctx.root}${products[0].mark}" alt="${products[0].name} logo" width="16" height="16">${products[0].name}</a>
+    <a href="${productHref}" class="n-btn ghost n-new"><span class="nb-fx" aria-hidden="true"><i></i></span><img src="${ctx.root}${products[0].mark}" alt="${products[0].name} logo" width="16" height="16">${products[0].name}</a>
   </div>
 
   <button class="n-burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobMenu">
@@ -83,7 +83,7 @@ module.exports = function header(ctx) {
   <a href="${href(ctx, 'case-studies/')}">Case Studies</a>
   <a href="${homeAnchor(ctx, 'clients')}">Clients</a>
   <div class="mob-acts">
-    <a href="${productHref}" class="n-btn ghost n-new">${products[0].name}</a>
+    <a href="${productHref}" class="n-btn ghost n-new"><span class="nb-fx" aria-hidden="true"><i></i></span>${products[0].name}</a>
     <a href="${href(ctx, 'contact/')}" class="n-btn ghost">Contact Us</a>
   </div>
 </div>`;
