@@ -126,7 +126,8 @@ const clients = [
   { src: 'images/clients/over-IP_150x150.png', name: 'Over IP' },
   { src: 'images/clients/Isra.png', name: 'Islamic Scholars Academy' },
   { src: 'images/clients/Henx1.png', name: 'HENX Investment' },
-  { src: 'images/clients/jamjoom.png', name: 'Jamjoom Pharma', dark: true }, // white logo file, shown dark
+  { src: 'images/clients/jamjoom-medical.png', name: 'Jamjoom Medical Solutions' },
+  { src: 'images/clients/waterverse.png', name: 'Waterverse Purified' }, // white text recoloured dark for the white panel
 ];
 // Two rows moving in opposite directions; each row is repeated once so the loop is seamless.
 const rows = [$('#clTrack'), $('#clTrack2')];
@@ -139,7 +140,7 @@ if (rows[0] && rows[1]) {
       chip.className = 'cl-chip';
       if (i >= list.length) chip.setAttribute('aria-hidden', 'true');
       const img = document.createElement('img');
-      img.src = c.src; img.alt = c.name; img.title = c.name; img.loading = 'lazy';
+      img.dataset.src = c.src; img.alt = c.name; img.title = c.name; img.decoding = 'async';
       if (c.dark) img.classList.add('cl-dark');
       // Same visual weight for every logo: wide logos get more width, tall/square ones less.
       img.onload = () => {
@@ -161,6 +162,19 @@ if (rows[0] && rows[1]) {
     });
   });
   const panel = $('.cl-panel');
+  // All logos load together when the panel comes near the screen, and the rows only start
+  // moving once every logo has its final size. (Logos loading one by one while a row moves
+  // change the row's length, which made the lower, reversed row jump.)
+  const imgs = $$('img', panel);
+  let left = imgs.length;
+  const settle = () => { if (--left === 0) panel.classList.add('cl-go'); };
+  imgs.forEach(img => { img.addEventListener('load', settle); img.addEventListener('error', settle); });
+  const clObs = new IntersectionObserver(es => {
+    if (!es[0].isIntersecting) return;
+    clObs.disconnect();
+    imgs.forEach(img => { img.src = img.dataset.src; });
+  }, { rootMargin: '600px' });
+  clObs.observe(panel);
   panel.addEventListener('mouseenter', () => rows.forEach(t => t.style.animationPlayState = 'paused'));
   panel.addEventListener('mouseleave', () => rows.forEach(t => t.style.animationPlayState = 'running'));
 }
