@@ -93,15 +93,34 @@ const ro = new IntersectionObserver(entries => {
 }, { threshold: .08 });
 $$('.rv').forEach(el => ro.observe(el));
 
-/* ---------- Team bars ---------- */
-const team = $('#team');
-if (team) {
-  const teamObs = new IntersectionObserver(([e]) => {
+/* ---------- Team donut: draws in when seen; hovering or tapping a service highlights it ---------- */
+const donut = $('.dn');
+if (donut) {
+  const items = $$('.dn-item'), segs = $$('.dn-seg', donut);
+  const num = $('#dnNum'), label = $('#dnName');
+  const show = i => {
+    items.forEach(b => b.classList.toggle('on', b.dataset.i === i));
+    segs.forEach(s => s.classList.toggle('on', s.dataset.i === i));
+    donut.classList.toggle('has-on', i !== null);
+    const b = items.find(x => x.dataset.i === i);
+    if (b) donut.style.setProperty('--sel', b.style.getPropertyValue('--c'));
+    num.textContent = b ? $('b', b).textContent : '100%';
+    label.textContent = b ? $('span', b).textContent : 'Our work by service';
+  };
+  items.forEach(b => {
+    b.addEventListener('mouseenter', () => show(b.dataset.i));
+    b.addEventListener('focus', () => show(b.dataset.i));
+    b.addEventListener('click', () => show(b.classList.contains('on') && matchMedia('(hover:none)').matches ? null : b.dataset.i));
+  });
+  segs.forEach(s => s.addEventListener('mouseenter', () => show(s.dataset.i)));
+  $('.dn-list').addEventListener('mouseleave', () => show(null));
+  donut.addEventListener('mouseleave', () => show(null));
+  const dnObs = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
-    $$('.bar-fill').forEach(b => b.style.width = b.dataset.w + '%');
-    teamObs.disconnect();
-  }, { threshold: .12 });
-  teamObs.observe(team);
+    donut.classList.add('go');
+    dnObs.disconnect();
+  }, { threshold: .3 });
+  dnObs.observe(donut);
 }
 
 /* ---------- Clients carousel ---------- */
@@ -128,6 +147,7 @@ const clients = [
   { src: 'images/clients/Henx1.png', name: 'HENX Investment' },
   { src: 'images/clients/jamjoom-medical.png', name: 'Jamjoom Medical Solutions' },
   { src: 'images/clients/waterverse.png', name: 'Waterverse Purified' }, // white text recoloured dark for the white panel
+  { src: 'images/clients/ensol.png', name: 'ENSOL Engineering Solutions' },
 ];
 // Two rows moving in opposite directions; each row is repeated once so the loop is seamless.
 const rows = [$('#clTrack'), $('#clTrack2')];

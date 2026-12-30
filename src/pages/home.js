@@ -19,6 +19,36 @@ const FLAGS = {
 };
 const client = (name, cc) => `<span class="o-client">${name}<svg class="o-flag" viewBox="0 0 30 20" width="18" height="12" role="img" aria-label="${FLAGS[cc][0]}">${FLAGS[cc][1]}</svg></span>`;
 
+// Our Team: share of our work by service, drawn as a donut. Colours stay in the site's blue / teal / indigo
+// family and alternate light / dark around the ring so neighbouring slices are easy to tell apart.
+const TEAM_WORK = [
+  ['Web Development', 18, '#38bdf8'],
+  ['Mobile App Development', 17, '#0d9488'],
+  ['Custom Software & ERP', 17, '#a5b4fc'],
+  ['Microsoft D365 CRM & Power Platform', 16, '#2563eb'],
+  ['Microsoft SharePoint Online', 16, '#5eead4'],
+  ['AI Chatbots & Automation', 16, '#4f46e5'],
+];
+function teamDonut() {
+  const R = 80, C = 2 * Math.PI * R, GAP = 3;
+  let start = 0;
+  const segs = TEAM_WORK.map(([, pct, col], i) => {
+    const len = C * pct / 100;
+    const seg = `<circle class="dn-seg" data-i="${i}" cx="100" cy="100" r="${R}" style="--c:${col};--d:${(len - GAP).toFixed(2)};--o:${(-start).toFixed(2)}"/>`;
+    start += len;
+    return seg;
+  }).join('');
+  const items = TEAM_WORK.map(([name, pct, col], i) =>
+    `<button type="button" class="dn-item" data-i="${i}" style="--c:${col}"><i></i><span>${name.replace('&', '&amp;')}</span><b>${pct}%</b></button>`).join('\n        ');
+  return `<div class="dn">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="dn-base" cx="100" cy="100" r="${R}"/>${segs}</svg>
+        <div class="dn-center" aria-live="polite"><strong id="dnNum">100%</strong><span id="dnName">Our work by service</span></div>
+      </div>
+      <div class="dn-list">
+        ${items}
+      </div>`;
+}
+
 module.exports = function home(ctx) {
   const year = new Date().getFullYear();
   const years = `${site.experienceYears}+`;
@@ -242,40 +272,32 @@ module.exports = function home(ctx) {
 
 <section id="team">
   <div class="wrap pad">
-    <div class="team-grid">
-      <div class="team-left rv">
-        <div class="tag">Our Team</div>
-        <h2>Built by <em>Talented</em><br>Professionals</h2>
-        <p class="body-text" style="margin-bottom:36px;max-width:100%;margin-top:16px">
-          Our diverse team collaborates across disciplines to deliver exceptional results. Each member brings deep expertise and a passion for technology, all under the leadership of <span class="dts-highlight">${site.name}</span>.
-        </p>
-        <div class="bars" id="teamBars">
-          ${[['Microsoft D365 CRM & Power Platform', 88], ['Microsoft SharePoint Online', 86], ['Web Development', 95], ['Mobile App Development', 92], ['Custom Software & ERP', 90], ['AI Chatbots & Automation', 85]]
-            .map(([n, w]) => `<div class="bar"><div class="bar-top"><span class="bar-name">${n.replace('&', '&amp;')}</span><span class="bar-val">${w}%</span></div><div class="bar-track"><div class="bar-fill" data-w="${w}"></div></div></div>`)
-            .join('\n          ')}
-        </div>
-      </div>
-      <div class="team-right rv d2">
-        <div class="team-card">
-          <div class="tc-head">
-            <div class="tc-num">100%</div>
-            <div class="tc-lab">Client Satisfaction Focus</div>
-          </div>
-          <ul class="tc-list">
-            <li>Highly qualified &amp; experienced professionals</li>
-            <li>End-to-end project management</li>
-            <li>Quality &amp; punctuality as core values</li>
-            <li>New &amp; challenging assignments welcomed</li>
-            <li>${years} years of proven industry expertise</li>
-            <li>Transparent communication throughout</li>
-          </ul>
-          <div class="tc-foot">
-            <div><div class="tc-foot-num">200+</div><div class="tc-foot-lab">Projects</div></div>
-            <div><div class="tc-foot-num">20+</div><div class="tc-foot-lab">Clients</div></div>
-            <div><div class="tc-foot-num">5+</div><div class="tc-foot-lab">Countries</div></div>
-          </div>
-        </div>
-      </div>
+    <div class="tm-head rv">
+      <div class="tag">Our Team</div>
+      <h2>Built by <em>Talented</em> Professionals</h2>
+      <p class="body-text">
+        Our diverse team collaborates across disciplines to deliver exceptional results. Each member brings deep expertise and a passion for technology, all under the leadership of <span class="dts-highlight">${site.name}</span>.
+      </p>
+    </div>
+
+    <div class="tm-main rv d2">
+      ${teamDonut()}
+    </div>
+
+    <ul class="tm-points rv">
+      <li>Highly qualified &amp; experienced professionals</li>
+      <li>End-to-end project management</li>
+      <li>Quality &amp; punctuality as core values</li>
+      <li>New &amp; challenging assignments welcomed</li>
+      <li>${years} years of proven industry expertise</li>
+      <li>Transparent communication throughout</li>
+    </ul>
+
+    <div class="tm-stats rv">
+      <div><b>100%</b><span>Client satisfaction focus</span></div>
+      <div><b>200+</b><span>Projects</span></div>
+      <div><b>20+</b><span>Clients</span></div>
+      <div><b>5+</b><span>Countries</span></div>
     </div>
 
     <div class="owner-section rv">

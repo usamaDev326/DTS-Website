@@ -142,7 +142,7 @@ ${s.audiences ? audienceTableBlock(s) : ''}
     <div class="sec-head rv">
       <div class="tag">How We Work</div>
       <h2>A proven <em>delivery</em> process</h2>
-      <p class="body-text" style="margin-top:16px;max-width:720px">Every engagement follows the same transparent process, so you always know what's happening, what's next and when it will be ready.</p>
+      <p class="body-text" style="margin-top:16px">Every engagement follows the same transparent process, so you always know what's happening, what's next and when it will be ready.</p>
     </div>
     <ol class="steps rv d2">
       ${steps.map(([t, d], i) => `<li><span class="step-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('\n      ')}

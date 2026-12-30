@@ -1359,7 +1359,7 @@ footer{
 .owner-side .oa-val{font-size:1.3rem;min-width:56px}.owner-side .oa-lab{white-space:nowrap;font-size:.8rem}
 /* Hero cards: gradient text keeps its descenders (g, y); Projects card sits lower, under the orbit */
 .hc-val{line-height:1.2;padding-bottom:2px}
-.hcard-2{bottom:-56px;right:110px}
+.hcard-2{bottom:-56px;right:170px}
 
 /* Section heads: heading across the full width, intro text under it */
 .srv-head.stack{display:block}
@@ -1734,3 +1734,48 @@ html{scroll-padding-top:100px}
 .mob-menu .mob-acts .n-new .nb-fx i{border-radius:inherit}
 /* A little more room between the message box and the send button */
 .c-form .f-submit{margin-top:8px}
+
+/* ---------- Our Team: donut of work by service ---------- */
+.tm-head .body-text{max-width:640px;margin-top:16px}
+.tm-main{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center;margin:48px 0 44px}
+.dn{position:relative;width:100%;max-width:380px;aspect-ratio:1;margin:auto}
+.dn svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.dn-base{fill:none;stroke:rgba(255,255,255,.04);stroke-width:26}
+.dn-seg{fill:none;stroke:var(--c);stroke-width:26;stroke-dasharray:0 600;stroke-dashoffset:var(--o);
+  transition:stroke-dasharray 1s cubic-bezier(.4,0,.2,1),stroke-width .25s,opacity .25s;cursor:pointer}
+.dn.go .dn-seg{stroke-dasharray:var(--d) 600}
+.dn-seg:nth-of-type(3){transition-delay:.08s,0s,0s}.dn-seg:nth-of-type(4){transition-delay:.16s,0s,0s}
+.dn-seg:nth-of-type(5){transition-delay:.24s,0s,0s}.dn-seg:nth-of-type(6){transition-delay:.32s,0s,0s}
+.dn-seg:nth-of-type(7){transition-delay:.4s,0s,0s}
+.dn.has-on .dn-seg{opacity:.28}
+.dn.has-on .dn-seg.on{opacity:1;stroke-width:32}
+.dn-center{position:absolute;inset:22%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;
+  background:radial-gradient(circle,var(--card) 0%,var(--bg) 100%);box-shadow:inset 0 0 0 1px var(--line)}
+.dn-center strong{font-family:var(--font-head);font-weight:800;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1.05;letter-spacing:-.03em;
+  background:linear-gradient(120deg,var(--sky),var(--teal));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.dn-center span{font-size:.86rem;color:var(--muted2);margin-top:6px;line-height:1.4;max-width:15ch}
+.dn-list{display:flex;flex-direction:column;gap:4px}
+.dn-item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:15px 16px;border-radius:12px;cursor:pointer;
+  font:500 .98rem var(--font-mono);color:var(--muted2);background:none;border:1px solid transparent;border-bottom-color:var(--line);
+  transition:background .2s,border-color .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.dn-item i{width:12px;height:12px;border-radius:4px;background:var(--c);flex:none;box-shadow:0 0 10px color-mix(in srgb,var(--c) 50%,transparent)}
+.dn-item b{margin-left:auto;font-family:var(--font-head);font-weight:800;font-size:1.15rem;color:var(--c)}
+.dn-item:hover,.dn-item.on{color:var(--text);background:var(--card);border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.dn-item:focus{outline:none}
+.dn-item:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.tm-points{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 32px;padding:30px 0;margin:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.tm-points li{border-left:3px solid var(--sky);padding-left:14px;color:var(--muted2);font-size:.95rem;line-height:1.55}
+.tm-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center;margin:30px 0 8px}
+.tm-stats b{display:block;font-family:var(--font-head);font-weight:800;font-size:2.2rem;letter-spacing:-.02em;line-height:1.1;
+  background:linear-gradient(120deg,var(--sky),var(--teal));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.tm-stats span{display:block;margin-top:6px;font-size:.85rem;color:var(--muted)}
+@media(max-width:900px){.tm-main{grid-template-columns:1fr;gap:32px}.tm-points{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.dn{max-width:300px}.tm-points{grid-template-columns:1fr;gap:12px}.tm-stats{grid-template-columns:1fr 1fr;gap:22px 12px}.dn-item{padding:13px 12px;font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){.dn-seg{transition:none}}
+.dn.has-on .dn-center strong{background:none;-webkit-text-fill-color:var(--sel);color:var(--sel);transition:color .2s}
+/* Section intros on left-aligned headings run to about 70% of the content width */
+.srv-head.stack .body-text,.sec-head:not(.center) .body-text,.tm-head .body-text{max-width:70%}
+@media(max-width:768px){.srv-head.stack .body-text,.sec-head:not(.center) .body-text,.tm-head .body-text{max-width:100%}}
+/* Donut list: percentages lightened a little so the darker slice colours stay readable on the dark page */
+.dn-item b{color:color-mix(in srgb,var(--c) 70%,#fff)}
+.dn-item i{box-shadow:0 0 0 1px rgba(255,255,255,.12),0 0 10px color-mix(in srgb,var(--c) 50%,transparent)}
