@@ -47,6 +47,7 @@ const TECH = [
 const techTile = ([name, logo, col, abbr]) => `<div class="tk-tile"><span class="tk-mark">${logo
   ? `<img src="images/tech/${logo}.svg" alt="" width="28" height="28" loading="lazy">`
   : `<b style="--c:${col}"${abbr.length > 3 ? ' class="sm"' : ''}>${abbr}</b>`}</span><span>${name}</span></div>`;
+const CORE = [['users', 'Dynamics 365 CRM'], ['sliders', 'Power Platform'], ['file', 'SharePoint'], ['layout', 'Web apps'], ['phone', 'Mobile apps'], ['chat', 'AI chatbots']];
 const SV_VIS = { 'dynamics-365': 'crm', sharepoint: 'sharepoint', 'ai-chatbots': 'chat', 'web-development': 'app', 'mobile-app-development': 'app', 'software-development': 'software' };
 
 module.exports = function home(ctx) {
@@ -197,7 +198,7 @@ module.exports = function home(ctx) {
       </div>
       <div class="bn-box bn-core">
         <small>Core work</small>
-        <div class="bn-chips"><span>Dynamics 365 CRM</span><span>Power Platform</span><span>SharePoint</span><span>Web apps</span><span>Mobile apps</span><span>AI chatbots</span></div>
+        <div class="bn-chips">${CORE.map(([i, t]) => `<span><i>${ic(i, 14)}</i>${t}</span>`).join('')}</div>
       </div>
       <div class="bn-box bn-mv"><small>Mission</small><p>To empower businesses with innovative, reliable, and cost-effective IT solutions that drive real, measurable growth.</p></div>
       <div class="bn-box bn-mv"><small>Vision</small><p>To be Pakistan's most trusted digital partner, renowned for excellence, innovation, and lasting client relationships.</p></div>

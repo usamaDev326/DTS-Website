@@ -2759,3 +2759,20 @@ html{scroll-padding-top:100px}
 .hs-bg{filter:saturate(.85) brightness(.9)}
 @media(max-width:768px){.hs-slide::after{background:linear-gradient(180deg,rgba(6,12,26,.68),rgba(6,12,26,.9) 55%,rgba(6,12,26,.95))}}
 
+/* ---------- About bento: richer side cards ---------- */
+.bn-flags,.bn-pseb,.bn-core{isolation:isolate}
+.bn-flags::before,.bn-pseb::before,.bn-core::before{content:'';position:absolute;z-index:-1;right:-46px;top:-46px;width:150px;height:150px;border-radius:50%;border:22px solid rgba(26,102,201,.06);transition:transform .5s ease}
+.bn-flags:hover::before,.bn-pseb:hover::before,.bn-core:hover::before{transform:scale(1.12)}
+.bn-flags{background:linear-gradient(160deg,#fff 30%,#eef7f1)}
+.bn-flags::before{border-color:rgba(13,148,136,.08)}
+.bn-pseb{background:linear-gradient(160deg,#fff 30%,#eef3fc)}
+.bn-core{background:radial-gradient(circle,rgba(26,102,201,.08) 1px,transparent 1.3px) 0 0/16px 16px,linear-gradient(160deg,#fff 30%,#f1f5fd)}
+.bn-core::before{border-color:rgba(124,58,237,.06)}
+.bn-pseb img{padding:6px;border-radius:10px;background:#fff;box-shadow:0 6px 16px rgba(15,27,45,.08);width:46px;height:46px}
+.bn-chips{gap:8px}
+.bn-chips span{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 5px;border-radius:99px;background:#fff;border:1px solid #dbe6f5;color:#1a4f97;font-size:.8rem;font-weight:600;
+  transition:background .25s,color .25s,border-color .25s,transform .25s;cursor:default}
+.bn-chips i{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#eaf2fd;color:var(--blue);transition:background .25s,color .25s}
+.bn-chips span:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-2px)}
+.bn-chips span:hover i{background:rgba(255,255,255,.2);color:#fff}
+
