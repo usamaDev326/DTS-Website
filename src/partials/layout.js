@@ -3,6 +3,7 @@ const site = require('../data/site');
 const header = require('./header');
 const footer = require('./footer');
 const icons = require('./icons');
+const { lineArt } = require('./line-art');
 const { esc, href } = require('../lib');
 const crypto = require('crypto');
 const fs = require('fs');
@@ -27,7 +28,11 @@ function breadcrumbs(ctx, items) {
   return { html: `<nav class="breadcrumbs" aria-label="Breadcrumb">${html}</nav>`, ld };
 }
 
-function layout(ctx, { title, description, body, jsonLd = [], ogImage = 'images/logo.png', bodyClass = '' }) {
+function layout(ctx, { title, description, body, jsonLd = [], ogImage = 'images/og-dts.jpg', ogAlt = '', keywords = [], bodyClass = '', preload = '' }) {
+  const kw = [...new Set(keywords.filter(Boolean).map(k => String(k).trim()))].slice(0, 25).join(', ');
+  // Social preview: the large site image unless the page passes its own
+  const og = /\.(jpe?g|png|webp)$/i.test(ogImage) && !/logo/.test(ogImage) ? ogImage : 'images/og-dts.jpg';
+  const ogSize = og === 'images/og-dts.jpg' ? '<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n' : '';
   const url = `${site.url}/${ctx.path}`;
   const fullTitle = ctx.isHome ? title : `${title} | ${site.short}`;
   const ld = jsonLd.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
@@ -40,32 +45,36 @@ function layout(ctx, { title, description, body, jsonLd = [], ogImage = 'images/
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="author" content="${site.name}">
+${kw ? `<meta name="keywords" content="${esc(kw)}">
+` : ''}<meta name="theme-color" content="#0b1a33">
 <meta name="robots" content="${ctx.noindex ? 'noindex, follow' : 'index, follow'}">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="${site.name}">
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-<meta property="og:image" content="${site.url}/${ogImage}">
-<meta name="twitter:card" content="summary">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<meta property="og:image" content="${site.url}/${og}">
+${ogSize}<meta property="og:image:alt" content="${esc(ogAlt || site.name)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(fullTitle)}">
+<meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${site.url}/${og}">
+<link rel="preload" href="${ctx.root}fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${ctx.root}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+${preload}
 <link rel="stylesheet" href="${ctx.root}css/styles.css?v=${ver('css/styles.css')}">
 <link rel="icon" href="${ctx.root}images/logo.png" type="image/png">
 ${ld}
 </head>
-<body${bodyClass ? ` class="${bodyClass}"` : ''}>
+<body class="v2${bodyClass ? ` ${bodyClass}` : ''}">
 
-<div class="aurora" id="aurora"></div>
-<div class="stars" id="stars"></div>
-<div class="mesh-bg"></div>
 
 ${header(ctx)}
 
 <main id="main">
-${body}
+${body.replace(/(<section class="page-hero[^"]*"[^>]*>)/, m => m + lineArt())}
 </main>
 
 ${footer(ctx)}
