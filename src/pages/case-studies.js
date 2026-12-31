@@ -49,6 +49,7 @@ function listPage(ctx) {
   return layout(ctx, {
     title: 'Case Studies: Apps, Websites & Software We Built',
     description: `Case studies from ${site.name}: apps, websites, ERP, SharePoint and AI projects for Changan Pakistan, MAA International and more.`,
+    keywords: ['case studies', 'portfolio', ...new Set(caseStudies.map(c => c.industry)), ...caseStudies.map(c => c.client), 'software development Pakistan', site.name],
     jsonLd: [
       {
         '@context': 'https://schema.org',
@@ -160,7 +161,8 @@ ${contactSection(ctx, { source: `Case Study: ${cs.client}`, service: svc[0] ? sv
   return layout(ctx, {
     title: `${cs.client} Case Study: ${svc[0].name}`,
     description: cs.summary,
-    ogImage: cs.logo || 'images/logo.png',
+    ogAlt: `${cs.client}: ${cs.title}`,
+    keywords: [cs.client, cs.industry, ...svc.map(x => x.name), ...(cs.platforms || []), ...(cs.tech || []), 'case study', site.name],
     jsonLd: [
       {
         '@context': 'https://schema.org',

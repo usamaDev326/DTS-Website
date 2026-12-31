@@ -2,6 +2,8 @@
 const services = require('../data/services');
 const icons = require('./icons');
 const { esc, href, initials } = require('../lib');
+// Light colours that case study cards take in turn
+const TINTS = ['blue', 'teal', 'violet', 'amber', 'rose', 'sky'];
 
 function serviceCard(ctx, s, i) {
   const delay = ['', ' d1', ' d2'][i % 3];
@@ -22,7 +24,8 @@ function clientMark(ctx, cs) {
 function caseCard(ctx, cs, i = 0) {
   const delay = ['', ' d1', ' d2'][i % 3];
   const svcNames = cs.services.map(slug => services.find(s => s.slug === slug)).filter(Boolean).map(s => s.name);
-  return `<a class="cs-card rv${delay}" href="${href(ctx, `case-studies/${cs.slug}/`)}" data-services="${cs.services.join(' ')}">
+  const tint = TINTS[i % TINTS.length];
+  return `<a class="cs-card rv${delay} tc-${tint}" href="${href(ctx, `case-studies/${cs.slug}/`)}" data-services="${cs.services.join(' ')}">
         <div class="cs-card-top">
           <div class="cs-logo">${clientMark(ctx, cs)}</div>
           <div>

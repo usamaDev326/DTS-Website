@@ -49,6 +49,7 @@ module.exports = function contactPage(ctx) {
 
   return layout(ctx, {
     title: 'Contact Us | Get a Quote',
+    keywords: ['contact DTS', 'software company Karachi', 'IT company Pakistan', 'get a quote', 'Microsoft D365 CRM partner Pakistan', site.name],
     description: `Contact ${site.name} in Karachi. Call ${site.phone}, email ${site.email} or send us a message. We respond within 24 hours.`,
     jsonLd: [
       {
