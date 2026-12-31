@@ -8,7 +8,7 @@ const http = require('http');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'dist');
-const ASSETS = ['css', 'js', 'images', 'docs'];
+const ASSETS = ['css', 'js', 'images', 'docs', 'fonts'];
 
 const site = require('./src/data/site');
 const services = require('./src/data/services');
@@ -44,7 +44,7 @@ function check() {
   }
 }
 
-// A product with its own folder (e.g. equalitysphere/) has its logo there; it is served from images/<slug>/.
+// A product with its own folder (e.g. src/products/equalitysphere/) has its logo there; it is served from images/<slug>/.
 function copyProductAssets(p) {
   if (!p.dir) return;
   const dest = path.join(OUT, 'images', p.slug);
@@ -65,6 +65,48 @@ function minifyCss(css) {
     .replace(/;}/g, '}')
     .trim();
 }
+// Drops CSS rules whose classes or ids are used nowhere on the built pages or in the script
+// (old designs left many unused rules behind). Rules with only tags, attributes or states are kept.
+function purgeCss(css, used) {
+  const keep = sel => {
+    const bare = sel.replace(/:(not|has|is|where)\((?:[^()]|\([^()]*\))*\)/g, '').replace(/\[[^\]]*\]/g, '');
+    const names = [...bare.matchAll(/[.#](-?[_a-zA-Z][\w-]*)/g)].map(m => m[1]);
+    return names.every(n => used.has(n));
+  };
+  const splitSel = list => { const out = []; let d = 0, cur = ''; for (const ch of list) { if (ch === '(') d++; if (ch === ')') d--; if (ch === ',' && !d) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out.map(x => x.trim()).filter(Boolean); };
+  const walk = text => {
+    let out = '', i = 0;
+    while (i < text.length) {
+      const open = text.indexOf('{', i);
+      if (open < 0) break;
+      const head = text.slice(i, open).trim();
+      let d = 1, j = open + 1;
+      while (j < text.length && d) { if (text[j] === '{') d++; else if (text[j] === '}') d--; j++; }
+      const inner = text.slice(open + 1, j - 1);
+      if (head.startsWith('@media') || head.startsWith('@supports')) { const w = walk(inner); if (w) out += head + '{' + w + '}'; }
+      else if (head.startsWith('@')) out += head + '{' + inner + '}';
+      else { const sels = splitSel(head).filter(keep); if (sels.length) out += sels.join(',') + '{' + inner + '}'; }
+      i = j;
+    }
+    return out;
+  };
+  let res = walk(css);
+  // keyframes nobody uses
+  res = res.replace(/@keyframes\s+([\w-]+)\{(?:[^{}]|\{[^{}]*\})*\}/g, (m, name) => new RegExp('animation[^;}]*\\b' + name + '\\b').test(res.replace(m, '')) ? m : '');
+  return res;
+}
+function usedNames(htmlFiles, jsText) {
+  const used = new Set();
+  for (const h of htmlFiles) {
+    for (const m of h.matchAll(/\sclass="([^"]*)"/g)) m[1].split(/\s+/).forEach(c => c && used.add(c));
+    for (const m of h.matchAll(/\sid="([^"]*)"/g)) used.add(m[1]);
+    for (const m of h.matchAll(/\$\{[^}]*\}/g)) {}
+  }
+  // the script adds classes at run time: keep every word that appears in it
+  for (const m of jsText.matchAll(/[A-Za-z_][\w-]*/g)) used.add(m[0]);
+  return used;
+}
+
 function minifyJs(js) {
   return js
     .replace(/^\s*\/\*[\s\S]*?\*\/\s*$/gm, '')
@@ -99,6 +141,8 @@ ErrorDocument 404 /404.html
   ExpiresByType image/png "access plus 6 months"
   ExpiresByType image/jpeg "access plus 6 months"
   ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType video/mp4 "access plus 6 months"
   ExpiresByType image/svg+xml "access plus 6 months"
   ExpiresByType application/pdf "access plus 1 month"
   ExpiresByType text/html "access plus 0 seconds"
@@ -110,13 +154,12 @@ function build() {
   fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
   for (const dir of ASSETS) fs.cpSync(path.join(ROOT, dir), path.join(OUT, dir), { recursive: true });
-  fs.writeFileSync(path.join(OUT, 'css', 'styles.css'), minifyCss(fs.readFileSync(path.join(ROOT, 'css', 'styles.css'), 'utf8')));
   fs.writeFileSync(path.join(OUT, 'js', 'script.js'), minifyJs(fs.readFileSync(path.join(ROOT, 'js', 'script.js'), 'utf8')));
   fs.writeFileSync(path.join(OUT, '.htaccess'), HTACCESS);
   for (const p of products) copyProductAssets(p);
-  fs.copyFileSync(path.join(ROOT, 'send-mail.php'), path.join(OUT, 'send-mail.php'));
-  fs.copyFileSync(path.join(ROOT, 'mail-templates.php'), path.join(OUT, 'mail-templates.php'));
-  fs.copyFileSync(path.join(ROOT, 'mail-config.php'), path.join(OUT, 'mail-config.php'));
+  fs.copyFileSync(path.join(ROOT, 'src', 'php', 'send-mail.php'), path.join(OUT, 'send-mail.php'));
+  fs.copyFileSync(path.join(ROOT, 'src', 'php', 'mail-templates.php'), path.join(OUT, 'mail-templates.php'));
+  fs.copyFileSync(path.join(ROOT, 'src', 'php', 'mail-config.php'), path.join(OUT, 'mail-config.php'));
 
   for (const p of pages) {
     const depth = p.path.split('/').filter(Boolean).length;
@@ -137,16 +180,25 @@ function build() {
   fs.writeFileSync(path.join(OUT, 'products', 'index.html'), redirectPage(`${products[0].slug}/`, `${site.url}/products/${products[0].slug}/`));
   fs.writeFileSync(path.join(OUT, '404.html'), notFound({ path: '404.html', root: '/', noindex: true }));
 
+  // CSS: site fonts + styles, unused rules dropped, minified
+  const htmlFiles = [];
+  (function collect(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) collect(p); else if (f.endsWith('.html')) htmlFiles.push(fs.readFileSync(p, 'utf8')); } })(OUT);
+  const jsSrc = fs.readFileSync(path.join(ROOT, 'js', 'script.js'), 'utf8');
+  const fullCss = minifyCss(fs.readFileSync(path.join(ROOT, 'css', 'fonts.css'), 'utf8') + '\n' + fs.readFileSync(path.join(ROOT, 'css', 'styles.css'), 'utf8'));
+  const css = process.argv.includes('--no-purge') ? fullCss : purgeCss(fullCss, usedNames(htmlFiles, minifyJs(jsSrc)));
+  fs.writeFileSync(path.join(OUT, 'css', 'styles.css'), css);
+  fs.rmSync(path.join(OUT, 'css', 'fonts.css'), { force: true });
+
   const today = new Date().toISOString().slice(0, 10);
   const urls = pages.map(p => `  <url><loc>${site.url}/${p.path}</loc><lastmod>${today}</lastmod></url>`).join('\n');
   fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
   fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 
-  console.log(`Built ${pages.length + 1} pages into dist/`);
+  console.log(`Built ${pages.length + 1} pages into dist/ (CSS ${Math.round(css.length / 1024)} KB, was ${Math.round(fullCss.length / 1024)} KB)`);
 }
 
 function serve(port = 8080) {
-  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.xml': 'application/xml', '.txt': 'text/plain' };
+  const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.pdf': 'application/pdf', '.xml': 'application/xml', '.txt': 'text/plain', '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.ico': 'image/x-icon' };
   http.createServer((req, res) => {
     let file = path.join(OUT, decodeURIComponent(req.url.split('?')[0]));
     if (!file.startsWith(OUT)) { res.writeHead(403); return res.end(); }
