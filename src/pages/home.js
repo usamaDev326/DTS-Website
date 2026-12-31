@@ -17,290 +17,197 @@ const FLAGS = {
   sa: ['Saudi Arabia', '<rect width="30" height="20" fill="#006C35"/><path d="M8 7.5h14M9 9.5h3M13.5 9.5h3M18 9.5h3" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><path d="M8.5 13.5h12.5" stroke="#fff" stroke-width=".8"/><path d="M21 13.5h1.6" stroke="#fff" stroke-width="1.6"/>'],
   au: ['Australia', '<rect width="30" height="20" fill="#012169"/><path d="M0,0 15,10M15,0 0,10" stroke="#fff" stroke-width="2"/><path d="M0,0 15,10M15,0 0,10" stroke="#E4002B" stroke-width=".8"/><path d="M7.5,0V10M0,5H15" stroke="#fff" stroke-width="3"/><path d="M7.5,0V10M0,5H15" stroke="#E4002B" stroke-width="1.6"/><circle cx="7.5" cy="15" r="1.7" fill="#fff"/><circle cx="22.5" cy="4" r=".9" fill="#fff"/><circle cx="19" cy="9" r=".9" fill="#fff"/><circle cx="25.5" cy="8" r=".9" fill="#fff"/><circle cx="22.5" cy="16" r="1" fill="#fff"/>'],
 };
+const flag = cc => `<svg class="o-flag" viewBox="0 0 30 20" width="24" height="16" role="img" aria-label="${FLAGS[cc][0]}"><title>${FLAGS[cc][0]}</title>${FLAGS[cc][1]}</svg>`;
 const client = (name, cc) => `<span class="o-client">${name}<svg class="o-flag" viewBox="0 0 30 20" width="18" height="12" role="img" aria-label="${FLAGS[cc][0]}">${FLAGS[cc][1]}</svg></span>`;
 
-// Our Team: share of our work by service, drawn as a donut. Colours stay in the site's blue / teal / indigo
-// family and alternate light / dark around the ring so neighbouring slices are easy to tell apart.
-const TEAM_WORK = [
-  ['Web Development', 18, '#38bdf8'],
-  ['Mobile App Development', 17, '#0d9488'],
-  ['Custom Software & ERP', 17, '#a5b4fc'],
-  ['Microsoft D365 CRM & Power Platform', 16, '#2563eb'],
-  ['Microsoft SharePoint Online', 16, '#5eead4'],
-  ['AI Chatbots & Automation', 16, '#4f46e5'],
+const products = require('../data/products');
+const { badge, ic } = require('../partials/product-badge');
+const visuals = require('../partials/visuals');
+const LOGO_BG = { 'master-changan-motors-mobile-app': '#d6e0f0', 'maa-international-digital-platform': '#dcecd3', 'mazaya-holding-sharepoint-procurement': '#dbe0f0' };
+// Industries we have worked in, with client names from our case studies and client list
+const INDUSTRIES = [
+  ['truck', 'Automotive', ['Changan Pakistan', 'MyWheels.pk', 'Pakistan Automobile'], 'Our own DeepDMS runs dealer networks'],
+  ['heart', 'Healthcare & Pharma', ['Uniferoz Pharma', 'Jamjoom Medical Solutions'], 'Our own eQualitySphere covers GMP quality'],
+  ['wrench', 'Manufacturing & Industry', ['Lucky Cement', 'ENSOL Engineering', 'Enar Petrotech', 'MachinoWeb']],
+  ['users', 'Non-Profit', ['MAA International', 'Permaculture Research Institute', 'Zaytuna Farm']],
+  ['layers', 'Real Estate & Investment', ['Mazaya Holding', 'HENX Investment']],
+  ['cap', 'Education', ['Textile Institute of Pakistan', 'Islamic Scholars Academy']],
+  ['briefcase', 'Trade Bodies & Services', ['Karachi Chamber of Commerce & Industry', 'Abu-Ghazaleh IP', 'KH International']],
+  ['server', 'Technology', ['OverIP', 'NexGen Technologies']],
 ];
-function teamDonut() {
-  const R = 80, C = 2 * Math.PI * R, GAP = 3;
-  let start = 0;
-  const segs = TEAM_WORK.map(([, pct, col], i) => {
-    const len = C * pct / 100;
-    const seg = `<circle class="dn-seg" data-i="${i}" cx="100" cy="100" r="${R}" style="--c:${col};--d:${(len - GAP).toFixed(2)};--o:${(-start).toFixed(2)}"/>`;
-    start += len;
-    return seg;
-  }).join('');
-  const items = TEAM_WORK.map(([name, pct, col], i) =>
-    `<button type="button" class="dn-item" data-i="${i}" style="--c:${col}"><i></i><span>${name.replace('&', '&amp;')}</span><b>${pct}%</b></button>`).join('\n        ');
-  return `<div class="dn">
-        <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="dn-base" cx="100" cy="100" r="${R}"/>${segs}</svg>
-        <div class="dn-center" aria-live="polite"><strong id="dnNum">100%</strong><span id="dnName">Our work by service</span></div>
-      </div>
-      <div class="dn-list">
-        ${items}
-      </div>`;
-}
+const TINT_ORDER = ['blue', 'teal', 'amber', 'violet', 'rose', 'sky', 'teal', 'blue'];
+// Technologies: [name, logo file in images/tech/ (Simple Icons, CC0) or null, colour for our own letter mark, letters]
+// Microsoft does not allow its product icons on marketing sites, so those get our own letter marks.
+const TECH = [
+  ['Microsoft', [['Dynamics 365 CRM', null, '#0b53ce', 'D365'], ['Power Apps', null, '#742774', 'PA'], ['Power Automate', null, '#0066ff', 'AU'], ['Power Pages', null, '#6b3fc4', 'PP'], ['Power BI', null, '#b7791f', 'BI'], ['SharePoint Online', null, '#038387', 'SP'], ['Microsoft Teams', null, '#5059c9', 'T']]],
+  ['Mobile', [['React Native', 'react'], ['Flutter', 'flutter'], ['Android', 'android'], ['iOS', 'apple'], ['Swift', 'swift'], ['Kotlin', 'kotlin']]],
+  ['Web & backend', [['React.js', 'react'], ['.NET Core', 'dotnet'], ['Laravel', 'laravel'], ['PHP', 'php'], ['Kentico', 'kentico'], ['JavaScript', 'javascript'], ['REST APIs', null, '#1a66c9', 'API']]],
+  ['Data & AI', [['SQL Server', null, '#cc2927', 'SQL'], ['MySQL', 'mysql'], ['Python', 'python'], ['BERT · Hugging Face', 'huggingface'], ['Pinecone', null, '#1c1c1c', 'PC']]],
+];
+const techTile = ([name, logo, col, abbr]) => `<div class="tk-tile"><span class="tk-mark">${logo
+  ? `<img src="images/tech/${logo}.svg" alt="" width="28" height="28" loading="lazy">`
+  : `<b style="--c:${col}"${abbr.length > 3 ? ' class="sm"' : ''}>${abbr}</b>`}</span><span>${name}</span></div>`;
+const SV_VIS = { 'dynamics-365': 'crm', sharepoint: 'sharepoint', 'ai-chatbots': 'chat', 'web-development': 'app', 'mobile-app-development': 'app', 'software-development': 'software' };
 
 module.exports = function home(ctx) {
-  const year = new Date().getFullYear();
   const years = `${site.experienceYears}+`;
   const featured = caseStudies.filter(c => c.featured).slice(0, 3);
-  const H = "font-family='Plus Jakarta Sans,sans-serif'";
-  const M = "font-family='Inter,sans-serif'";
+
+  const productCard = p => `<a class="pr-card" href="${href(ctx, `products/${p.slug}/`)}">
+        <div class="pr-top">${badge(ctx, p, 'md')}<div><h3>${p.name}</h3><span>${p.category}</span></div></div>
+        <p>${p.short}</p>
+        <span class="s-link">View product ${icons.arrow(12)}</span>
+      </a>`;
 
   const body = `<section id="home">
+  <div class="hs" id="heroSlider" aria-roledescription="carousel" aria-label="DTS highlights">
+    <div class="hs-track">
+
+      <div class="hs-slide is-on" role="group" aria-roledescription="slide" aria-label="1 of 4">
+        <img class="hs-bg" src="images/hero/team-1920.webp" srcset="images/hero/team-960.webp 960w, images/hero/team-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" style="object-position:50% 35%">
+        <div class="wrap hs-inner">
+          <div class="hx-text">
+            <p class="hx-kicker">Software company · Karachi, Pakistan · Since ${site.founded}</p>
+            <h1 class="hx-h">Technology that moves business <span>forward</span></h1>
+            <p class="hx-sub">${site.name} delivers Microsoft D365 CRM, SharePoint, AI chatbots, web and mobile apps and custom software, built with ${years} years of hands-on experience.</p>
+            <div class="hx-acts">
+              <a href="#services" class="btn-p">Our Services ${icons.arrow()}</a>
+              <a href="${href(ctx, 'contact/')}" class="btn-s">Talk to Us</a>
+            </div>
+          </div>
+          <aside class="hx-panel" aria-label="DTS at a glance">
+            <div class="hp-head">DTS at a glance</div>
+            <dl class="hp-stats">
+              <div><dt>${years}</dt><dd>Years in IT</dd></div>
+              <div><dt>200+</dt><dd>Projects delivered</dd></div>
+              <div><dt>20+</dt><dd>Clients</dd></div>
+              <div><dt>${products.length}</dt><dd>Own software products</dd></div>
+            </dl>
+            <div class="hp-row"><span>Clients in</span><span class="hp-flags">${['pk', 'ae', 'sa', 'kw', 'jo', 'au'].map(c => flag(c)).join('')}</span></div>
+            <div class="hp-row"><span>Registered with</span><b><img src="images/pseb.png" alt="" width="18" height="18">PSEB · ${site.pseb}</b></div>
+          </aside>
+        </div>
+      </div>
+
+      <div class="hs-slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+        <img class="hs-bg" src="images/hero/dynamics-1920.webp" srcset="images/hero/dynamics-960.webp 960w, images/hero/dynamics-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1368" decoding="async" loading="lazy" style="object-position:60% 50%">
+        <div class="wrap hs-inner">
+          <div class="hx-text">
+            <p class="hx-kicker">Microsoft Dynamics 365 &amp; Power Platform</p>
+            <h2 class="hx-h">Your Dynamics 365 team, <span>ready when you are</span></h2>
+            <p class="hx-sub">CRM setup, Power Apps, Power Automate and Power Pages, delivered and supported by a dedicated offshore team in Karachi.</p>
+            <div class="hx-acts">
+              <a href="${href(ctx, 'services/dynamics-365/')}" class="btn-p">Dynamics 365 services ${icons.arrow()}</a>
+              <a href="${href(ctx, 'contact/')}" class="btn-s">Talk to Us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hs-slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+        <img class="hs-bg" src="images/hero/chat-1920.webp" srcset="images/hero/chat-960.webp 960w, images/hero/chat-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1280" decoding="async" loading="lazy" style="object-position:70% 50%">
+        <div class="wrap hs-inner">
+          <div class="hx-text">
+            <p class="hx-kicker">AI Chatbots &amp; Automation</p>
+            <h2 class="hx-h">AI assistants that answer your customers, <span>day and night</span></h2>
+            <p class="hx-sub">Chatbots for your website, WhatsApp and apps, trained on your own content and connected to the systems you already use.</p>
+            <div class="hx-acts">
+              <a href="${href(ctx, 'services/ai-chatbots/')}" class="btn-p">AI chatbot services ${icons.arrow()}</a>
+              <a href="${href(ctx, 'contact/')}" class="btn-s">Talk to Us</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hs-slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+        <img class="hs-bg" src="images/hero/dev-1920.webp" srcset="images/hero/dev-960.webp 960w, images/hero/dev-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1280" decoding="async" loading="lazy" style="object-position:65% 50%">
+        <div class="wrap hs-inner">
+          <div class="hx-text">
+            <p class="hx-kicker">Web &amp; Mobile App Development</p>
+            <h2 class="hx-h">Web and mobile apps <span>people enjoy using</span></h2>
+            <p class="hx-sub">iOS, Android and web applications designed around your users, from the first idea to the app stores and beyond.</p>
+            <div class="hx-acts">
+              <a href="${href(ctx, 'services/mobile-app-development/')}" class="btn-p">App development ${icons.arrow()}</a>
+              <a href="${href(ctx, 'services/web-development/')}" class="btn-s">Web development</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="wrap hs-nav">
+      <div class="hs-tabs" role="tablist" aria-label="Choose a slide">
+        <button type="button" role="tab" class="is-on" aria-selected="true"><span>DTS</span><i></i></button>
+        <button type="button" role="tab" aria-selected="false"><span>Dynamics 365</span><i></i></button>
+        <button type="button" role="tab" aria-selected="false"><span>AI Chatbots</span><i></i></button>
+        <button type="button" role="tab" aria-selected="false"><span>Web &amp; Mobile</span><i></i></button>
+      </div>
+      <div class="hs-arrows">
+        <button type="button" class="hs-prev" aria-label="Previous slide">${icons.arrowLeft(16)}</button>
+        <button type="button" class="hs-next" aria-label="Next slide">${icons.arrow(16)}</button>
+      </div>
+    </div>
+  </div>
+  <div class="hx-trust">
+    <div class="wrap">
+      <b>Platforms we work with</b>
+      <span>Microsoft Dynamics 365 CRM</span>
+      <span>Power Platform</span>
+      <span>SharePoint Online</span>
+      <span>Azure &amp; Microsoft 365</span>
+      <span>iOS &amp; Android</span>
+    </div>
+  </div>
+</section>
+
+<section id="clients" class="sx-white cl-sec">
   <div class="wrap">
-    <div class="hero-wrap">
-      <div>
-        <h1 class="hero-h">
-          Technology That<br>
-          <span class="accent-word">Moves Business</span>
-          Forward
-        </h1>
-        <p class="hero-sub">
-          <span class="dts-highlight">${site.name}</span> delivers Microsoft D365 CRM, SharePoint, AI chatbots, web and mobile apps and custom software, built with ${years} years of deep technical expertise you can trust.
-        </p>
-        <div class="hero-acts">
-          <a href="#services" class="btn-p">Explore Services ${icons.arrow()}</a>
-          <a href="${href(ctx, 'contact/')}" class="btn-s">Talk to Us</a>
-        </div>
-      </div>
-
-      <div class="hero-right" aria-hidden="true">
-        <div class="orbital-scene">
-          <div class="orbit orbit-1"></div>
-          <div class="orbit orbit-2"></div>
-          <div class="orbit orbit-3"></div>
-          <div class="orbit orbit-1" style="border:none">
-            <div class="orbit-node on1-a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20"/></svg></div>
-            <div class="orbit-node on1-b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-          </div>
-          <div class="orbit orbit-2" style="border:none">
-            <div class="orbit-node on2-a"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M12 2a3 3 0 013 3v6H9V5a3 3 0 013-3z"/></svg></div>
-            <div class="orbit-node on2-b"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8"><rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="17" r="1" fill="#a78bfa"/></svg></div>
-            <div class="orbit-node on2-c"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-          </div>
-          <div class="orb-center"><img src="images/logo.png" alt="DTS logo"></div>
-          <div class="hero-card hcard-1"><div class="hc-top">Founded</div><div class="hc-val">${site.founded}</div><div class="hc-label">Karachi, Pakistan</div></div>
-          <div class="hero-card hcard-2"><div class="hc-top">Projects</div><div class="hc-val">200+</div><div class="hc-label">Successfully Delivered</div></div>
-          <div class="hero-card hcard-3"><div class="hc-top">Products</div><div class="hc-val">3</div><div class="hc-label">Built in-house</div></div>
-        </div>
-      </div>
-
-      <div class="hero-strip">
-        <div class="hero-meta">
-          <div><div class="hm-num">${years}</div><div class="hm-lab">Years of Excellence</div></div>
-          <div><div class="hm-num">200+</div><div class="hm-lab">Projects Delivered</div></div>
-          <div><div class="hm-num">20+</div><div class="hm-lab">Global Clients</div></div>
-        </div>
-        <div class="pseb-chip">
-          <img src="images/pseb.png" alt="PSEB" width="18" height="18">
-          PSEB Registered &nbsp;·&nbsp; <strong>Reg No: ${site.pseb}</strong>
-        </div>
-      </div>
+    <div class="cl-top">
+      <div><div class="tag">Our Clients</div><h2>Trusted by organisations in Pakistan, the Gulf and beyond</h2></div>
+      <p class="body-text">From national enterprises to international organisations, our clients rely on us to deliver.</p>
     </div>
+  </div>
+  <div class="cl-panel">
+    <div class="cl-scroll"><div class="cl-track" id="clTrack"></div></div>
+    <div class="cl-scroll"><div class="cl-track rev" id="clTrack2"></div></div>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-inner">
-    <em>MICROSOFT D365 CRM</em> · SHAREPOINT ONLINE · <em>AI CHATBOTS</em> · WEB DEVELOPMENT · <em>MOBILE APPS</em> · SOFTWARE DEVELOPMENT · SINCE ${site.founded} · KARACHI, PAKISTAN ·&nbsp;&nbsp;
-    <em>MICROSOFT D365 CRM</em> · SHAREPOINT ONLINE · <em>AI CHATBOTS</em> · WEB DEVELOPMENT · <em>MOBILE APPS</em> · SOFTWARE DEVELOPMENT · SINCE ${site.founded} · KARACHI, PAKISTAN ·&nbsp;&nbsp;
-  </div>
-</div>
-
-<hr class="divider">
-
-<section id="about">
+<section id="about" class="sx-grey">
   <div class="wrap pad">
-    <div class="about-head rv">
-      <div class="tag">About DTS</div>
-      <h2>Delivering <em>Dynamic IT</em> Solutions Since ${site.founded}</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-visual rv">
-        <div class="about-svg-wrap">
-          <svg viewBox="0 0 460 330" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;padding:24px" role="img" aria-label="DTS timeline: founded ${site.founded}, expanded 2018">
-            <defs>
-              <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity=".85"/>
-                <stop offset="100%" stop-color="#2dd4bf" stop-opacity=".85"/>
-              </linearGradient>
-            </defs>
-            <line x1="44" y1="165" x2="424" y2="165" stroke="rgba(56,189,248,.15)" stroke-width="1.5" stroke-dasharray="6 10"/>
-            <circle cx="84" cy="165" r="7" fill="#38bdf8" opacity=".5"><animate attributeName="opacity" values=".5;.95;.5" dur="3s" repeatCount="indefinite"/></circle>
-            <text x="84" y="145" text-anchor="middle" fill="#6b84a0" ${M} font-size="11">${site.founded}</text>
-            <text x="84" y="189" text-anchor="middle" fill="#8aa4c0" ${H} font-size="10.5">Founded</text>
-            <circle cx="184" cy="165" r="7" fill="#38bdf8" opacity=".65"><animate attributeName="opacity" values=".65;1;.65" dur="3.5s" repeatCount="indefinite"/></circle>
-            <text x="184" y="145" text-anchor="middle" fill="#6b84a0" ${M} font-size="11">2018</text>
-            <text x="184" y="189" text-anchor="middle" fill="#8aa4c0" ${H} font-size="10.5">Expanded</text>
-            <circle cx="394" cy="165" r="10" fill="url(#ga)"><animate attributeName="r" values="10;13;10" dur="2.5s" repeatCount="indefinite"/></circle>
-            <text x="394" y="143" text-anchor="middle" fill="#38bdf8" ${M} font-size="11" font-weight="700">${year}</text>
-            <text x="394" y="191" text-anchor="middle" fill="#8aa4c0" ${H} font-size="10.5">Today</text>
-            <rect x="38" y="44" width="114" height="80" rx="11" fill="#0c1424" stroke="rgba(56,189,248,.18)" stroke-width="1"/>
-            <text x="56" y="76" fill="#38bdf8" ${H} font-weight="800" font-size="28">${years}</text>
-            <text x="56" y="96" fill="#8aa4c0" ${H} font-size="10.5">Years in</text>
-            <text x="56" y="110" fill="#8aa4c0" ${H} font-size="10.5">IT Industry</text>
-            <rect x="178" y="44" width="114" height="80" rx="11" fill="#0c1424" stroke="rgba(45,212,191,.18)" stroke-width="1"/>
-            <text x="196" y="76" fill="#2dd4bf" ${H} font-weight="800" font-size="28">200+</text>
-            <text x="196" y="96" fill="#8aa4c0" ${H} font-size="10.5">Projects</text>
-            <text x="196" y="110" fill="#8aa4c0" ${H} font-size="10.5">Delivered</text>
-            <rect x="318" y="44" width="114" height="80" rx="11" fill="#0c1424" stroke="rgba(56,189,248,.18)" stroke-width="1"/>
-            <text x="336" y="76" fill="#38bdf8" ${H} font-weight="800" font-size="28">20+</text>
-            <text x="336" y="96" fill="#8aa4c0" ${H} font-size="10.5">Global</text>
-            <text x="336" y="110" fill="#8aa4c0" ${H} font-size="10.5">Clients</text>
-            <rect x="38" y="232" width="70" height="30" rx="7" fill="rgba(56,189,248,.07)" stroke="rgba(56,189,248,.2)" stroke-width="1"/>
-            <text x="73" y="251" text-anchor="middle" fill="#38bdf8" ${H} font-size="10" font-weight="700">Web Apps</text>
-            <rect x="118" y="232" width="70" height="30" rx="7" fill="rgba(45,212,191,.07)" stroke="rgba(45,212,191,.2)" stroke-width="1"/>
-            <text x="153" y="251" text-anchor="middle" fill="#2dd4bf" ${H} font-size="10" font-weight="700">Mobile</text>
-            <rect x="198" y="232" width="70" height="30" rx="7" fill="rgba(251,146,60,.07)" stroke="rgba(251,146,60,.2)" stroke-width="1"/>
-            <text x="233" y="251" text-anchor="middle" fill="#fb923c" ${H} font-size="10" font-weight="700">AI Bots</text>
-            <rect x="278" y="232" width="70" height="30" rx="7" fill="rgba(56,189,248,.07)" stroke="rgba(56,189,248,.2)" stroke-width="1"/>
-            <text x="313" y="251" text-anchor="middle" fill="#38bdf8" ${H} font-size="10" font-weight="700">Software</text>
-            <rect x="358" y="232" width="70" height="30" rx="7" fill="rgba(167,139,250,.07)" stroke="rgba(167,139,250,.2)" stroke-width="1"/>
-            <text x="393" y="251" text-anchor="middle" fill="#a78bfa" ${H} font-size="10" font-weight="700">D365 CRM</text>
-          </svg>
-        </div>
-        <div class="about-badge">
-          <div class="bnum">${years}</div>
-          <div class="blab">Years in IT</div>
-        </div>
+    <div class="bn">
+      <div class="bn-box bn-main">
+        <div class="tag">About DTS</div>
+        <h2>Delivering IT solutions since ${site.founded}</h2>
+        <p class="body-text">${site.name} is a privately-owned technology company based in Karachi, Pakistan. Founded in ${site.founded}, we have grown into a trusted partner for businesses across multiple sectors, from national enterprises to international organizations.</p>
+        <p class="body-text">We bring deep hands-on expertise in Microsoft D365 CRM, SharePoint, web applications, mobile apps, enterprise software and AI-powered solutions. Our team of engineers, designers, and analysts treats quality and punctuality as core values, delivering every project with precision and professionalism.</p>
       </div>
-
-      <div class="rv d2">
-        <p class="body-text" style="margin-top:0;max-width:100%">
-          <span class="dts-highlight">${site.name}</span> is a privately-owned technology company based in Karachi, Pakistan. Founded in ${site.founded}, we have grown into a trusted partner for businesses across multiple sectors, from national enterprises to international organizations.
-        </p>
-        <p class="body-text" style="margin-top:12px;max-width:100%">
-          We bring deep hands-on expertise in Microsoft D365 CRM, SharePoint, web applications, mobile apps, enterprise software and AI-powered solutions. Our team of engineers, designers, and analysts treats quality and punctuality as core values, delivering every project with precision and professionalism.
-        </p>
+      <div class="bn-box bn-blue">
+        <small>Founded</small>
+        <b>${site.founded}</b>
+        <span>Karachi, Pakistan</span>
       </div>
-    </div>
-    <div class="mv-pair about-mv rv">
-      <div class="mv">
-        <svg class="mi" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <circle cx="14" cy="14" r="13" stroke="rgba(56,189,248,.18)" stroke-width="1"/>
-          <circle cx="14" cy="14" r="4" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
-          <line x1="14" y1="2" x2="14" y2="7" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="14" y1="21" x2="14" y2="26" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="2" y1="14" x2="7" y2="14" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="21" y1="14" x2="26" y2="14" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <h3>Mission</h3>
-        <p>To empower businesses with innovative, reliable, and cost-effective IT solutions that drive real, measurable growth.</p>
+      <div class="bn-box bn-flags">
+        <small>Clients in 6 countries</small>
+        <div class="bn-flag-row">${['pk', 'ae', 'sa', 'kw', 'jo', 'au'].map(c => flag(c)).join('')}</div>
+        <span>Pakistan, UAE, Saudi Arabia, Kuwait, Jordan, Australia</span>
       </div>
-      <div class="mv">
-        <svg class="mi" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M14 3L6 8v6c0 5 3.6 9.6 8 11 4.4-1.4 8-6 8-11V8L14 3z" stroke="#2dd4bf" stroke-width="1.5" fill="none"/>
-          <polyline points="9,14 13,18 19,11" stroke="#2dd4bf" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <h3>Vision</h3>
-        <p>To be Pakistan's most trusted digital partner, renowned for excellence, innovation, and lasting client relationships.</p>
+      <div class="bn-box bn-pseb">
+        <img src="images/pseb.png" alt="PSEB" width="40" height="40">
+        <small>Registered with</small>
+        <b>Pakistan Software Export Board</b>
+        <span>Reg No ${site.pseb}</span>
       </div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<section id="services">
-  <div class="wrap pad">
-    <div class="srv-head stack">
-      <div class="rv">
-        <div class="tag">What We Do</div>
-        <h2>Services That <em>Shape</em> Your Digital Future</h2>
+      <div class="bn-box bn-core">
+        <small>Core work</small>
+        <div class="bn-chips"><span>Dynamics 365 CRM</span><span>Power Platform</span><span>SharePoint</span><span>Web apps</span><span>Mobile apps</span><span>AI chatbots</span></div>
       </div>
-      <div class="rv d2">
-        <p class="body-text">From concept to deployment, <span class="dts-highlight">${site.name}</span> builds the digital infrastructure modern businesses depend on.</p>
-      </div>
-    </div>
-    <div class="srv-grid">
-      ${services.map((s, i) => serviceCard(ctx, s, i)).join('\n      ')}
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<section id="case-studies">
-  <div class="wrap pad">
-    <div class="srv-head stack">
-      <div class="rv">
-        <div class="tag">Case Studies</div>
-        <h2>Work That <em>Delivers</em> Real Results</h2>
-      </div>
-      <div class="rv d2">
-        <p class="body-text">A look at how we've helped automotive brands, humanitarian organizations and enterprises build the apps and platforms they run on.</p>
-      </div>
-    </div>
-    <div class="cs-grid">
-      ${featured.map((c, i) => caseCard(ctx, c, i)).join('\n      ')}
-    </div>
-    <div class="cs-more rv">
-      <a href="${href(ctx, 'case-studies/')}" class="btn-s">View All Case Studies ${icons.arrow()}</a>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<section id="clients">
-  <div class="wrap pad-sm">
-    <div class="cl-head rv">
-      <div class="tag tag-c">Trusted By</div>
-      <h2>Clients Who <em>Trust</em> DTS</h2>
-      <p class="body-text" style="margin:14px auto 0">From national enterprises to international organizations, our clients rely on us to deliver.</p>
-    </div>
-  </div>
-  <div class="wrap cl-wrap">
-    <div class="cl-panel rv">
-      <div class="cl-scroll"><div class="cl-track" id="clTrack"></div></div>
-      <div class="cl-scroll"><div class="cl-track rev" id="clTrack2"></div></div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<section id="team">
-  <div class="wrap pad">
-    <div class="tm-head rv">
-      <div class="tag">Our Team</div>
-      <h2>Built by <em>Talented</em> Professionals</h2>
-      <p class="body-text">
-        Our diverse team collaborates across disciplines to deliver exceptional results. Each member brings deep expertise and a passion for technology, all under the leadership of <span class="dts-highlight">${site.name}</span>.
-      </p>
+      <div class="bn-box bn-mv"><small>Mission</small><p>To empower businesses with innovative, reliable, and cost-effective IT solutions that drive real, measurable growth.</p></div>
+      <div class="bn-box bn-mv"><small>Vision</small><p>To be Pakistan's most trusted digital partner, renowned for excellence, innovation, and lasting client relationships.</p></div>
     </div>
 
-    <div class="tm-main rv d2">
-      ${teamDonut()}
-    </div>
-
-    <ul class="tm-points rv">
-      <li>Highly qualified &amp; experienced professionals</li>
-      <li>End-to-end project management</li>
-      <li>Quality &amp; punctuality as core values</li>
-      <li>New &amp; challenging assignments welcomed</li>
-      <li>${years} years of proven industry expertise</li>
-      <li>Transparent communication throughout</li>
-    </ul>
-
-    <div class="tm-stats rv">
-      <div><b>100%</b><span>Client satisfaction focus</span></div>
-      <div><b>200+</b><span>Projects</span></div>
-      <div><b>20+</b><span>Clients</span></div>
-      <div><b>5+</b><span>Countries</span></div>
-    </div>
-
-    <div class="owner-section rv">
+    <div class="owner-section ld">
       <div class="owner-grid">
         <div class="owner-avatar"><img src="images/zargham-avatar.png" alt="Zargham Ullah Khan" width="110" height="110" loading="lazy"></div>
         <div class="owner-id">
@@ -309,32 +216,157 @@ module.exports = function home(ctx) {
         </div>
         <div class="owner-body">
           <p class="owner-bio">
-            Zargham Ullah Khan is a seasoned technology entrepreneur and the visionary behind <span class="dts-highlight">${site.name}</span>. With over 30 years of experience in the IT industry spanning software engineering, enterprise systems and digital transformation, Zargham founded DTS in ${site.founded} and has led it from a startup to one of Pakistan's respected IT firms.
+            Zargham Ullah Khan is a seasoned technology entrepreneur and the visionary behind ${site.name}. With over 30 years of experience in the IT industry spanning software engineering, enterprise systems and digital transformation, Zargham founded DTS in ${site.founded} and has led it from a startup to one of Pakistan's respected IT firms.
           </p>
           <p class="owner-bio">
-            His international exposure spans collaborations with clients and technology partners across the Middle East, South Asia, and beyond, including organizations in Saudi Arabia, the UAE, Jordan, and Australia. He has steered projects for marquee clients such as ${client('MAA International', 'au')}, ${client('Lucky Cement', 'pk')}, ${client('Changan Pakistan', 'pk')}, ${client('Karachi Chamber of Commerce & Industry', 'pk')}, ${client('NexGen Technologies', 'ae')}, ${client('Jamjoom Medical Solutions', 'sa')}, ${client('Mazaya Holding', 'kw')} and ${client('Abu-Ghazaleh Intellectual Property', 'jo')}, among others. A firm believer in delivering value through cutting-edge technology, Zargham has built a team culture rooted in precision, accountability, and client-first thinking.
+            His international exposure spans collaborations with clients and technology partners across the Middle East, South Asia, and beyond, including organizations in Saudi Arabia, the UAE, Jordan, and Australia. He has steered projects for marquee clients such as ${client('MAA International', 'au')}, ${client('Lucky Cement', 'pk')}, ${client('Changan Pakistan', 'pk')}, ${client('Karachi Chamber of Commerce & Industry', 'pk')}, ${client('NexGen Technologies', 'ae')}, ${client('Jamjoom Medical Solutions', 'sa')}, ${client('Mazaya Holding', 'kw')} and ${client('Abu-Ghazaleh Intellectual Property', 'jo')}, among others. A firm believer in delivering value through technology, Zargham has built a team culture rooted in precision, accountability, and client-first thinking.
           </p>
-          <div class="owner-tags">
-            <span class="o-tag">IT Leadership</span>
-            <span class="o-tag">Digital Transformation</span>
-            <span class="o-tag">Enterprise Software</span>
-            <span class="o-tag">AI &amp; Automation</span>
-            <span class="o-tag">Global Delivery</span>
-          </div>
         </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="inside" class="sx-white">
+  <div class="wrap pad">
+    <div class="vd">
+      <div class="vd-text">
+        <div class="tag">How We Work</div>
+        <h2>How we work with our clients</h2>
+        <p class="body-text">Small, focused teams that stay with your project from the first workshop to go-live and beyond. You talk to the people who build your software, not a call center.</p>
+        <ul class="vd-points">
+          <li><b>Workshops first</b><span>We map your process before writing any code.</span></li>
+          <li><b>Demos every sprint</b><span>You see working software every two weeks.</span></li>
+          <li><b>Support after launch</b><span>The same team keeps your system running.</span></li>
+        </ul>
+      </div>
+      <div class="vd-media">
+        <video class="vd-video" muted loop playsinline preload="none" poster="images/video/team-coding-poster.webp" data-src="images/video/team-coding.mp4" aria-label="A software team reviewing code together"></video>
+        <button type="button" class="vd-toggle" aria-label="Pause video"><span class="i-pause"></span></button>
       </div>
     </div>
   </div>
 </section>
 
-<hr class="divider">
+<section id="services" class="sx-grey">
+  <div class="wrap pad">
+    <div class="sx-head sx-split">
+      <div><div class="tag">What We Do</div><h2>Services built around how your business works</h2></div>
+      <p class="body-text">From concept to deployment, we build the software and platforms businesses run on, and stay on to support them.</p>
+    </div>
+    <div class="sv" id="svTabs">
+      <div class="sv-list" role="tablist" aria-label="Services" aria-orientation="vertical">
+        ${services.map((sv, i) => `<button type="button" role="tab" class="sv-tab${i ? '' : ' is-on'}" aria-selected="${!i}" id="svt-${i}" aria-controls="svp-${i}"><span class="sv-n">${String(i + 1).padStart(2, '0')}</span><span class="sv-t">${sv.title}</span>${icons.arrow(14)}</button>`).join('\n        ')}
+      </div>
+      <div class="sv-panels">
+        ${services.map((sv, i) => `<div class="sv-panel${i ? '' : ' is-on'}" role="tabpanel" id="svp-${i}" aria-labelledby="svt-${i}">
+          <div class="sv-info">
+            <div class="s-icon">${sv.icon(sv.color)}</div>
+            <h3>${sv.title}</h3>
+            <p>${sv.card}</p>
+            <ul class="sv-feats">${(sv.features || []).slice(0, 4).map(([t]) => `<li>${icons.check(14, 'currentColor')}${t}</li>`).join('')}</ul>
+            <a class="btn-p" href="${href(ctx, `services/${sv.slug}/`)}">Explore service ${icons.arrow()}</a>
+          </div>
+          <div class="sv-vis vz-stage">${visuals[SV_VIS[sv.slug]] || ''}</div>
+        </div>`).join('\n        ')}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products" class="sx-white">
+  <div class="wrap pad">
+    <div class="sx-head">
+      <div class="tag">Our Products</div>
+      <h2>Software we build and own</h2>
+      <p class="body-text">Alongside client projects, we develop our own platforms for regulated and industry-specific work.</p>
+    </div>
+    <div class="pg">
+      ${products.map(p => `<a class="pg-card pg-${p.slug}" href="${href(ctx, `products/${p.slug}/`)}">
+        <div class="pg-top">${badge(ctx, p, 'lg')}<span class="pg-cat">${p.category}</span></div>
+        <h3>${p.name}</h3>
+        <p>${p.short}</p>
+        <div class="pg-tags">${(p.tags || []).map(t => `<span>${t}</span>`).join('')}</div>
+        <span class="pg-link">View product <i>${icons.arrow(14)}</i></span>
+      </a>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section id="case-studies" class="sx-grey sx-tint">
+  <div class="wrap pad">
+    <div class="sx-head sx-head-row">
+      <div>
+        <div class="tag">Case Studies</div>
+        <h2>Recent work</h2>
+        <p class="body-text">How we've helped automotive brands, humanitarian organizations and enterprises build the apps and platforms they run on.</p>
+      </div>
+      <a href="${href(ctx, 'case-studies/')}" class="btn-s">All case studies ${icons.arrow()}</a>
+    </div>
+    <div class="wk">
+      ${featured.map((c, i) => `<a class="wk-card${i ? '' : ' wk-big'}" href="${href(ctx, `case-studies/${c.slug}/`)}">
+        <div class="wk-logo"${LOGO_BG[c.slug] ? ` style="--lg:${LOGO_BG[c.slug]}"` : ''}>${c.logo ? `<img src="${c.logo}" alt="${c.client} logo" loading="lazy">` : `<b>${c.client}</b>`}</div>
+        <div class="wk-body">
+          <div class="wk-meta"><span>${c.client}</span><span>${c.industry}</span></div>
+          <h3>${c.title}</h3>
+          ${i ? '' : `<p>${c.summary}</p>`}
+          <div class="chips">${c.services.map(x => services.find(o => o.slug === x)).filter(Boolean).map(o => `<span class="chip">${o.name}</span>`).join('')}</div>
+          <span class="wk-go">Read case study <i>${icons.arrow(14)}</i></span>
+        </div>
+      </a>`).join('\n      ')}
+    </div>
+  </div>
+</section>
+
+<section class="px-band" aria-label="Start a project">
+  <img class="px-img" src="images/hero/dev-1920.webp" srcset="images/hero/dev-960.webp 960w, images/hero/dev-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1280" decoding="async" loading="lazy">
+  <div class="wrap px-inner">
+    <div class="px-text">
+      <div class="tag">Let's talk</div>
+      <h2>Have a project in mind?</h2>
+      <p>Tell us what you need. The ${site.name} team will get back to you within 24 hours.</p>
+    </div>
+    <div class="px-acts">
+      <a href="#contact" class="btn-p">Start a project ${icons.arrow()}</a>
+      <a href="${site.phoneHref}" class="btn-s">${icons.phone(15, 'currentColor')} ${site.phone}</a>
+    </div>
+  </div>
+</section>
+
+<section id="industries" class="sx-grey">
+  <div class="wrap pad">
+    <div class="sx-head sx-split">
+      <div><div class="tag">Industries</div><h2>Where our software is at work</h2></div>
+      <p class="body-text">We have built for car makers and dealers, pharma companies, manufacturers, non-profits and trade bodies. A few of the organisations in each:</p>
+    </div>
+    <div class="ind">
+      ${INDUSTRIES.map(([icon, name, who, note], i) => `<div class="ind-card tc-${TINT_ORDER[i % TINT_ORDER.length]}">
+        <span class="ind-ic">${ic(icon, 20)}</span>
+        <h3>${name}</h3>
+        <p>${who.join(' · ')}</p>
+        ${note ? `<small>${note}</small>` : ''}
+      </div>`).join('\n      ')}
+    </div>
+
+    <div class="tk">
+      <h3 class="tk-title">Technologies we work with</h3>
+      <div class="tk-grid">
+        ${TECH.map(([group, items]) => `<div class="tk-col"><small>${group}</small><div class="tk-tiles">${items.map(techTile).join('')}</div></div>`).join('\n        ')}
+      </div>
+    </div>
+  </div>
+</section>
 
 ${contactSection(ctx, { source: 'Home' })}`;
 
   return layout(ctx, {
     title: `${site.name} | IT & Software Solutions Pakistan`,
     description: `${site.name} (DTS), Karachi: Microsoft D365 CRM, SharePoint Online, AI chatbots, web, mobile and custom software development since ${site.founded}.`,
-    bodyClass: 'is-home',
+    bodyClass: 'is-home v2',
+    ogAlt: `${site.name}: technology that moves business forward`,
+    keywords: ['software company Pakistan', 'IT company Karachi', ...services.map(s => s.name), ...products.map(p => p.name), ...INDUSTRIES.map(x => `${x[1]} software`), site.name, 'DTS'],
+    preload: '<link rel="preload" as="image" href="images/hero/team-1920.webp" imagesrcset="images/hero/team-960.webp 960w, images/hero/team-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">',
     jsonLd: [{
       '@context': 'https://schema.org',
       '@type': 'Organization',

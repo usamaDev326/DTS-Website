@@ -1,28 +1,6 @@
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-/* ---------- Background: aurora lines + stars ---------- */
-const aurora = $('#aurora');
-if (aurora) {
-  for (let i = 0; i < 20; i++) {
-    const el = document.createElement('div');
-    el.className = 'aurora-line';
-    el.style.cssText = `top:${Math.random() * 100}%;width:${220 + Math.random() * 440}px;left:0;animation-duration:${24 + Math.random() * 32}s;animation-delay:-${Math.random() * 30}s;opacity:${0.18 + Math.random() * .7};`;
-    aurora.appendChild(el);
-  }
-}
-const starsEl = $('#stars');
-if (starsEl) {
-  for (let i = 0; i < 70; i++) {
-    const s = document.createElement('div');
-    s.className = 'star';
-    const sz = Math.random() < .68 ? 1 : Math.random() < .5 ? 1.5 : 2;
-    const dur = 2 + Math.random() * 5;
-    s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random() * 100}%;left:${Math.random() * 100}%;animation-duration:${dur}s;animation-delay:-${Math.random() * dur}s;`;
-    starsEl.appendChild(s);
-  }
-}
-
 /* ---------- Nav: solid on scroll + active section (Home page) ---------- */
 const nav = $('#nav');
 const sectionLinks = $$('.n-links a[data-section]').filter(a => a.getAttribute('href').startsWith('#'));
@@ -92,36 +70,6 @@ const ro = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); ro.unobserve(e.target); } });
 }, { threshold: .08 });
 $$('.rv').forEach(el => ro.observe(el));
-
-/* ---------- Team donut: draws in when seen; hovering or tapping a service highlights it ---------- */
-const donut = $('.dn');
-if (donut) {
-  const items = $$('.dn-item'), segs = $$('.dn-seg', donut);
-  const num = $('#dnNum'), label = $('#dnName');
-  const show = i => {
-    items.forEach(b => b.classList.toggle('on', b.dataset.i === i));
-    segs.forEach(s => s.classList.toggle('on', s.dataset.i === i));
-    donut.classList.toggle('has-on', i !== null);
-    const b = items.find(x => x.dataset.i === i);
-    if (b) donut.style.setProperty('--sel', b.style.getPropertyValue('--c'));
-    num.textContent = b ? $('b', b).textContent : '100%';
-    label.textContent = b ? $('span', b).textContent : 'Our work by service';
-  };
-  items.forEach(b => {
-    b.addEventListener('mouseenter', () => show(b.dataset.i));
-    b.addEventListener('focus', () => show(b.dataset.i));
-    b.addEventListener('click', () => show(b.classList.contains('on') && matchMedia('(hover:none)').matches ? null : b.dataset.i));
-  });
-  segs.forEach(s => s.addEventListener('mouseenter', () => show(s.dataset.i)));
-  $('.dn-list').addEventListener('mouseleave', () => show(null));
-  donut.addEventListener('mouseleave', () => show(null));
-  const dnObs = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return;
-    donut.classList.add('go');
-    dnObs.disconnect();
-  }, { threshold: .3 });
-  dnObs.observe(donut);
-}
 
 /* ---------- Clients carousel ---------- */
 const clients = [
@@ -448,4 +396,157 @@ $$('.js-form').forEach(form => {
       btn.innerHTML = label;
     }
   });
+});
+
+/* ---------- Home hero slider ---------- */
+const hs = $('#heroSlider');
+if (hs) {
+  const slides = $$('.hs-slide', hs), tabs = $$('.hs-tabs button', hs);
+  let cur = 0;
+  const go = i => {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => { const on = k === cur; s.classList.toggle('is-on', on); s.inert = !on; s.setAttribute('aria-hidden', String(!on)); });
+    tabs.forEach((t, k) => { const on = k === cur; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', String(on)); });
+  };
+  go(0);
+  tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+  $('.hs-prev', hs).addEventListener('click', () => go(cur - 1));
+  $('.hs-next', hs).addEventListener('click', () => go(cur + 1));
+  // The active tab's progress line runs for the slide's time; when it ends, the next slide shows.
+  tabs.forEach(t => $('i', t).addEventListener('animationend', () => go(cur + 1)));
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) hs.classList.add('no-auto');
+  // Keeps running under the mouse; only pauses while a keyboard user is inside it
+  const pause = on => hs.classList.toggle('paused', on);
+  hs.addEventListener('focusin', () => pause(true));
+  hs.addEventListener('focusout', e => { if (!hs.contains(e.relatedTarget)) pause(false); });
+  // Swipe on phones
+  let x0 = null;
+  hs.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  hs.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+  });
+}
+
+/* ---------- Home video: loads when it comes near, plays only while on screen ---------- */
+const vd = $('.vd-video');
+if (vd) {
+  const btn = $('.vd-toggle');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let userPaused = still;
+  const show = playing => {
+    btn.innerHTML = playing ? '<span class="i-pause"></span>' : '<span class="i-play"></span>';
+    btn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+  };
+  show(!still);
+  btn.addEventListener('click', () => {
+    if (!vd.src) vd.src = vd.dataset.src;
+    if (vd.paused) { userPaused = false; vd.play().catch(() => {}); show(true); }
+    else { userPaused = true; vd.pause(); show(false); }
+  });
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting) {
+      if (!vd.src) vd.src = vd.dataset.src;
+      if (!userPaused) vd.play().catch(() => show(false));
+    } else if (!vd.paused) vd.pause();
+  }, { rootMargin: '200px 0px', threshold: 0 }).observe(vd);
+}
+
+/* ---------- Home: scroll effects ---------- */
+if (document.body.classList.contains('v2')) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Reveal: section heads, cards and blocks rise in as they come into view
+  const groups = ['.sx-head', '.ab-grid > *', '.ab-mv > *', '.vd > *', '.bn-box', '.sv', '.pg-card', '.wk-card', '.ind-card', '.tk', '.owner-section', '.px-inner > *', '#clients .cl-head', '#contact .contact-head'];
+  $$(groups.map(g => '.v2 ' + g).join(',')).forEach(el => {
+    if (el.classList.contains('rv')) return;
+    const sibs = [...el.parentElement.children].filter(c => c.matches(el.tagName.toLowerCase() + (el.className ? '.' + el.className.trim().split(/\s+/)[0] : '')));
+    const i = Math.min(sibs.indexOf(el), 3);
+    el.classList.add('rv'); if (i > 0) el.classList.add('d' + i);
+    ro.observe(el);
+  });
+
+  // Progress line, parallax band
+  const bar = document.createElement('div');
+  bar.className = 'scroll-bar'; document.body.appendChild(bar);
+  const px = $$('.px-band');
+  let ticking = false;
+  const frame = () => {
+    ticking = false;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+    if (!calm) px.forEach(b => {
+      const r = b.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; // -1 … 1 around the middle of the screen
+      $('.px-img', b).style.transform = `translate3d(0,${(p * -12).toFixed(2)}%,0)`;
+    });
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', frame);
+  frame();
+
+  // Hero numbers count up once
+  $$('.hs .hp-stats dt').forEach(dt => {
+    const m = dt.textContent.match(/^(\d+)(.*)$/);
+    if (!m || calm) return;
+    const end = +m[1], rest = m[2], t0 = performance.now(), dur = 1400;
+    dt.style.minWidth = dt.offsetWidth + 'px';
+    const step = t => {
+      const k = Math.min((t - t0) / dur, 1), e = 1 - Math.pow(1 - k, 3);
+      dt.textContent = Math.round(end * e) + rest;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    dt.textContent = '0' + rest;
+    requestAnimationFrame(step);
+  });
+
+  // Service cards: light follows the mouse
+  $$('.v2 .s-card, .v2 .feat, .v2 .sx-card, .v2 .pp-card, .ind-card, .v2 .cs-card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }));
+}
+
+/* ---------- Home services tabs ---------- */
+const sv = $('#svTabs');
+if (sv) {
+  const tabs = $$('.sv-tab', sv), panels = $$('.sv-panel', sv);
+  let cur = 0, timer = null, stopped = false;
+  const show = i => {
+    cur = i;
+    tabs.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.setAttribute('aria-selected', String(k === i)); });
+    const stacked = matchMedia('(max-width: 768px)').matches; // phones show every service, one under another
+    panels.forEach((p, k) => { p.classList.toggle('is-on', k === i); p.inert = !stacked && k !== i; });
+  };
+  show(0);
+  const isDesk = matchMedia('(hover: hover)').matches;
+  tabs.forEach((t, k) => {
+    t.addEventListener('click', () => { stopped = true; show(k); });
+    if (isDesk) t.addEventListener('mouseenter', () => { stopped = true; show(k); });
+  });
+  // Moves on by itself every few seconds while on screen, until the visitor picks one
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting && !stopped) timer = setInterval(() => { if (stopped) return clearInterval(timer); show((cur + 1) % tabs.length); }, 5000);
+    }, { threshold: .4 }).observe(sv);
+  }
+}
+
+/* ---------- Product screens gallery ---------- */
+$$('[data-gal]').forEach(g => {
+  const tabs = $$('.pp-gal-tabs button', g), shots = $$('.pp-gal-shots img', g);
+  let cur = 0, auto = true;
+  const show = i => { cur = i; tabs.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.setAttribute('aria-selected', String(k === i)); }); shots.forEach((s, k) => s.classList.toggle('is-on', k === i)); };
+  tabs.forEach((t, k) => t.addEventListener('click', () => { auto = false; show(k); }));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let timer;
+    new IntersectionObserver(([e]) => {
+      clearInterval(timer);
+      if (e.isIntersecting && auto) timer = setInterval(() => auto ? show((cur + 1) % tabs.length) : clearInterval(timer), 4000);
+    }, { threshold: .4 }).observe(g);
+  }
 });
