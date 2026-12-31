@@ -200,8 +200,8 @@ module.exports = function home(ctx) {
         <small>Core work</small>
         <div class="bn-chips">${CORE.map(([i, t]) => `<span><i>${ic(i, 14)}</i>${t}</span>`).join('')}</div>
       </div>
-      <div class="bn-box bn-mv"><small>Mission</small><p>To empower businesses with innovative, reliable, and cost-effective IT solutions that drive real, measurable growth.</p></div>
-      <div class="bn-box bn-mv"><small>Vision</small><p>To be Pakistan's most trusted digital partner, renowned for excellence, innovation, and lasting client relationships.</p></div>
+      <div class="bn-box bn-mv bn-mission"><div class="mv-art" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="r3" cx="60" cy="60" r="46"/><circle class="r2" cx="60" cy="60" r="31"/><circle class="r1" cx="60" cy="60" r="16"/><circle class="dot" cx="60" cy="60" r="5"/><g class="arrow"><line x1="60" y1="60" x2="104" y2="16"/><path d="M104 16l-13 2 11 11z"/></g></svg></div><div><small>Mission</small><p>To empower businesses with innovative, reliable, and cost-effective IT solutions that drive real, measurable growth.</p></div></div>
+      <div class="bn-box bn-mv bn-vision"><div class="mv-art" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="ring" cx="60" cy="60" r="44"/><g class="ticks"><line x1="60" y1="20" x2="60" y2="27"/><line x1="100" y1="60" x2="93" y2="60"/><line x1="60" y1="100" x2="60" y2="93"/><line x1="20" y1="60" x2="27" y2="60"/></g><text x="60" y="15" class="n">N</text><g class="needle"><path class="nn" d="M60 30l8 30h-16z"/><path class="ns" d="M60 90l-8-30h16z"/></g><circle class="hub" cx="60" cy="60" r="5"/></svg></div><div><small>Vision</small><p>To be Pakistan's most trusted digital partner, renowned for excellence, innovation, and lasting client relationships.</p></div></div>
     </div>
 
     <div class="owner-section ld">

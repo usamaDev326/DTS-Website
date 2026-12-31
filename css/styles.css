@@ -2776,3 +2776,44 @@ html{scroll-padding-top:100px}
 .bn-chips span:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-2px)}
 .bn-chips span:hover i{background:rgba(255,255,255,.2);color:#fff}
 
+/* Mission and vision: a small picture on the left that reacts to the mouse */
+.bn-mv{grid-template-columns:104px 1fr;align-items:center;gap:22px}
+.bn-mv>div:last-child small{margin:0 0 8px}
+.mv-art{width:104px;height:104px;border-radius:24px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,#eef4fd,#dfeafa);border:1px solid #d6e3f5}
+.mv-art svg{width:78px;height:78px;overflow:visible}
+.bn-mission circle{fill:none;stroke:var(--blue);stroke-width:3;transform-box:fill-box;transform-origin:center;transition:transform .5s ease,opacity .5s}
+.bn-mission .r3{opacity:.35}.bn-mission .r2{opacity:.6}
+.bn-mission .dot{fill:var(--blue);stroke:none}
+.bn-mission .arrow{stroke:#0d3f86;stroke-width:3.5;stroke-linecap:round;fill:#0d3f86;transform:translate(14px,-14px);opacity:.0;transition:transform .5s cubic-bezier(.2,.9,.3,1.3),opacity .3s}
+.bn-mission:hover .arrow{transform:none;opacity:1}
+.bn-mission:hover .r3{transform:scale(1.08)}
+.bn-mission:hover .r1{transform:scale(.9)}
+.bn-mission .mv-art{animation:mvPulse 3.5s ease-in-out infinite}
+@keyframes mvPulse{0%,100%{box-shadow:0 0 0 0 rgba(26,102,201,.0)}50%{box-shadow:0 0 0 8px rgba(26,102,201,.08)}}
+.bn-vision .lid{fill:#fff;stroke:var(--blue);stroke-width:3}
+.bn-vision .iris{fill:#8cbcff}
+.bn-vision .pupil{fill:#0b1a33}
+.bn-vision .glint{fill:#fff}
+.bn-vision .eye{transition:transform .15s ease-out}
+.bn-vision .rays line{stroke:var(--blue);stroke-width:3;stroke-linecap:round;opacity:.35;transition:opacity .3s}
+.bn-vision:hover .rays line{opacity:1}
+.bn-vision .lid,.bn-vision .eye{transform-box:view-box;transform-origin:60px 60px}
+.bn-vision .mv-art svg{animation:mvBlink 6s infinite}
+@keyframes mvBlink{0%,46%,50%,100%{transform:scaleY(1)}48%{transform:scaleY(.1)}}
+@media(max-width:640px){.bn-mv{grid-template-columns:72px 1fr;gap:16px}.mv-art{width:72px;height:72px;border-radius:18px}.mv-art svg{width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){.bn-mission .mv-art,.bn-vision .mv-art svg{animation:none}}
+
+/* Vision: compass, the needle follows the mouse and sways when idle */
+.bn-vision .ring{fill:#fff;stroke:var(--blue);stroke-width:3}
+.bn-vision .ticks line{stroke:var(--blue);stroke-width:3;stroke-linecap:round;opacity:.5}
+.bn-vision .n{font:700 11px var(--font-head);fill:var(--blue);text-anchor:middle}
+.bn-vision .needle{transform-box:view-box;transform-origin:60px 60px;transition:transform .35s cubic-bezier(.3,1.4,.5,1);animation:cmpSway 5s ease-in-out infinite}
+.bn-vision:hover .needle{animation:none}
+.bn-vision .nn{fill:#e11d48}
+.bn-vision .ns{fill:#0b1a33}
+.bn-vision .hub{fill:#fff;stroke:#0b1a33;stroke-width:2.5}
+.bn-vision .mv-art svg{animation:none}
+@keyframes cmpSway{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(18deg)}}
+@media(prefers-reduced-motion:reduce){.bn-vision .needle{animation:none}}
+

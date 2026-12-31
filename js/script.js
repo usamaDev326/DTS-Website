@@ -550,3 +550,15 @@ $$('[data-gal]').forEach(g => {
     }, { threshold: .4 }).observe(g);
   }
 });
+
+/* ---------- About: the vision compass points at the mouse ---------- */
+const compass = $('.bn-vision');
+if (compass && matchMedia('(hover: hover)').matches) {
+  const needle = $('.needle', compass), art = $('.mv-art', compass);
+  compass.addEventListener('pointermove', e => {
+    const r = art.getBoundingClientRect();
+    const deg = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI + 90;
+    needle.style.transform = `rotate(${deg.toFixed(0)}deg)`;
+  });
+  compass.addEventListener('pointerleave', () => { needle.style.transform = ''; });
+}
