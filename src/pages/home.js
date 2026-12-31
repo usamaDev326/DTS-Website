@@ -48,6 +48,7 @@ const techTile = ([name, logo, col, abbr]) => `<div class="tk-tile"><span class=
   ? `<img src="images/tech/${logo}.svg" alt="" width="28" height="28" loading="lazy">`
   : `<b style="--c:${col}"${abbr.length > 3 ? ' class="sm"' : ''}>${abbr}</b>`}</span><span>${name}</span></div>`;
 const CORE = [['users', 'Dynamics 365 CRM'], ['sliders', 'Power Platform'], ['file', 'SharePoint'], ['layout', 'Web apps'], ['phone', 'Mobile apps'], ['chat', 'AI chatbots']];
+const FOUNDER_CLIENTS = [['MAA International', 'au'], ['Lucky Cement', 'pk'], ['Changan Pakistan', 'pk'], ['Karachi Chamber of Commerce & Industry', 'pk'], ['NexGen Technologies', 'ae'], ['Jamjoom Medical Solutions', 'sa'], ['Mazaya Holding', 'kw'], ['Abu-Ghazaleh Intellectual Property', 'jo']];
 const SV_VIS = { 'dynamics-365': 'crm', sharepoint: 'sharepoint', 'ai-chatbots': 'chat', 'web-development': 'app', 'mobile-app-development': 'app', 'software-development': 'software' };
 
 module.exports = function home(ctx) {
@@ -218,6 +219,8 @@ module.exports = function home(ctx) {
           <p class="owner-bio">
             His international exposure spans collaborations with clients and technology partners across the Middle East, South Asia, and beyond, including organizations in Saudi Arabia, the UAE, Jordan, and Australia. He has steered projects for marquee clients such as ${client('MAA International', 'au')}, ${client('Lucky Cement', 'pk')}, ${client('Changan Pakistan', 'pk')}, ${client('Karachi Chamber of Commerce & Industry', 'pk')}, ${client('NexGen Technologies', 'ae')}, ${client('Jamjoom Medical Solutions', 'sa')}, ${client('Mazaya Holding', 'kw')} and ${client('Abu-Ghazaleh Intellectual Property', 'jo')}, among others. A firm believer in delivering value through technology, Zargham has built a team culture rooted in precision, accountability, and client-first thinking.
           </p>
+          <ul class="o-clients">${FOUNDER_CLIENTS.map(([n, cc]) => `<li>${flag(cc)}<span>${n}</span></li>`).join('')}</ul>
+          <p class="owner-bio">A firm believer in delivering value through technology, Zargham has built a team culture rooted in precision, accountability, and client-first thinking.</p>
         </div>
       </div>
     </div>

@@ -2804,6 +2804,13 @@ html{scroll-padding-top:100px}
 @media(max-width:640px){.bn-mv{grid-template-columns:72px 1fr;gap:16px}.mv-art{width:72px;height:72px;border-radius:18px}.mv-art svg{width:54px;height:54px}}
 @media(prefers-reduced-motion:reduce){.bn-mission .mv-art,.bn-vision .mv-art svg{animation:none}}
 
+/* Founder: clients as a list, one per line */
+.o-clients{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:4px 0 18px}
+.o-clients li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:#f6f8fb;border:1px solid var(--rule);font-size:.93rem;font-weight:500;color:var(--ink);transition:border-color .25s,background .25s,transform .25s}
+.o-clients li:hover{background:#fff;border-color:#c9d6e8;transform:translateX(3px)}
+.o-clients .o-flag{width:24px;height:16px;margin:0;flex:none;border-radius:3px}
+@media(max-width:640px){.o-clients{grid-template-columns:1fr}}
+
 /* Vision: compass, the needle follows the mouse and sways when idle */
 .bn-vision .ring{fill:#fff;stroke:var(--blue);stroke-width:3}
 .bn-vision .ticks line{stroke:var(--blue);stroke-width:3;stroke-linecap:round;opacity:.5}
