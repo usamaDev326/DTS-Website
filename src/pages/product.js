@@ -6,6 +6,24 @@ const { layout, breadcrumbs } = require('../partials/layout');
 const { contactForm } = require('../partials/contact');
 const icons = require('../partials/icons');
 const { ic, badge } = require('../partials/product-badge');
+const { lineArt } = require('../partials/line-art');
+// Social preview: a real screen of the product where we have one
+const PRODUCT_OG = { equalitysphere: 'images/equalitysphere/home.jpg', deepdms: 'images/deepdms/distributor-dashboard.png' };
+
+// Hero lines in each product's own colours
+const LINES = { equalitysphere: ['#1f74e0', '#4aa8ff', '#a9d4ff'], stewardarc: ['#4a4fd0', '#8b93ff', '#c9ccff'], deepdms: ['#0168a3', '#38baba', '#86e3e3'] };
+// Light colours for cards (same set as the service pages), and a mix of wide and narrow cards
+const TINTS = ['blue', 'teal', 'violet', 'amber', 'rose', 'sky'];
+const ROWS = [[6, 3, 3], [3, 3, 6], [4, 4, 4], [8, 4], [4, 8]];
+function spans(n) {
+  const out = []; let r = 0;
+  while (n - out.length > 3) { const row = ROWS[r++ % ROWS.length]; if (n - out.length >= row.length) out.push(...row); else break; }
+  const left = n - out.length;
+  out.push(...({ 0: [], 1: [12], 2: [6, 6], 3: [4, 4, 4] })[left]);
+  return out;
+}
+let tintAt = 0;
+const nextTint = () => TINTS[tintAt++ % TINTS.length];
 
 const head = (b, cls = '') => (b.eyebrow || b.title || b.note)
   ? `<div class="pp-head${b.note ? ' has-note' : ''} ${cls}">
@@ -28,11 +46,11 @@ const parts = list => list.map(x => {
 }).join('');
 
 const blocks = {
-  cards: b => `${head(b)}
-    <div class="pp-cards cols-${b.cols || 4}${b.small ? ' small' : ''}${b.big ? ' big' : ''}">
-      ${b.items.map(([i, t, d]) => `<div class="pp-card rv"><div class="pp-card-top"><span class="pp-ic">${ic(i)}</span><h3>${t}</h3></div><p>${d}</p></div>`).join('')}
-    </div>`,
-  checks: b => `<div class="pp-checks">${b.panels.map(x => `<div class="pp-check rv"><h3><span class="pp-ic">${ic(x.icon)}</span>${x.title}</h3>${ticks(x.items)}</div>`).join('')}</div>`,
+  cards: b => { const bento = !b.small && (b.cols || 4) === 4; const sp = spans(b.items.length); return `${head(b)}
+    <div class="pp-cards cols-${b.cols || 4}${b.small ? ' small' : ''}${b.big ? ' big' : ''}${bento ? ' pp-bento' : ''}">
+      ${b.items.map(([i, t, d], k) => `<div class="pp-card rv tc-${nextTint()}${bento && sp[k] >= 6 ? ' wide' : ''}"${bento ? ` style="--sp:${sp[k]}"` : ''}><div class="pp-card-top"><span class="pp-ic">${ic(i)}</span><h3>${t}</h3></div><p>${d}</p></div>`).join('')}
+    </div>`; },
+  checks: b => `<div class="pp-checks">${b.panels.map(x => `<div class="pp-check rv tc-${nextTint()}"><h3><span class="pp-ic">${ic(x.icon)}</span>${x.title}</h3>${ticks(x.items)}</div>`).join('')}</div>`,
   split: b => `<div class="pp-split"><div class="pp-box">${parts(b.left)}</div><div class="pp-box">${parts(b.right)}</div></div>`,
   compare: b => `${head(b)}
     <div class="pp-compare">
@@ -54,6 +72,14 @@ const blocks = {
   shot: (b, ctx) => `<div class="pp-shot${b.flip ? ' flip' : ''}">
       <div class="pp-shot-text">${b.eyebrow ? `<span class="pp-eyebrow">${b.eyebrow}</span>` : ''}<h2>${b.title}</h2><p>${b.text}</p>${ticks(b.items)}</div>
       <a class="pp-shot-img" href="${ctx.root}${b.img}" target="_blank" rel="noopener"><img src="${ctx.root}${b.img}" alt="${b.alt}" width="1915" height="918" loading="lazy"></a>
+    </div>`,
+  gallery: (b, ctx) => `${head(b)}
+    <div class="pp-gal" data-gal>
+      <div class="pp-gal-tabs" role="tablist" aria-label="Screens">${b.items.map(([t], k) => `<button type="button" role="tab" class="${k ? '' : 'is-on'}" aria-selected="${!k}">${t}</button>`).join('')}</div>
+      <div class="pp-gal-frame">
+        <div class="pp-gal-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="pp-gal-shots">${b.items.map(([t, img, alt], k) => `<img class="${k ? '' : 'is-on'}" src="${ctx.root}${img}" alt="${alt}" width="1400" height="875" loading="lazy">`).join('')}</div>
+      </div>
     </div>`,
   spotlight: b => {
     const e = b.example;
@@ -80,6 +106,7 @@ const blocks = {
 
 /* ---------- Product page ---------- */
 function productPage(ctx, p) {
+  tintAt = Object.keys(LINES).indexOf(p.slug) + 1;
   const bc = breadcrumbs(ctx, [[p.name, `products/${p.slug}/`]]);
   const display = p.fullName || p.name;
   const sections = p.blocks.map((b, i) => `<section class="pp-sec${i % 2 ? ' alt' : ''}"><div class="wrap">${blocks[b.type](b, ctx)}</div></section>`).join('\n');
@@ -94,6 +121,7 @@ function productPage(ctx, p) {
 
   const body = `<div class="pp${theme}">
 <section class="pp-hero">
+  ${lineArt(LINES[p.slug], `la-${p.slug}`)}
   <div class="wrap">
     <div class="pp-hero-top">
       <div class="pp-brand">${badge(ctx, p, 'lg')}<span class="pp-name">${p.nameHtml || display.replace(/(\S+)$/, '<em>$1</em>')}</span></div>
@@ -149,7 +177,9 @@ ${sections}
   return layout(ctx, {
     title: p.metaTitle,
     description: p.metaDescription,
-    ogImage: p.logo || 'images/logo.png',
+    ogImage: PRODUCT_OG[p.slug] || 'images/og-dts.jpg',
+    ogAlt: `${display}: ${p.category}`,
+    keywords: [display, p.category, p.kicker, ...(p.tags || []), ...p.blocks.filter(b => b.type === 'cards').flatMap(b => b.items.map(it => it[1])), `${p.category} software`, site.name],
     jsonLd: [
       {
         '@context': 'https://schema.org',

@@ -25,7 +25,7 @@ const all = [
     code: 'QS',
     mark: 'images/equalitysphere/logo.svg',   // optional: own logo in place of the code tile
     logo: 'images/equalitysphere/logo.png',
-    dir: 'equalitysphere',                     // optional: folder whose images/ and logo.svg are copied to images/<slug>/
+    dir: 'src/products/equalitysphere',        // optional: folder whose images/ and logo.svg are copied to images/<slug>/
     category: 'Quality & Safety',
     short: 'GMP quality management and pharmacovigilance on one governed core, with one audit trail.',
     kicker: 'Electronic Quality Management & Pharmacovigilance',
@@ -50,6 +50,16 @@ const all = [
           ['shield', 'Risk & audits', 'ICH Q9 risk tools, graded audit findings and supplier quality.'],
           ['heart', 'PV case processing', 'MedDRA coding, per-market deadlines and E2B(R3) submission.'],
           ['chart', 'Signals & reports', 'Signals, PSUR/PBRER, RMP, literature and PSMF for the QPPV.'],
+        ] },
+      { type: 'gallery', eyebrow: 'Inside the product', title: 'See it in action',
+        note: 'A few of the screens each role works in. Pick a screen to see it.',
+        items: [
+          ['Home', 'images/equalitysphere/home.jpg', 'eQualitySphere home screen with open items and dashboards'],
+          ['Deviations', 'images/equalitysphere/deviations.jpg', 'Deviations list with status and owners'],
+          ['CAPA', 'images/equalitysphere/capa.jpg', 'CAPA screen with actions and effectiveness checks'],
+          ['Change control', 'images/equalitysphere/change-control.jpg', 'Change control record with approval tasks'],
+          ['QC lab', 'images/equalitysphere/qc-lab.jpg', 'QC laboratory screen with OOS investigations'],
+          ['Documents', 'images/equalitysphere/document-control.jpg', 'Document control screen with SOP versions'],
         ] },
       { type: 'checks', panels: [
         { icon: 'shield', title: 'Inspection readiness', items: ['Hash-chained audit trail that can be verified', 'An evidence package for a record in one export', 'Each regulation mapped to the controls that address it', 'Read-only access for auditors, without printouts'] },
