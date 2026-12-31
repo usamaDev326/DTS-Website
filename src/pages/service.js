@@ -7,6 +7,47 @@ const { caseCard } = require('../partials/cards');
 const { contactForm } = require('../partials/contact');
 const icons = require('../partials/icons');
 const { href } = require('../lib');
+const visuals = require('../partials/visuals');
+
+// Card layouts: each service page gets its own mix of wide and narrow cards (12-column rows)
+// and its own order of light colours, so no two pages look the same.
+const BENTO = {
+  'dynamics-365': [[8, 4], [4, 4, 4], [4, 8], [6, 6]],
+  sharepoint: [[4, 8], [6, 6], [4, 4, 4], [8, 4]],
+  'ai-chatbots': [[7, 5], [5, 7], [6, 6]],
+  'web-development': [[8, 4], [4, 4, 4], [12]],
+  'mobile-app-development': [[4, 8], [6, 6], [8, 4]],
+  'software-development': [[4, 4, 4], [7, 5], [12]],
+};
+const TINTS = ['blue', 'teal', 'violet', 'amber', 'rose', 'sky'];
+function bento(slug, n) {
+  const spans = (BENTO[slug] || []).flat();
+  while (spans.length < n) spans.push(4);
+  const off = Math.max(0, Object.keys(BENTO).indexOf(slug));
+  return Array.from({ length: n }, (_, i) => ({ span: spans[i], tint: TINTS[(i + off) % TINTS.length] }));
+}
+const tintOf = (slug, i) => TINTS[(i + Math.max(0, Object.keys(BENTO).indexOf(slug)) + 2) % TINTS.length];
+
+
+// 'In practice' picture next to a short text, on the services that have one
+const PRACTICE = {
+  'dynamics-365': ['crm', 'Your sales process, <em>in one place</em>', 'Leads, opportunities and approvals tracked in Dynamics 365, with Power Automate handling the follow-ups and Power Pages giving your customers a portal of their own.'],
+  'ai-chatbots': ['chat', 'Conversations that <em>get things done</em>', 'Your assistant answers questions, books appointments and hands over to your team when needed, on your website, on WhatsApp and inside your apps.'],
+  'web-development': ['app', 'Built for <em>every screen</em>', 'One design that works on desktop, tablet and phone, so your customers get the same experience wherever they open it.'],
+  'mobile-app-development': ['app', 'Apps that feel <em>right at home</em>', 'iOS and Android apps with a companion web portal, designed together so the experience is the same on every device.'],
+};
+function practiceBlock(slug) {
+  const p = PRACTICE[slug];
+  if (!p) return '';
+  return sec(`<div class="vz-sec">
+      <div class="rv">
+        <div class="tag">In practice</div>
+        <h2>${p[1]}</h2>
+        <p class="body-text" style="margin-top:14px">${p[2]}</p>
+      </div>
+      <div class="vz-stage rv d2">${visuals[p[0]]}</div>
+    </div>`);
+}
 
 const process = [
   ['Discover', 'In-depth requirement analysis to understand your goals, users and constraints.'],
@@ -43,7 +84,7 @@ function approachesBlock(a) {
       <p class="body-text" style="margin-top:14px">${a.intro}</p>
     </div>
     <div class="sx-cards">
-      ${a.items.map(([k, t, d, pts], i) => `<div class="sx-card rv${['', ' d1', ' d2'][i % 3]}">
+      ${a.items.map(([k, t, d, pts], i) => `<div class="sx-card rv${['', ' d1', ' d2'][i % 3]} tc-${TINTS[(i + 1) % TINTS.length]}">
         <span class="sx-kicker">${k}</span>
         <h3>${t}</h3>
         <p>${d}</p>
@@ -58,7 +99,7 @@ function audienceTableBlock(s) {
       <h2>Built for <em>partners, customers and vendors</em></h2>
     </div>
     <div class="sx-cards">
-      ${s.audiences.map(([t, d], i) => `<div class="sx-card rv${['', ' d1', ' d2'][i % 3]}"><h3>${t}</h3><p>${d}</p></div>`).join('\n      ')}
+      ${s.audiences.map(([t, d], i) => `<div class="sx-card rv${['', ' d1', ' d2'][i % 3]} tc-${TINTS[(i + 3) % TINTS.length]}"><h3>${t}</h3><p>${d}</p></div>`).join('\n      ')}
     </div>
     <div class="sx-table-wrap rv">
       <h3 class="sx-table-title">What our team delivers</h3>
@@ -113,6 +154,7 @@ module.exports = function servicePage(ctx, s) {
 </section>
 
 ${s.whatIs ? whatIsBlock(s.whatIs) : ''}
+${practiceBlock(s.slug)}
 
 <hr class="divider">
 
@@ -123,11 +165,11 @@ ${s.whatIs ? whatIsBlock(s.whatIs) : ''}
       <h2>Everything you need, <em>end to end</em></h2>
     </div>
     <div class="feat-grid">
-      ${s.features.map(([t, d], i) => `<div class="feat rv${['', ' d1', ' d2'][i % 3]}">
+      ${(() => { const B = bento(s.slug, s.features.length); return s.features.map(([t, d], i) => `<div class="feat rv${['', ' d1', ' d2'][i % 3]} tc-${B[i].tint}${B[i].span >= 12 ? ' b-full' : B[i].span >= 7 ? ' b-w' : ''}" style="--sp:${B[i].span}" data-n="${String(i + 1).padStart(2, '0')}">
         <div class="feat-num">${String(i + 1).padStart(2, '0')}</div>
         <h3>${t}</h3>
         <p>${d}</p>
-      </div>`).join('\n      ')}
+      </div>`).join('\n      '); })()}
     </div>
   </div>
 </section>
@@ -145,7 +187,7 @@ ${s.audiences ? audienceTableBlock(s) : ''}
       <p class="body-text" style="margin-top:16px">Every engagement follows the same transparent process, so you always know what's happening, what's next and when it will be ready.</p>
     </div>
     <ol class="steps rv d2">
-      ${steps.map(([t, d], i) => `<li><span class="step-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('\n      ')}
+      ${steps.map(([t, d], i) => `<li class="tc-${tintOf(s.slug, i)}"><span class="step-n">${String(i + 1).padStart(2, '0')}</span><div><h3>${t}</h3><p>${d}</p></div></li>`).join('\n      ')}
     </ol>
   </div>
 </section>
@@ -202,12 +244,17 @@ ${related.length ? `<hr class="divider">
   return layout(ctx, {
     title: s.metaTitle,
     description: s.metaDescription,
+    ogAlt: `${s.title} by ${site.name}`,
+    keywords: [s.name, `${s.name} Pakistan`, `${s.name} Karachi`, ...s.features.map(([t]) => t), ...(s.tech || []), site.name, 'DTS'],
     jsonLd: [
       {
         '@context': 'https://schema.org',
         '@type': 'Service',
         name: s.title,
         description: s.metaDescription,
+        serviceType: s.name,
+        areaServed: ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'Kuwait', 'Jordan', 'Australia'],
+        keywords: s.features.map(([t]) => t).join(', '),
         serviceType: s.title,
         areaServed: 'Worldwide',
         provider: { '@type': 'Organization', name: site.name, url: site.url },
