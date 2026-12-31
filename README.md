@@ -36,15 +36,15 @@ Run `npm run build` again after every change. Don't edit files inside `dist/`, b
 ## Adding a product
 
 1. In `src/data/products.js`, copy an existing product and give it a new `slug` and `name`. Its page is `/products/<slug>/`; the menu, footer and sitemap update on build. `/products/` has no page of its own; it opens the first product. Use `hidden: true` to take a product off the site and `soon: true` to list it as "Coming soon".
-2. Add its name to `$MAIL_PRODUCTS` in `mail-templates.php` so demo requests get the thank-you email.
+2. Add its name to `$MAIL_PRODUCTS` in `src/php/mail-templates.php` so demo requests get the thank-you email.
 3. Keep the content to what the product does: no accuracy figures, test results or guarantees.
 
 ## Notes
 
-- Contact forms post to `send-mail.php`, which emails each enquiry to **info@dtspk.com**. To change the recipient, edit `$TO_EMAIL` at the top of `send-mail.php`. Each email shows which page the form was sent from, and *Reply* goes straight to the visitor.
-- Mail is sent through the Titan mailbox over SMTP. Put the info@dtspk.com password in `mail-config.php` (or edit that file on the server in hPanel File Manager). If the password is empty, it falls back to the server's PHP `mail()`, which Titan often marks as spam because the domain's SPF record only allows Titan.
-- `send-mail.php` needs PHP hosting. It doesn't run in the local preview (`npm start`), so test the form after uploading. Failures are written to the host's PHP error log.
-- Spam protection: Google reCAPTCHA v2 (checkbox). Put the site key in `src/data/site.js` (`recaptchaSiteKey`) and the secret key in `mail-config.php` (`recaptcha_secret`), then rebuild and upload both. Set both or neither: a secret without the site key blocks every form.
-- Email designs live in `mail-templates.php`: the enquiry email DTS receives and the automatic thank-you email sent to the visitor. Demo requests (e.g. eQualitySphere) always get a thank-you email; set `$THANK_YOU_FOR_ALL_FORMS = true` in `send-mail.php` to send one for every form. Edit the wording and company details in `mail-templates.php`.
-- `backup/` holds the original single-page site from before the redesign.
+- Contact forms post to `src/php/send-mail.php`, which emails each enquiry to **info@dtspk.com**. To change the recipient, edit `$TO_EMAIL` at the top of `src/php/send-mail.php`. Each email shows which page the form was sent from, and *Reply* goes straight to the visitor.
+- Mail is sent through the Titan mailbox over SMTP. Put the info@dtspk.com password in `src/php/mail-config.php` (or edit that file on the server in hPanel File Manager). If the password is empty, it falls back to the server's PHP `mail()`, which Titan often marks as spam because the domain's SPF record only allows Titan.
+- `src/php/send-mail.php` needs PHP hosting. It doesn't run in the local preview (`npm start`), so test the form after uploading. Failures are written to the host's PHP error log.
+- Spam protection: Google reCAPTCHA v2 (checkbox). Put the site key in `src/data/site.js` (`recaptchaSiteKey`) and the secret key in `src/php/mail-config.php` (`recaptcha_secret`), then rebuild and upload both. Set both or neither: a secret without the site key blocks every form.
+- Email designs live in `src/php/mail-templates.php`: the enquiry email DTS receives and the automatic thank-you email sent to the visitor. Demo requests (e.g. eQualitySphere) always get a thank-you email; set `$THANK_YOU_FOR_ALL_FORMS = true` in `src/php/send-mail.php` to send one for every form. Edit the wording and company details in `src/php/mail-templates.php`.
+- `extra/` (not in git) holds files the website does not use: the old single-page site, flyers, proposals, original photos and side projects.
 - The Privacy Policy and Terms of Service are general templates. Have them reviewed before relying on them.

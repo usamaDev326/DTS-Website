@@ -1,3 +1,4 @@
+src/php/mail-config.php
 mail-config.php
 dist/mail-config.php
 node_modules/
@@ -18,5 +19,5 @@ dist/
 # Product brochures (kept locally; the site uses copies in images/<product>/)
 brochure/
 
-# Full-size original of the founder photo (the site uses zargham-avatar.png)
-images/Zargham.png
+# Files not used by the website (old pages, flyers, proposals, originals, side projects)
+extra/
