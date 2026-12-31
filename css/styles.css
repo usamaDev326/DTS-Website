@@ -2811,6 +2811,11 @@ html{scroll-padding-top:100px}
 .o-clients .o-flag{width:24px;height:16px;margin:0;flex:none;border-radius:3px}
 @media(max-width:640px){.o-clients{grid-template-columns:1fr}}
 
+/* Video: as tall as the text beside it */
+.vd{align-items:stretch}
+.vd-media{aspect-ratio:auto;height:100%;min-height:440px}
+@media(max-width:1024px){.vd-media{aspect-ratio:16/10;height:auto;min-height:0}}
+
 /* Vision: compass, the needle follows the mouse and sways when idle */
 .bn-vision .ring{fill:#fff;stroke:var(--blue);stroke-width:3}
 .bn-vision .ticks line{stroke:var(--blue);stroke-width:3;stroke-linecap:round;opacity:.5}
