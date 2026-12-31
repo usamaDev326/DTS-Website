@@ -2754,3 +2754,8 @@ html{scroll-padding-top:100px}
 .v2 .hs .hx-sub{max-width:680px}
 .v2 .hs .hx-h{max-width:17ch}
 .hx-stats{max-width:640px}
+/* Hero banners: a darker layer over the photo so the text reads clearly */
+.hs-slide::after{background:linear-gradient(90deg,rgba(6,12,26,.94) 0%,rgba(6,12,26,.82) 45%,rgba(6,12,26,.45) 100%),linear-gradient(0deg,rgba(6,12,26,.78),transparent 50%)}
+.hs-bg{filter:saturate(.85) brightness(.9)}
+@media(max-width:768px){.hs-slide::after{background:linear-gradient(180deg,rgba(6,12,26,.68),rgba(6,12,26,.9) 55%,rgba(6,12,26,.95))}}
+
