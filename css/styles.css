@@ -2816,6 +2816,14 @@ html{scroll-padding-top:100px}
 .vd-media{aspect-ratio:auto;height:100%;min-height:440px}
 @media(max-width:1024px){.vd-media{aspect-ratio:16/10;height:auto;min-height:0}}
 
+/* Recent work: flag with the client, darker logo panels, logo size follows the card */
+.wk-meta{align-items:center}
+.wk-meta .o-flag{width:20px;height:13px;margin:0 6px 0 -2px;border-radius:2px;box-shadow:0 0 0 1px rgba(15,27,45,.12)}
+.wk-meta span+span::before{content:none}
+.wk-logo img{max-height:96px;max-width:58%}
+.wk-big .wk-logo{min-height:290px}
+.wk-big .wk-logo img{max-height:170px;max-width:62%}
+
 /* Vision: compass, the needle follows the mouse and sways when idle */
 .bn-vision .ring{fill:#fff;stroke:var(--blue);stroke-width:3}
 .bn-vision .ticks line{stroke:var(--blue);stroke-width:3;stroke-linecap:round;opacity:.5}
@@ -2828,4 +2836,15 @@ html{scroll-padding-top:100px}
 .bn-vision .mv-art svg{animation:none}
 @keyframes cmpSway{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(18deg)}}
 @media(prefers-reduced-motion:reduce){.bn-vision .needle{animation:none}}
+
+/* Recent work: 1px border in each client's colour, MAA logo larger */
+.wk-card.wk-master{border-color:color-mix(in srgb,#1f3f8a 35%,#fff)}
+.wk-card.wk-maa{border-color:color-mix(in srgb,#5fa83a 45%,#fff)}
+.wk-card.wk-mazaya{border-color:color-mix(in srgb,#1d2a7a 35%,#fff)}
+.wk-card.wk-master:hover{border-color:color-mix(in srgb,#1f3f8a 60%,#fff)}
+.wk-card.wk-maa:hover{border-color:color-mix(in srgb,#5fa83a 70%,#fff)}
+.wk-card.wk-mazaya:hover{border-color:color-mix(in srgb,#1d2a7a 60%,#fff)}
+.wk-maa .wk-logo img{max-height:130px;max-width:72%}
+.wk-maa .wk-logo img{max-height:none;width:230px;max-width:70%}
+.wk-big .wk-logo img{max-height:210px;max-width:66%}
 

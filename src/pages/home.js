@@ -23,7 +23,7 @@ const client = (name, cc) => `<span class="o-client">${name}<svg class="o-flag" 
 const products = require('../data/products');
 const { badge, ic } = require('../partials/product-badge');
 const visuals = require('../partials/visuals');
-const LOGO_BG = { 'master-changan-motors-mobile-app': '#d6e0f0', 'maa-international-digital-platform': '#dcecd3', 'mazaya-holding-sharepoint-procurement': '#dbe0f0' };
+const LOGO_BG = { 'master-changan-motors-mobile-app': '#c3d1e8', 'maa-international-digital-platform': '#cce3bf', 'mazaya-holding-sharepoint-procurement': '#c8cfe8' };
 // Industries we have worked in, with client names from our case studies and client list
 const INDUSTRIES = [
   ['truck', 'Automotive', ['Changan Pakistan', 'MyWheels.pk', 'Pakistan Automobile'], 'Our own DeepDMS runs dealer networks'],
@@ -49,6 +49,7 @@ const techTile = ([name, logo, col, abbr]) => `<div class="tk-tile"><span class=
   : `<b style="--c:${col}"${abbr.length > 3 ? ' class="sm"' : ''}>${abbr}</b>`}</span><span>${name}</span></div>`;
 const CORE = [['users', 'Dynamics 365 CRM'], ['sliders', 'Power Platform'], ['file', 'SharePoint'], ['layout', 'Web apps'], ['phone', 'Mobile apps'], ['chat', 'AI chatbots']];
 const FOUNDER_CLIENTS = [['MAA International', 'au'], ['Lucky Cement', 'pk'], ['Changan Pakistan', 'pk'], ['Karachi Chamber of Commerce & Industry', 'pk'], ['NexGen Technologies', 'ae'], ['Jamjoom Medical Solutions', 'sa'], ['Mazaya Holding', 'kw'], ['Abu-Ghazaleh Intellectual Property', 'jo']];
+const CASE_CC = { 'master-changan-motors-mobile-app': 'pk', 'maa-international-digital-platform': 'au', 'mazaya-holding-sharepoint-procurement': 'kw' };
 const SV_VIS = { 'dynamics-365': 'crm', sharepoint: 'sharepoint', 'ai-chatbots': 'chat', 'web-development': 'app', 'mobile-app-development': 'app', 'software-development': 'software' };
 
 module.exports = function home(ctx) {
@@ -305,11 +306,11 @@ module.exports = function home(ctx) {
       <a href="${href(ctx, 'case-studies/')}" class="btn-s">All case studies ${icons.arrow()}</a>
     </div>
     <div class="wk">
-      ${featured.map((c, i) => `<a class="wk-card${i ? '' : ' wk-big'}" href="${href(ctx, `case-studies/${c.slug}/`)}">
+      ${featured.map((c, i) => `<a class="wk-card wk-${c.slug.split('-')[0]}${i ? '' : ' wk-big'}" href="${href(ctx, `case-studies/${c.slug}/`)}">
         <div class="wk-logo"${LOGO_BG[c.slug] ? ` style="--lg:${LOGO_BG[c.slug]}"` : ''}>${c.logo ? `<img src="${c.logo}" alt="${c.client} logo" loading="lazy">` : `<b>${c.client}</b>`}</div>
         <div class="wk-body">
-          <div class="wk-meta"><span>${c.client}</span><span>${c.industry}</span></div>
-          <h3>${c.title}</h3>
+          <div class="wk-meta"><span>${c.client}</span>${CASE_CC[c.slug] ? flag(CASE_CC[c.slug]) : ''}<span>${c.industry}</span></div>
+          <h3>${c.title.replace(new RegExp(`\\s+for\\s+${c.client}$`), '')}</h3>
           ${i ? '' : `<p>${c.summary}</p>`}
           <div class="chips">${c.services.map(x => services.find(o => o.slug === x)).filter(Boolean).map(o => `<span class="chip">${o.name}</span>`).join('')}</div>
           <span class="wk-go">Read case study <i>${icons.arrow(14)}</i></span>
