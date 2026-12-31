@@ -67,11 +67,13 @@ function minifyCss(css) {
 }
 // Drops CSS rules whose classes or ids are used nowhere on the built pages or in the script
 // (old designs left many unused rules behind). Rules with only tags, attributes or states are kept.
+// Classes added by third-party scripts (not in our HTML or JS) must never be dropped
+const SAFE = /^(grecaptcha|g-recaptcha|rc-)/;
 function purgeCss(css, used) {
   const keep = sel => {
     const bare = sel.replace(/:(not|has|is|where)\((?:[^()]|\([^()]*\))*\)/g, '').replace(/\[[^\]]*\]/g, '');
     const names = [...bare.matchAll(/[.#](-?[_a-zA-Z][\w-]*)/g)].map(m => m[1]);
-    return names.every(n => used.has(n));
+    return names.every(n => used.has(n) || SAFE.test(n));
   };
   const splitSel = list => { const out = []; let d = 0, cur = ''; for (const ch of list) { if (ch === '(') d++; if (ch === ')') d--; if (ch === ',' && !d) { out.push(cur); cur = ''; } else cur += ch; } out.push(cur); return out.map(x => x.trim()).filter(Boolean); };
   const walk = text => {

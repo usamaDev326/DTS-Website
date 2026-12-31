@@ -2708,3 +2708,49 @@ html{scroll-padding-top:100px}
 .v2 .hx-kicker::before,.v2 .hs .hx-kicker::before{content:none;display:none}
 .v2 .hs .hx-kicker{padding:0;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;
   font-size:.82rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8cbcff}
+
+/* Hero, first banner: numbers under the buttons and a featured case study card */
+.hx-stats{display:flex;gap:0;margin-top:40px;max-width:560px;border-top:1px solid rgba(255,255,255,.16)}
+.hx-stats div{flex:1;padding:18px 18px 0 0}
+.hx-stats div+div{padding-left:18px;border-left:1px solid rgba(255,255,255,.12)}
+.hx-stats dt{font:700 1.8rem/1 var(--font-head);letter-spacing:-.02em;color:#fff}
+.hx-stats dd{margin-top:8px;font-size:.8rem;color:#b8c6d9}
+.hs-slide .hx-feat{align-self:end;justify-self:end;width:min(100%,340px);display:flex;flex-direction:column;gap:12px;padding:20px 22px;border-radius:18px;
+  background:rgba(8,16,34,.55);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;
+  box-shadow:0 30px 60px rgba(0,0,0,.35);opacity:0;transform:translateY(18px);transition:opacity .6s .4s,transform .6s .4s,border-color .3s,background .3s}
+.hs-slide.is-on .hx-feat{opacity:1;transform:none}
+.hx-feat:hover{border-color:rgba(140,188,255,.5);background:rgba(8,16,34,.7)}
+.hx-feat-tag{font:600 .7rem var(--font-head);letter-spacing:.12em;text-transform:uppercase;color:#8cbcff}
+.hx-feat-top{display:flex;align-items:center;gap:12px}
+.hx-feat-logo{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:#fff;flex:none}
+.hx-feat-logo img{width:36px;height:36px;object-fit:contain}
+.hx-feat-top b{display:block;font:700 .98rem var(--font-head)}
+.hx-feat-top small{font-size:.78rem;color:#b8c6d9}
+.hx-feat-title{font-size:.95rem;line-height:1.5;color:#e3ebf6}
+.hx-feat-go{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.86rem;color:#8cbcff;transition:gap .25s}
+.hx-feat:hover .hx-feat-go{gap:12px}
+@media(max-width:1024px){.hs-slide .hx-feat{display:none}}
+@media(max-width:768px){.hx-stats{flex-wrap:wrap;margin-top:28px}.hx-stats div{flex:1 1 45%;padding:14px 10px 0 0}.hx-stats div+div{border-left:0;padding-left:0}.hx-stats dt{font-size:1.5rem}}
+
+/* Hero fits the screen exactly: tabs and arrows visible without scrolling */
+.hs{height:100vh;height:100svh;min-height:600px;max-height:1000px}
+.hs-track{min-height:0}
+.hs-slide{height:100%}
+.hs-inner{padding-top:calc(var(--nav) + 40px);padding-bottom:120px;align-content:center}
+.v2 .hs .hx-h{font-size:clamp(2.2rem,min(4.4vw,7.4vh),4rem)}
+.v2 .hs .hx-sub{margin-top:16px}
+.v2 .hs .hx-acts{margin-top:24px}
+.hx-stats{margin-top:28px}
+.hs-nav{bottom:32px}
+@media(max-height:760px) and (min-width:1025px){.v2 .hs .hx-sub{font-size:.98rem;line-height:1.65}.hx-stats dt{font-size:1.5rem}.hx-stats div{padding-top:12px}}
+@media(max-width:768px){.hs{height:auto;min-height:100svh;max-height:none}.hs-inner{padding-top:calc(var(--nav) + 28px);padding-bottom:110px}}
+
+/* Header at the top of the page spans the full width; it becomes the floating card on scroll */
+@media(min-width:1061px){
+  .v2 #nav:not(.solid){left:0;right:0;max-width:none;padding:0 56px;height:84px}
+}
+/* Banners: text only, in a wider column */
+.hs-inner{grid-template-columns:minmax(0,780px)}
+.v2 .hs .hx-sub{max-width:680px}
+.v2 .hs .hx-h{max-width:17ch}
+.hx-stats{max-width:640px}

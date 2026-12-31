@@ -64,7 +64,7 @@ module.exports = function home(ctx) {
     <div class="hs-track">
 
       <div class="hs-slide is-on" role="group" aria-roledescription="slide" aria-label="1 of 4">
-        <img class="hs-bg" src="images/hero/team-1920.webp" srcset="images/hero/team-960.webp 960w, images/hero/team-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" style="object-position:50% 35%">
+        <img class="hs-bg" src="images/hero/office-night-1920.webp" srcset="images/hero/office-night-960.webp 960w, images/hero/office-night-1920.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="async" fetchpriority="high" style="object-position:70% 50%">
         <div class="wrap hs-inner">
           <div class="hx-text">
             <p class="hx-kicker">Software company · Karachi, Pakistan · Since ${site.founded}</p>
@@ -74,18 +74,13 @@ module.exports = function home(ctx) {
               <a href="#services" class="btn-p">Our Services ${icons.arrow()}</a>
               <a href="${href(ctx, 'contact/')}" class="btn-s">Talk to Us</a>
             </div>
-          </div>
-          <aside class="hx-panel" aria-label="DTS at a glance">
-            <div class="hp-head">DTS at a glance</div>
-            <dl class="hp-stats">
+            <dl class="hx-stats">
               <div><dt>${years}</dt><dd>Years in IT</dd></div>
               <div><dt>200+</dt><dd>Projects delivered</dd></div>
               <div><dt>20+</dt><dd>Clients</dd></div>
-              <div><dt>${products.length}</dt><dd>Own software products</dd></div>
+              <div><dt>${products.length}</dt><dd>Own products</dd></div>
             </dl>
-            <div class="hp-row"><span>Clients in</span><span class="hp-flags">${['pk', 'ae', 'sa', 'kw', 'jo', 'au'].map(c => flag(c)).join('')}</span></div>
-            <div class="hp-row"><span>Registered with</span><b><img src="images/pseb.png" alt="" width="18" height="18">PSEB · ${site.pseb}</b></div>
-          </aside>
+          </div>
         </div>
       </div>
 
@@ -156,6 +151,7 @@ module.exports = function home(ctx) {
       <span>Power Platform</span>
       <span>SharePoint Online</span>
       <span>Azure &amp; Microsoft 365</span>
+      <span>AI Assistants &amp; Chatbots</span>
       <span>iOS &amp; Android</span>
     </div>
   </div>
@@ -366,7 +362,7 @@ ${contactSection(ctx, { source: 'Home' })}`;
     bodyClass: 'is-home v2',
     ogAlt: `${site.name}: technology that moves business forward`,
     keywords: ['software company Pakistan', 'IT company Karachi', ...services.map(s => s.name), ...products.map(p => p.name), ...INDUSTRIES.map(x => `${x[1]} software`), site.name, 'DTS'],
-    preload: '<link rel="preload" as="image" href="images/hero/team-1920.webp" imagesrcset="images/hero/team-960.webp 960w, images/hero/team-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">',
+    preload: '<link rel="preload" as="image" href="images/hero/office-night-1920.webp" imagesrcset="images/hero/office-night-960.webp 960w, images/hero/office-night-1920.webp 1920w" imagesizes="100vw" fetchpriority="high">',
     jsonLd: [{
       '@context': 'https://schema.org',
       '@type': 'Organization',

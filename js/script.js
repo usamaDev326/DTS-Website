@@ -488,7 +488,7 @@ if (document.body.classList.contains('v2')) {
   frame();
 
   // Hero numbers count up once
-  $$('.hs .hp-stats dt').forEach(dt => {
+  $$('.hx-stats dt').forEach(dt => {
     const m = dt.textContent.match(/^(\d+)(.*)$/);
     if (!m || calm) return;
     const end = +m[1], rest = m[2], t0 = performance.now(), dur = 1400;
