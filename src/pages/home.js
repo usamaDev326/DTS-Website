@@ -41,7 +41,7 @@ const TINT_ORDER = ['blue', 'teal', 'amber', 'violet', 'rose', 'sky', 'teal', 'b
 const TECH = [
   ['Microsoft', [['Dynamics 365 CRM', null, '#0b53ce', 'D365'], ['Power Apps', null, '#742774', 'PA'], ['Power Automate', null, '#0066ff', 'AU'], ['Power Pages', null, '#6b3fc4', 'PP'], ['Power BI', null, '#b7791f', 'BI'], ['SharePoint Online', null, '#038387', 'SP'], ['Microsoft Teams', null, '#5059c9', 'T']]],
   ['Mobile', [['React Native', 'react'], ['Flutter', 'flutter'], ['Android', 'android'], ['iOS', 'apple'], ['Swift', 'swift'], ['Kotlin', 'kotlin']]],
-  ['Web & backend', [['React.js', 'react'], ['.NET Core', 'dotnet'], ['Laravel', 'laravel'], ['PHP', 'php'], ['Kentico', 'kentico'], ['JavaScript', 'javascript'], ['REST APIs', null, '#1a66c9', 'API']]],
+  ['Web & backend', [['React.js', 'react'], ['.NET Core', 'dotnet'], ['Laravel', 'laravel'], ['PHP', 'php'], ['Kentico', 'kentico'], ['Next.js', 'nextdotjs'], ['Node.js', 'nodedotjs'], ['REST APIs', null, '#1a66c9', 'API']]],
   ['Data & AI', [['SQL Server', null, '#cc2927', 'SQL'], ['MySQL', 'mysql'], ['Python', 'python'], ['BERT · Hugging Face', 'huggingface'], ['Pinecone', null, '#1c1c1c', 'PC']]],
 ];
 const techTile = ([name, logo, col, abbr]) => `<div class="tk-tile"><span class="tk-mark">${logo
