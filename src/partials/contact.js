@@ -4,6 +4,7 @@ const site = require('../data/site');
 const services = require('../data/services');
 const products = require('../data/products');
 const icons = require('./icons');
+const { lineArt } = require('./line-art');
 const { esc } = require('../lib');
 
 let formCount = 0;
@@ -84,14 +85,15 @@ function contactSection(ctx, { source, service = '' }) {
       <h2>Let's <em>Work Together</em></h2>
       <p class="body-text" style="margin:14px auto 0">Have a project in mind? Reach out and the <span class="dts-highlight">${site.name}</span> team will respond within 24 hours.</p>
     </div>
-    <div class="contact-grid">
-      <div class="rv">
+    <div class="contact-grid rv">
+      <div class="ct-info">
+        ${lineArt(['#1a66c9', '#38bdf8', '#2dd4bf'], 'laC')}
         <h3 class="ci-title">Get In Touch</h3>
-        <p class="ci-intro">We'd love to discuss how <span class="dts-highlight">DTS</span> can transform your business with the latest technology solutions.</p>
+        <p class="ci-intro">Tell us what you want to build or improve. We'll get back to you with clear next steps.</p>
         ${contactInfo()}
         ${socialLinks()}
       </div>
-      <div class="rv d2">
+      <div class="ct-form">
         ${contactForm({ source, service })}
       </div>
     </div>
