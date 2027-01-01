@@ -201,8 +201,10 @@ const all = [
     ] },
     code: 'DMS',
     mark: 'images/deepdms/mark.svg',
-    category: 'Automotive Dealer Management System',
-    short: 'Sales, service, parts, finance, people and used cars for car dealers and their distributor, on one platform.',
+    cardLogo: 'images/deepdms/dts-autosoft-logo.webp', // wide logo on the home page card
+    cardLogoHref: 'https://dtsautosoft.com/',
+    category: 'Distributor & Dealer Management System',
+    short: 'Sales, service, parts, finance, HR and used cars for an automotive distributor and its dealer network, on one platform, with Inspection and Technician mobile apps.',
     kicker: 'Dealer management for dealers, distributors & OEMs',
     title: 'Run the whole dealership <em>on one platform.</em>',
     intro: 'From the first customer inquiry to the final balance sheet: sales, service, parts, finance, HR and used cars, connected for every dealer and the head office.',
@@ -283,8 +285,8 @@ const all = [
       text: 'Book a live walkthrough of DeepDMS. We follow a car from inquiry to delivery, then through the workshop, parts and accounts.',
       points: ['An online session at a time that suits you', 'Dealer and distributor views shown', 'Questions on setup and rollout answered'],
     },
-    metaTitle: 'DeepDMS: Dealer Management System for Car Dealers',
-    metaDescription: 'DeepDMS runs car dealerships on one platform: sales, CRM, workshop, warranty, parts, finance, HR and used cars, on web and mobile. Request a demo.',
+    metaTitle: 'DeepDMS: Distributor & Dealer Management System',
+    metaDescription: 'DeepDMS runs car dealerships on one platform: sales, CRM, workshop, warranty, parts, finance, HR and used cars, with Inspection and Technician apps. Request a demo.',
   },
 
   {

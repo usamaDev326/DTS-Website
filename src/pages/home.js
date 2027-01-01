@@ -284,13 +284,13 @@ module.exports = function home(ctx) {
       <p class="body-text">Alongside client projects, we develop our own platforms for regulated and industry-specific work.</p>
     </div>
     <div class="pg">
-      ${products.map(p => `<a class="pg-card pg-${p.slug}" href="${href(ctx, `products/${p.slug}/`)}">
-        <div class="pg-top">${badge(ctx, p, 'lg')}<span class="pg-cat">${p.category}</span></div>
+      ${products.map(p => `<article class="pg-card pg-${p.slug}">
+        <div class="pg-top">${p.cardLogo ? `<a class="pg-logo" href="${p.cardLogoHref}" target="_blank" rel="noopener" title="Visit DTS Autosoft"><img src="${ctx.root}${p.cardLogo}" alt="DTS Autosoft, makers of ${p.name}" width="300" height="166" loading="lazy"></a>` : badge(ctx, p, 'lg')}<span class="pg-cat">${p.category}</span></div>
         <h3>${p.name}</h3>
         <p>${p.short}</p>
         <div class="pg-tags">${(p.tags || []).map(t => `<span>${t}</span>`).join('')}</div>
-        <span class="pg-link">View product <i>${icons.arrow(14)}</i></span>
-      </a>`).join('\n      ')}
+        <a class="pg-link" href="${href(ctx, `products/${p.slug}/`)}" aria-label="View ${p.name}">View product <i>${icons.arrow(14)}</i></a>
+      </article>`).join('\n      ')}
     </div>
   </div>
 </section>
