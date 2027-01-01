@@ -2417,7 +2417,8 @@ html{scroll-padding-top:100px}
 }
 
 /* Case studies: soft blue band so it stands apart from the white products section above */
-.v2 .sx-tint{background:linear-gradient(180deg,#eaf1fb,#f2f6fc);border-color:#dbe5f3}
+/* Every grey band uses the same soft blue as the case studies band */
+.v2 .sx-grey,.v2 .sx-tint,.v2 main>section:not(.page-hero):not([class*="sx-"]):not(.px-band):not(.pp-hero):not(.pp-demo):not(.pp-sec):not(.cp):not(#home):nth-of-type(odd){background:linear-gradient(180deg,#eaf1fb,#f2f6fc);border-color:#dbe5f3}
 /* Logo panels take a darker tint of each client's own colour */
 .wk-logo{--lg:#dfe7f3;background:radial-gradient(circle,rgba(15,27,45,.09) 1px,transparent 1.2px) 0 0/18px 18px,linear-gradient(160deg,color-mix(in srgb,var(--lg) 70%,#fff),var(--lg))}
 
@@ -2892,3 +2893,11 @@ html{scroll-padding-top:100px}
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
 @media(max-width:768px){.v2 .nav-veil{height:calc(var(--nav-gap) + 20px)}}
+/* Other services: soft blue cards so they stand out from the white section; arrow in a round button */
+.v2 .other-svc-item{position:relative;overflow:hidden;padding:18px 20px;background:linear-gradient(135deg,#eef4fc,#f8fafd 75%);border-color:#d3dfef;box-shadow:0 1px 2px rgba(15,27,45,.05)}
+.v2 .other-svc-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);transform:scaleY(0);transition:transform .3s}
+.v2 .other-svc-item .s-icon{background:#fff;box-shadow:0 0 0 1px #d3dfef}
+.v2 .other-svc-item>svg:last-child{box-sizing:content-box;padding:8px;border-radius:50%;background:#fff;color:var(--blue);box-shadow:0 0 0 1px #d3dfef;transition:transform .25s,background .25s,color .25s}
+.v2 .other-svc-item:hover{border-color:#a9c2e4;background:linear-gradient(135deg,#e3edfb,#f3f7fd 75%)}
+.v2 .other-svc-item:hover::before{transform:scaleY(1)}
+.v2 .other-svc-item:hover>svg:last-child{background:var(--blue);color:#fff;box-shadow:none;transform:translateX(2px)}
