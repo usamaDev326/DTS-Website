@@ -2887,6 +2887,8 @@ html{scroll-padding-top:100px}
 .v2 .fg.invalid input[aria-invalid]:focus,.v2 .fg.invalid textarea:focus{border-color:#c0262d;box-shadow:0 0 0 3px rgba(192,38,45,.14)}
 .v2 .fg.invalid .dd-btn[aria-invalid]{border-color:#d9434a;background-color:#fffafa}
 .v2 .fg.invalid .dd-btn[aria-invalid]:focus-visible{border-color:#c0262d;box-shadow:0 0 0 3px rgba(192,38,45,.14)}
+/* Country flags: share the row evenly and keep the 3:2 shape, so 8 flags fit without gaps around them */
+.bn-flag-row .o-flag,.v2 .bn-flag-row .o-flag{flex:1 1 0;min-width:0;max-width:34px;width:auto;height:auto;aspect-ratio:3/2}
 /* Blur-only band above the floating header (no colour), so it works over white and dark sections alike */
 .v2 .nav-veil{display:block;height:calc(var(--nav-gap) + 24px);
   background:transparent;

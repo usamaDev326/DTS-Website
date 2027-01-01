@@ -15,6 +15,8 @@ const FLAGS = {
   kw: ['Kuwait', '<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#007A3D"/><rect y="13.33" width="30" height="6.67" fill="#CE1126"/><polygon points="0,0 7.5,6.67 7.5,13.33 0,20" fill="#000"/>'],
   jo: ['Jordan', '<rect width="30" height="20" fill="#fff"/><rect width="30" height="6.67" fill="#000"/><rect y="13.33" width="30" height="6.67" fill="#007A3D"/><polygon points="0,0 15,10 0,20" fill="#CE1126"/><circle cx="5" cy="10" r="1.4" fill="#fff"/>'],
   sa: ['Saudi Arabia', '<rect width="30" height="20" fill="#006C35"/><path d="M8 7.5h14M9 9.5h3M13.5 9.5h3M18 9.5h3" stroke="#fff" stroke-width=".9" stroke-linecap="round"/><path d="M8.5 13.5h12.5" stroke="#fff" stroke-width=".8"/><path d="M21 13.5h1.6" stroke="#fff" stroke-width="1.6"/>'],
+  my: ['Malaysia', '<rect width="30" height="20" fill="#fff"/>' + Array.from({ length: 7 }, (_, i) => `<rect y="${(i * 40 / 14).toFixed(2)}" width="30" height="1.43" fill="#CC0001"/>`).join('') + '<rect width="15" height="11.43" fill="#010066"/><circle cx="6.3" cy="5.72" r="3.9" fill="#FC0"/><circle cx="7.4" cy="5.72" r="3.2" fill="#010066"/><polygon points="11.60,3.02 11.86,4.60 12.77,3.29 12.32,4.82 13.71,4.04 12.64,5.22 14.23,5.12 12.75,5.72 14.23,6.32 12.64,6.22 13.71,7.40 12.32,6.62 12.77,8.15 11.86,6.84 11.60,8.42 11.34,6.84 10.43,8.15 10.88,6.62 9.49,7.40 10.56,6.22 8.97,6.32 10.45,5.72 8.97,5.12 10.56,5.22 9.49,4.04 10.88,4.82 10.43,3.29 11.34,4.60" fill="#FC0"/>'],
+  gb: ['United Kingdom', '<rect width="30" height="20" fill="#012169"/><path d="M0,0 30,20M30,0 0,20" stroke="#fff" stroke-width="4"/><path d="M0,0 30,20M30,0 0,20" stroke="#C8102E" stroke-width="1.5"/><path d="M15,0V20M0,10H30" stroke="#fff" stroke-width="6"/><path d="M15,0V20M0,10H30" stroke="#C8102E" stroke-width="3.6"/>'],
   au: ['Australia', '<rect width="30" height="20" fill="#012169"/><path d="M0,0 15,10M15,0 0,10" stroke="#fff" stroke-width="2"/><path d="M0,0 15,10M15,0 0,10" stroke="#E4002B" stroke-width=".8"/><path d="M7.5,0V10M0,5H15" stroke="#fff" stroke-width="3"/><path d="M7.5,0V10M0,5H15" stroke="#E4002B" stroke-width="1.6"/><circle cx="7.5" cy="15" r="1.7" fill="#fff"/><circle cx="22.5" cy="4" r=".9" fill="#fff"/><circle cx="19" cy="9" r=".9" fill="#fff"/><circle cx="25.5" cy="8" r=".9" fill="#fff"/><circle cx="22.5" cy="16" r="1" fill="#fff"/>'],
 };
 const flag = cc => `<svg class="o-flag" viewBox="0 0 30 20" width="24" height="16" role="img" aria-label="${FLAGS[cc][0]}"><title>${FLAGS[cc][0]}</title>${FLAGS[cc][1]}</svg>`;
@@ -188,9 +190,9 @@ module.exports = function home(ctx) {
         <span>Karachi, Pakistan</span>
       </div>
       <div class="bn-box bn-flags">
-        <small>Clients in 6 countries</small>
-        <div class="bn-flag-row">${['pk', 'ae', 'sa', 'kw', 'jo', 'au'].map(c => flag(c)).join('')}</div>
-        <span>Pakistan, UAE, Saudi Arabia, Kuwait, Jordan, Australia</span>
+        <small>Clients in 8 countries</small>
+        <div class="bn-flag-row">${['pk', 'ae', 'sa', 'kw', 'jo', 'my', 'gb', 'au'].map(c => flag(c)).join('')}</div>
+        <span>Pakistan, UAE, Saudi Arabia, Kuwait, Jordan, Malaysia, UK, Australia</span>
       </div>
       <div class="bn-box bn-pseb">
         <img src="images/pseb.png" alt="PSEB" width="40" height="40">
@@ -218,7 +220,7 @@ module.exports = function home(ctx) {
             Zargham Ullah Khan is a seasoned technology entrepreneur and the visionary behind ${site.name}. With over 30 years of experience in the IT industry spanning software engineering, enterprise systems and digital transformation, Zargham founded DTS in ${site.founded} and has led it from a startup to one of Pakistan's respected IT firms.
           </p>
           <p class="owner-bio">
-            His international exposure spans collaborations with clients and technology partners across the Middle East, South Asia, and beyond, including organizations in Saudi Arabia, the UAE, Jordan, and Australia. He has steered projects for marquee clients such as ${client('MAA International', 'au')}, ${client('Lucky Cement', 'pk')}, ${client('Changan Pakistan', 'pk')}, ${client('Karachi Chamber of Commerce & Industry', 'pk')}, ${client('NexGen Technologies', 'ae')}, ${client('Jamjoom Medical Solutions', 'sa')}, ${client('Mazaya Holding', 'kw')} and ${client('Abu-Ghazaleh Intellectual Property', 'jo')}, among others. A firm believer in delivering value through technology, Zargham has built a team culture rooted in precision, accountability, and client-first thinking.
+            His international exposure spans collaborations with clients and technology partners across the Middle East, South Asia, and beyond, including organizations in Saudi Arabia, the UAE, Jordan, Malaysia, the United Kingdom, and Australia. He has steered projects for marquee clients, among others:
           </p>
           <ul class="o-clients">${FOUNDER_CLIENTS.map(([n, cc]) => `<li>${flag(cc)}<span>${n}</span></li>`).join('')}</ul>
           <p class="owner-bio">A firm believer in delivering value through technology, Zargham has built a team culture rooted in precision, accountability, and client-first thinking.</p>

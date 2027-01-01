@@ -21,3 +21,6 @@ brochure/
 
 # Files not used by the website (old pages, flyers, proposals, originals, side projects)
 extra/
+
+# Social media posts (kept locally, not part of the website)
+posts/

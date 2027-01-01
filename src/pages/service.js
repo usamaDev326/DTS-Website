@@ -253,7 +253,7 @@ ${related.length ? `<hr class="divider">
         name: s.title,
         description: s.metaDescription,
         serviceType: s.name,
-        areaServed: ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'Kuwait', 'Jordan', 'Australia'],
+        areaServed: ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'Kuwait', 'Jordan', 'Malaysia', 'United Kingdom', 'Australia'],
         keywords: s.features.map(([t]) => t).join(', '),
         serviceType: s.title,
         areaServed: 'Worldwide',
