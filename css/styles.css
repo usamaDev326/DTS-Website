@@ -2192,6 +2192,15 @@ html{scroll-padding-top:100px}
 .v2 #nav:not(.solid) .n-btn.ghost.n-new:hover{background:#fff;color:var(--ink);border-color:#fff}
 .v2 #nav:not(.solid) .n-burger span{background:#fff}
 .v2 #nav:not(.solid) .n-burger.open span{background:#fff}
+/* Menu: the current page gets the soft pill, hover gets the coloured text and the bar */
+.v2 #nav .n-links>li>a::before{content:'';position:absolute;left:12px;right:12px;top:auto;bottom:-3px;height:3px;border-radius:3px;background:var(--blue);box-shadow:none;transform:scaleX(0);transition:transform .22s}
+.v2 #nav .n-links>li.n-drop>a::before{right:22px}
+.v2 #nav .n-links>li>a:hover::before{transform:scaleX(1)}
+.v2 #nav .n-links>li>a.active{color:var(--ink);font-weight:600;background:rgba(15,27,45,.08);box-shadow:inset 0 0 0 1px rgba(15,27,45,.1)}
+.v2 #nav .n-links>li>a:hover{color:var(--blue);background:transparent}
+.v2 #nav:not(.solid) .n-links>li>a::before{background:#fff}
+.v2 #nav:not(.solid) .n-links>li>a.active{color:#fff;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
+.v2 #nav:not(.solid) .n-links>li>a:hover{color:#fff;background:transparent}
 
 @media(max-width:1024px){
   .hs-inner{grid-template-columns:1fr}
@@ -2877,3 +2886,9 @@ html{scroll-padding-top:100px}
 .v2 .fg.invalid input[aria-invalid]:focus,.v2 .fg.invalid textarea:focus{border-color:#c0262d;box-shadow:0 0 0 3px rgba(192,38,45,.14)}
 .v2 .fg.invalid .dd-btn[aria-invalid]{border-color:#d9434a;background-color:#fffafa}
 .v2 .fg.invalid .dd-btn[aria-invalid]:focus-visible{border-color:#c0262d;box-shadow:0 0 0 3px rgba(192,38,45,.14)}
+/* Blur-only band above the floating header (no colour), so it works over white and dark sections alike */
+.v2 .nav-veil{display:block;height:calc(var(--nav-gap) + 24px);
+  background:transparent;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+@media(max-width:768px){.v2 .nav-veil{height:calc(var(--nav-gap) + 20px)}}
