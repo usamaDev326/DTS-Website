@@ -110,6 +110,7 @@ const all = [
       ['Posted to ERP', 'Recorded in the audit trail'],
     ] },
     code: 'SA',
+    mark: 'images/stewardarc/mark.svg',
     category: 'Master Data Governance',
     short: 'One governed path for every master record: request, validate, approve and post to your ERP, with a built-in AI assistant in English and Arabic.',
     kicker: 'For items, suppliers, customers, finance & manufacturing data',
@@ -208,16 +209,17 @@ const all = [
     kicker: 'Dealer management for dealers, distributors & OEMs',
     title: 'Run the whole dealership <em>on one platform.</em>',
     intro: 'From the first customer inquiry to the final balance sheet: sales, service, parts, finance, HR and used cars, connected for every dealer and the head office.',
-    tags: ['Web', 'Android & iOS', 'Distributor + dealer network'],
+    tags: ['Web', 'Inspection & Technician apps', 'Distributor + Dealers'],
     stats: [
       ['8', 'modules on one shared database'],
       ['5', 'dashboards: distributor, pre-sales, service, parts and HR'],
-      ['2', 'mobile apps, for inspectors and for dealer staff'],
+      ['2', 'mobile apps: Inspection App and Technician App'],
       ['1', 'customer record, from inquiry to accounts'],
     ],
     blocks: [
       { type: 'cards', eyebrow: 'One platform', title: 'Every desk. One system.',
-        note: 'Eight modules share one database, so information entered in one place is available everywhere it is needed.',
+        note: 'Eight modules and two mobile apps share one database, so information entered in one place is available everywhere it is needed.',
+        spans: [6, 3, 3, 3, 3, 6, 3, 3, 3, 3], // optional: card widths on the 12-column grid
         items: [
           ['userPlus', 'Pre-Sales & CRM', 'Inquiries, prospects, test drives, campaigns, complaints and the service due list.'],
           ['receipt', 'Vehicle Sales', 'Quotations, sale orders, payments, deposit slips and deliveries.'],
@@ -227,6 +229,8 @@ const all = [
           ['chart', 'Finance', 'Vouchers, ledgers, trial balance and financial statements.'],
           ['users', 'HR & Payroll', 'Attendance, leave, payroll runs, loans and payslips.'],
           ['truck', 'Used Cars', 'Inspect, value, buy, trade in, refurbish and resell.'],
+          ['clipboard', 'Inspection App', 'A 209-point checklist on the phone, with damage marked on a drawing of the car and photos.'],
+          ['phone', 'Technician App', 'Assigned job cards on the phone, with time in and time out for every job.'],
         ] },
       { type: 'flow', eyebrow: 'The customer journey', title: 'One customer, one record, start to finish',
         steps: [
@@ -256,7 +260,7 @@ const all = [
       { type: 'checks', panels: [
         { icon: 'chart', title: 'Finance built in', items: ['Sales, job cards, parts and refunds post their own vouchers', 'Customer, vendor and account ledgers', 'Trial balance, profit & loss, balance sheet and cash flow'] },
         { icon: 'briefcase', title: 'HR & payroll', items: ['Attendance marked daily or imported', 'Leave requests, balances and approvals', 'Payroll with incentives, loans and tax slabs', 'Payslips and final settlement'] },
-        { icon: 'phone', title: 'On the phone', items: ['Inspection app with a 209-point checklist', 'Damage marked on a drawing of the car, with photos', 'Managers approve requests on the go', 'Technicians see their own job cards'] },
+        { icon: 'phone', title: 'Mobile apps', items: ['Inspection App: 209-point checklist for every car', 'Inspection App: damage marked on a drawing of the car, with photos', 'Technician App: assigned job cards, time in and time out', 'Managers approve requests on the go'] },
       ] },
       { type: 'split',
         left: [

@@ -46,7 +46,7 @@ const parts = list => list.map(x => {
 }).join('');
 
 const blocks = {
-  cards: b => { const bento = !b.small && (b.cols || 4) === 4; const sp = spans(b.items.length); return `${head(b)}
+  cards: b => { const bento = !b.small && (b.cols || 4) === 4; const sp = b.spans || spans(b.items.length); return `${head(b)}
     <div class="pp-cards cols-${b.cols || 4}${b.small ? ' small' : ''}${b.big ? ' big' : ''}${bento ? ' pp-bento' : ''}">
       ${b.items.map(([i, t, d], k) => `<div class="pp-card rv tc-${nextTint()}${bento && sp[k] >= 6 ? ' wide' : ''}"${bento ? ` style="--sp:${sp[k]}"` : ''}><div class="pp-card-top"><span class="pp-ic">${ic(i)}</span><h3>${t}</h3></div><p>${d}</p></div>`).join('')}
     </div>`; },
