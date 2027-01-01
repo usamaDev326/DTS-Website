@@ -8,7 +8,7 @@ const http = require('http');
 
 const ROOT = __dirname;
 const OUT = path.join(ROOT, 'dist');
-const ASSETS = ['css', 'js', 'images', 'docs', 'fonts'];
+const ASSETS = ['css', 'js', 'images', 'docs', 'fonts', 'vendor'];
 
 const site = require('./src/data/site');
 const services = require('./src/data/services');
@@ -68,7 +68,7 @@ function minifyCss(css) {
 // Drops CSS rules whose classes or ids are used nowhere on the built pages or in the script
 // (old designs left many unused rules behind). Rules with only tags, attributes or states are kept.
 // Classes added by third-party scripts (not in our HTML or JS) must never be dropped
-const SAFE = /^(grecaptcha|g-recaptcha|rc-)/;
+const SAFE = /^(grecaptcha|g-recaptcha|rc-|iti)/;
 function purgeCss(css, used) {
   const keep = sel => {
     const bare = sel.replace(/:(not|has|is|where)\((?:[^()]|\([^()]*\))*\)/g, '').replace(/\[[^\]]*\]/g, '');

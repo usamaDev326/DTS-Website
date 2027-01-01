@@ -333,20 +333,140 @@ $$('.js-form[data-demo]').forEach(form => {
   sel.addEventListener('change', () => { if (sel.value) { const n = sel.value.replace(/ demo$/i, ''); const span = document.createElement('span'); span.className = 'f-prod'; span.textContent = n; h.replaceChildren('Request ' + (/^[aeiou]/i.test(n) ? 'an ' : 'a '), span, ' Demo'); } });
 });
 
+// Phone fields: country list with flags (intl-tel-input, kept in vendor/). Loaded only when a form comes near the screen.
+// The number rules for every country (utils.js, ~60 KB compressed) load only once someone uses a phone field.
+const itiRoot = (document.querySelector('script[src*="js/script.js"]').getAttribute('src') || '').replace(/js\/script\.js.*$/, '');
+let itiLoading = null, utilsLoading = null;
+function loadIti() {
+  if (!itiLoading) itiLoading = new Promise((ok, fail) => {
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = itiRoot + 'vendor/intl-tel-input/css/intlTelInput.min.css';
+    document.head.append(l);
+    const s = document.createElement('script');
+    s.src = itiRoot + 'vendor/intl-tel-input/js/intlTelInput.min.js';
+    s.onload = ok;
+    s.onerror = fail;
+    document.head.append(s);
+  });
+  return itiLoading;
+}
+function loadUtils() {
+  if (!utilsLoading) utilsLoading = loadIti()
+    .then(() => window.intlTelInput.attachUtils(() => import(new URL(itiRoot + 'vendor/intl-tel-input/js/utils.js', location.href).href)))
+    .catch(() => {}); // rules missing: a simple length check is used instead
+  return utilsLoading;
+}
+function initTel(input) {
+  return loadIti().then(() => {
+    if (input._iti) return;
+    input._iti = window.intlTelInput(input, {
+      initialCountry: 'pk',
+      separateDialCode: true,
+      countrySearch: true,
+      strictMode: true, // digits only, and no more digits than the chosen country allows
+      countryOrder: ['pk', 'ae', 'sa', 'kw', 'qa', 'om', 'bh', 'gb', 'us', 'ca', 'au'],
+      placeholderNumberPolicy: 'OFF',
+    });
+  }).catch(() => {}); // library missing: the plain phone field still works
+}
+const telInputs = $$('.js-form input[type="tel"]');
+if (telInputs.length) {
+  const telIo = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { telIo.unobserve(e.target); initTel(e.target); } }), { rootMargin: '600px' });
+  telInputs.forEach(i => {
+    telIo.observe(i);
+    i.addEventListener('focus', () => { initTel(i); loadUtils(); }, { once: true });
+  });
+}
+
+// Form checks. Each problem is shown under its own field; the toast is kept for sent / server errors.
+function setFieldError(field, msg) {
+  if (field.classList.contains('dd-native')) field = $('.dd-btn', field.closest('.dd')); // custom dropdown: mark its button
+  const fg = field.closest('.fg');
+  let el = $('.f-err', fg);
+  if (!msg) {
+    fg.classList.remove('invalid');
+    field.removeAttribute('aria-invalid');
+    field.removeAttribute('aria-describedby');
+    if (el) el.remove();
+    return;
+  }
+  if (!el) {
+    el = document.createElement('p');
+    el.className = 'f-err';
+    el.id = field.id + '-err';
+    fg.append(el);
+  }
+  el.textContent = msg;
+  fg.classList.add('invalid');
+  field.setAttribute('aria-invalid', 'true');
+  field.setAttribute('aria-describedby', el.id);
+}
+function phoneError(tel) {
+  const v = tel.value.trim();
+  if (!v) return 'Please enter your phone number.';
+  const iti = tel._iti;
+  const ok = iti && window.intlTelInput.utils ? iti.isValidNumber() : null;
+  if (ok === true) return '';
+  if (ok === false) {
+    const c = iti.getSelectedCountry();
+    return c ? `This number doesn't look right for ${c.name}.` : 'Please choose a country and check the number.';
+  }
+  const digits = v.replace(/\D/g, '').length;
+  return digits < 7 || digits > 15 ? 'Please enter a valid phone number.' : '';
+}
+const FIELD_CHECKS = {
+  name: f => f.value.trim() ? '' : 'Please enter your name.',
+  email: f => !f.value.trim() ? 'Please enter your email address.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value.trim()) ? '' : 'Please enter a valid email address.',
+  phone: phoneError,
+  service: f => f.value ? '' : f.form.hasAttribute('data-demo') ? 'Please choose a product.' : 'Please choose what you are interested in.',
+};
+function checkField(field) {
+  const msg = FIELD_CHECKS[field.name](field);
+  setFieldError(field, msg);
+  return !msg;
+}
+function checkForm(form) {
+  let first = null;
+  Object.keys(FIELD_CHECKS).forEach(n => { const f = form.elements[n]; if (f && !checkField(f) && !first) first = f; });
+  return first;
+}
+
+// Form data to send. The phone number is sent in full international form (+923331234567).
+function formData(form) {
+  const fd = new FormData(form);
+  const tel = $('input[type="tel"]', form);
+  const num = (fd.get('phone') || '').trim();
+  if (tel && tel._iti && num && !num.startsWith('+')) {
+    const full = window.intlTelInput.utils ? tel._iti.getNumber() : '';
+    const c = tel._iti.getSelectedCountry();
+    if (full) fd.set('phone', full);
+    else if (c && c.dialCode) fd.set('phone', '+' + c.dialCode + ' ' + num.replace(/^0+/, ''));
+  }
+  return fd;
+}
+
 $$('.js-form').forEach(form => {
+  // After the first try, each field is checked again as it is corrected.
+  Object.keys(FIELD_CHECKS).forEach(n => {
+    const f = form.elements[n];
+    if (!f) return;
+    const recheck = () => { if (form.dataset.tried) checkField(f); };
+    f.addEventListener('input', recheck);
+    f.addEventListener('blur', recheck);
+    if (n === 'phone') f.addEventListener('countrychange', recheck);
+    if (n === 'service') f.addEventListener('change', recheck);
+  });
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const btn = $('.f-submit', form);
-    const name = form.elements.name.value.trim();
-    const email = form.elements.email.value.trim();
-    const message = form.elements.message.value.trim();
-
-    if (!name || !email || !message) {
-      showToast('Missing Fields', 'Please fill in name, email, and message.', 'var(--amber)');
-      return;
-    }
-    if (!/\S+@\S+\.\S+/.test(email)) {
-      showToast('Invalid Email', 'Please enter a valid email address.', 'var(--amber)');
+    form.dataset.tried = '1';
+    const tel = form.elements.phone;
+    if (tel && tel.value.trim()) { await initTel(tel); await loadUtils(); }
+    const bad = checkForm(form);
+    if (bad) {
+      bad.focus();
       return;
     }
 
@@ -376,12 +496,14 @@ $$('.js-form').forEach(form => {
       const res = await fetch(form.action, {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        body: new FormData(form),
+        body: formData(form),
       });
       if (res.ok) {
         showToast('Message Sent ✓', "We'll get back to you within 24 hours.", 'var(--teal)');
         const keepService = form.elements.service.value;
         form.reset();
+        delete form.dataset.tried;
+        $$('.fg.invalid', form).forEach(fg => setFieldError($('[aria-invalid]', fg), ''));
         if (form.classList.contains('compact')) form.elements.service.value = keepService;
         form.elements.service.dispatchEvent(new Event('change')); // update the custom dropdown's label
       } else {

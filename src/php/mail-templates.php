@@ -73,15 +73,16 @@ function notification_email(array $d) {
         $table .= '<tr><td style="padding:4px 16px 4px 0;color:#888888;vertical-align:top">' . $label . '</td><td style="padding:4px 0;vertical-align:top">' . m_e($value) . '</td></tr>';
         $list  .= str_pad($label . ':', 10) . $value . "\n";
     }
+    $msg   = $d['message'] !== '' ? $d['message'] : '(No message)'; // the message field is optional
     $intro = $d['product'] ? 'New demo request for ' . $d['product'] . '.' : 'New enquiry from the website.';
 
     $content = '<p style="margin:0 0 16px">' . m_e($intro) . '</p>'
         . '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="font-size:15px;margin-bottom:20px">' . $table . '</table>'
         . '<p style="margin:0 0 4px;color:#888888">Message</p>'
-        . '<p style="margin:0 0 20px">' . nl2br(m_e($d['message'])) . '</p>'
+        . '<p style="margin:0 0 20px">' . nl2br(m_e($msg)) . '</p>'
         . '<p style="margin:0;font-size:13px;color:#888888">' . m_e($d['date']) . ' · IP ' . m_e($d['ip']) . '<br>Reply to this email to answer ' . m_e($d['name']) . ' directly.</p>';
 
-    $text = "$intro\n\n$list\nMessage:\n{$d['message']}\n\n{$d['date']} · IP {$d['ip']}\nReply to this email to answer {$d['name']} directly.\n";
+    $text = "$intro\n\n$list\nMessage:\n{$msg}\n\n{$d['date']} · IP {$d['ip']}\nReply to this email to answer {$d['name']} directly.\n";
 
     return ['subject' => $subject, 'html' => m_layout($content), 'text' => $text];
 }

@@ -35,16 +35,16 @@ function contactForm({ source, service = '', compact = false, title = 'Send a Me
       </div>
       <div class="frow">
         <div class="fg"><label for="${id('c')}">Company</label><input id="${id('c')}" name="company" type="text" autocomplete="organization"></div>
-        <div class="fg"><label for="${id('p')}">Phone</label><input id="${id('p')}" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="fg"><label for="${id('p')}">Phone <span class="req">*</span></label><input id="${id('p')}" name="phone" type="tel" autocomplete="tel" required></div>
       </div>
       <div class="fg">
-        <label for="${id('s')}">${demo ? 'Product' : 'Interested in'}</label>
-        <select id="${id('s')}" name="service">
+        <label for="${id('s')}">${demo ? 'Product' : 'Interested in'} <span class="req">*</span></label>
+        <select id="${id('s')}" name="service" required>
           <option value="">${demo ? 'Select a product' : 'Select an option'}</option>
           ${options}
         </select>
       </div>
-      <div class="fg"><label for="${id('m')}">Message <span class="req">*</span></label><textarea id="${id('m')}" name="message" required></textarea></div>
+      <div class="fg"><label for="${id('m')}">Message</label><textarea id="${id('m')}" name="message"></textarea></div>
       ${site.recaptchaSiteKey ? `<div class="f-captcha" data-sitekey="${site.recaptchaSiteKey}"></div>` : ''}
       <button class="f-submit" type="submit">${submit}${icons.arrow()}</button>
       ${site.recaptchaSiteKey ? '<p class="f-legal">Protected by reCAPTCHA. Google <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy</a> &amp; <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Terms</a> apply.</p>' : ''}

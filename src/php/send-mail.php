@@ -171,8 +171,13 @@ $service = line('service', 100);
 $page    = line('page', 150);
 $message = trim(mb_substr((string)($_POST['message'] ?? ''), 0, 5000));
 
-if ($name === '' || $email === '' || $message === '') {
-    respond(false, 'Please fill in name, email, and message.', 422);
+if ($name === '' || $email === '' || $phone === '' || $service === '') {
+    respond(false, 'Please fill in name, email, phone and what you are interested in.', 422);
+}
+// The page checks the number for the chosen country; here only its length (7 to 15 digits, the international limit).
+$phoneDigits = strlen(preg_replace('/\D/', '', $phone));
+if ($phoneDigits < 7 || $phoneDigits > 15) {
+    respond(false, 'Please enter a valid phone number.', 422);
 }
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     respond(false, 'Please enter a valid email address.', 422);
