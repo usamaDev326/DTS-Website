@@ -9,7 +9,7 @@ module.exports = function contactPage(ctx) {
   const mapQuery = encodeURIComponent(site.address.full);
 
   const rows = [
-    [icons.phone(16), 'Call / WhatsApp', `<a href="${site.phoneHref}">${site.phone}</a>`],
+    [icons.phone(16), 'Office phone', `<a href="${site.phoneHref}">${site.phone}</a>`],
     [icons.mail(16), 'Email us', `<a href="mailto:${site.email}">${site.email}</a>`],
   ];
 

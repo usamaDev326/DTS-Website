@@ -17,7 +17,7 @@ $MAIL_SITE = [
     'name'    => 'Dynamics Technology Systems',
     'url'     => 'https://dtspk.com',
     'logo'    => 'https://dtspk.com/images/logo.png',
-    'phone'   => '+92-333-3123428',
+    'phone'   => '+92 21 34822216',
     'email'   => 'info@dtspk.com',
     'address' => 'C-222, 1st Floor, Block 6, Gulshan-e-Iqbal, Karachi, Pakistan',
 ];

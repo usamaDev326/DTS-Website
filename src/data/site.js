@@ -5,8 +5,8 @@ module.exports = {
   url: 'https://dtspk.com',
   founded: 2013,
   experienceYears: 14, // shown as "14+ years" across the site
-  phone: '+92-333-3123428',
-  phoneHref: 'tel:+923333123428',
+  phone: '+92 21 34822216',
+  phoneHref: 'tel:+922134822216',
   email: 'info@dtspk.com',
   address: {
     line1: 'C-222, 1st Floor, Block 6',

@@ -60,7 +60,7 @@ function contactInfo() {
           </div>
           <div class="ci">
             <div class="ci-ico">${icons.phone()}</div>
-            <div class="ci-body"><div class="cil">Phone / WhatsApp</div><div class="civ"><a href="${site.phoneHref}">${site.phone}</a></div></div>
+            <div class="ci-body"><div class="cil">Office phone</div><div class="civ"><a href="${site.phoneHref}">${site.phone}</a></div></div>
           </div>
           <div class="ci">
             <div class="ci-ico">${icons.mail()}</div>
