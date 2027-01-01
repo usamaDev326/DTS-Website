@@ -2418,12 +2418,12 @@ html{scroll-padding-top:100px}
 .cl-top .body-text{max-width:none}
 .v2 .cl-sec .cl-panel{padding:0;gap:16px;background:none;box-shadow:none;border-radius:0}
 .v2 .cl-sec .cl-panel .cl-scroll{-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.v2 .cl-sec .cl-panel .cl-chip{width:210px;height:104px;margin:0 8px;padding:16px 22px;background:#fff;border:1px solid var(--rule);border-radius:16px;
+.v2 .cl-sec .cl-panel .cl-chip{width:240px;height:124px;margin:0 8px;padding:10px 16px;background:#fff;border:1px solid var(--rule);border-radius:16px;
   box-shadow:0 1px 2px rgba(15,27,45,.04);transition:border-color .25s,box-shadow .25s,transform .25s}
 .v2 .cl-sec .cl-panel .cl-chip:hover{transform:translateY(-3px);border-color:#c9d6e8;box-shadow:0 14px 30px rgba(15,27,45,.08)}
-.v2 .cl-sec .cl-panel .cl-chip img{max-width:100%;max-height:100%}
+.v2 .cl-sec .cl-panel .cl-chip img{max-width:100%;max-height:100%;object-fit:contain}
 @media(max-width:900px){.cl-top{grid-template-columns:1fr;gap:12px;margin-bottom:28px}}
-@media(max-width:768px){.cl-sec{padding:56px 0}.v2 .cl-sec .cl-panel .cl-chip{width:160px;height:84px;margin:0 6px;padding:12px 16px}.v2 .cl-sec .cl-panel .cl-chip img{transform:none}}
+@media(max-width:768px){.cl-sec{padding:56px 0}.v2 .cl-sec .cl-panel .cl-chip{width:180px;height:96px;margin:0 6px;padding:8px 12px}.v2 .cl-sec .cl-panel .cl-chip img{transform:none}}
 
 /* =========================================================
    Every page: light content, dark banner with line art

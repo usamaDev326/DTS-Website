@@ -73,29 +73,30 @@ $$('.rv').forEach(el => ro.observe(el));
 
 /* ---------- Clients carousel ---------- */
 const clients = [
-  { src: 'images/clients/changan-pakistan.png', name: 'Changan Pakistan' },
-  { src: 'images/clients/kcci.png', name: 'Karachi Chamber of Commerce & Industry' },
-  { src: 'images/clients/lucky.png', name: 'Lucky Cement' },
-  { src: 'images/clients/Abu-Ghazaleh-Intellectual-Property.png', name: 'Abu-Ghazaleh IP' },
-  { src: 'images/clients/tip.png', name: 'Textile Institute' },
-  { src: 'images/clients/enar.png', name: 'Enar Petrotech' },
-  { src: 'images/clients/kh_international.png', name: 'KH International' },
-  { src: 'images/clients/kwt.png', name: 'Karachi Water Tech' },
-  { src: 'images/clients/maanew.png', name: 'Maa International' },
-  { src: 'images/clients/mazayaholding.png', name: 'Mazaya Holding' },
-  { src: 'images/clients/nexgenme.png', name: 'NexGen Technologies' },
-  { src: 'images/clients/Pakistan-Automobile.png', name: 'Pakistan Automobile' },
-  { src: 'images/clients/uniferoz-pharma.png', name: 'Uniferoz Pharma' },
-  { src: 'images/clients/indigo.png', name: 'Indigo' },
-  { src: 'images/clients/Permaculture-Research-Institute.png', name: 'Permaculture Research' },
-  { src: 'images/clients/zaytunacrop.png', name: 'Zaytuna Farm' },
-  { src: 'images/clients/mob-logo.png', name: 'Smart Machine' },
-  { src: 'images/clients/over-IP_150x150.png', name: 'Over IP' },
-  { src: 'images/clients/Isra.png', name: 'Islamic Scholars Academy' },
-  { src: 'images/clients/Henx1.png', name: 'HENX Investment' },
+  { src: 'images/clients/changan-pakistan.webp', name: 'Changan Pakistan' },
+  { src: 'images/clients/kcci.webp', name: 'Karachi Chamber of Commerce & Industry' },
+  { src: 'images/clients/lucky.webp', name: 'Lucky Cement' },
+  { src: 'images/clients/agip.webp', name: 'Abu-Ghazaleh IP' },
+  { src: 'images/clients/tip.webp', name: 'Textile Institute' },
+  { src: 'images/clients/enar.webp', name: 'Enar Petrotech' },
+  { src: 'images/clients/kh-international.webp', name: 'KH International' },
+  { src: 'images/clients/kwt.webp', name: 'Karachi Water Tech' },
+  { src: 'images/clients/maa.webp', name: 'Maa International' },
+  { src: 'images/clients/mazaya.webp', name: 'Mazaya Holding' },
+  { src: 'images/clients/nexgen.webp', name: 'NexGen Technologies' },
+  { src: 'images/clients/pakistan-automobile.webp', name: 'Pakistan Automobile' },
+  { src: 'images/clients/uniferoz.webp', name: 'Uniferoz Pharma' },
+  { src: 'images/clients/indigo.webp', name: 'Indigo' },
+  { src: 'images/clients/permaculture.webp', name: 'Permaculture Research' },
+  { src: 'images/clients/zaytuna.webp', name: 'Zaytuna Farm' },
+  { src: 'images/clients/smart-machine.webp', name: 'Smart Machine' },
+  { src: 'images/clients/over-ip.webp', name: 'Over IP' },
+  { src: 'images/clients/isra.webp', name: 'Islamic Scholars Academy' },
+  { src: 'images/clients/henx.webp', name: 'HENX Investment' },
   { src: 'images/clients/jamjoom-medical.png', name: 'Jamjoom Medical Solutions' },
   { src: 'images/clients/waterverse.png', name: 'Waterverse Purified' }, // white text recoloured dark for the white panel
   { src: 'images/clients/ensol.png', name: 'ENSOL Engineering Solutions' },
+  { src: 'images/clients/machinoweb.webp', name: 'MachinoWeb' },
 ];
 // Two rows moving in opposite directions; each row is repeated once so the loop is seamless.
 const rows = [$('#clTrack'), $('#clTrack2')];
@@ -113,7 +114,8 @@ if (rows[0] && rows[1]) {
       // Same visual weight for every logo: wide logos get more width, tall/square ones less.
       img.onload = () => {
         const ratio = img.naturalWidth / img.naturalHeight;
-        const k = c.scale || 1, AREA = 5200 * k * k, MAX_W = 165 * k, MAX_H = 62 * k;
+        const k = (c.scale || 1) * (matchMedia('(max-width: 768px)').matches ? 0.74 : 1); // smaller cards on phones
+        const AREA = 11000 * k * k, MAX_W = 208 * k, MAX_H = 102 * k;
         let w = Math.sqrt(AREA * ratio), h = w / ratio;
         if (w > MAX_W) { w = MAX_W; h = w / ratio; }
         if (h > MAX_H) { h = MAX_H; w = h * ratio; }

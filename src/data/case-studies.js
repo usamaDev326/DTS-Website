@@ -6,7 +6,7 @@ module.exports = [
   {
     slug: 'master-changan-motors-mobile-app',
     client: 'Changan Pakistan',
-    logo: 'images/changan_150x150.webp',
+    logo: 'images/clients/changan-pakistan.webp',
     title: 'Customer Mobile App & Admin Portal for Changan Pakistan',
     summary: 'An iOS & Android app with an admin CMS that connects Changan Pakistan vehicle owners to service bookings, parts, dealers and offers.',
     industry: 'Automotive',
@@ -36,7 +36,7 @@ module.exports = [
   {
     slug: 'maa-international-digital-platform',
     client: 'MAA International',
-    logo: 'images/maanew.png',
+    logo: 'images/clients/maa.webp',
     title: 'Mobile Apps, Website & Microsoft Platform for MAA International',
     summary: 'Companion and Meals of Mercy mobile apps, a Kentico website, CRM on Microsoft Power Platform and Power BI analytics, with ongoing development and support.',
     industry: 'Humanitarian / Non-Profit',
@@ -65,7 +65,7 @@ module.exports = [
   {
     slug: 'mazaya-holding-sharepoint-procurement',
     client: 'Mazaya Holding',
-    logo: 'images/mazayaholding.png',
+    logo: 'images/clients/mazaya.webp',
     title: 'Procurement, Intranet & Document Management on Microsoft SharePoint',
     summary: 'A SharePoint Online procurement system, company intranet, document center and building-maintenance app automated with Power Apps and Power Automate.',
     industry: 'Real Estate & Investment',
@@ -121,7 +121,7 @@ module.exports = [
   {
     slug: 'machinoweb-industrial-machinery-marketplace',
     client: 'MachinoWeb',
-    logo: '',
+    logo: 'images/clients/machinoweb.webp',
     title: 'Multi-Vendor Industrial Machinery Marketplace for MachinoWeb',
     summary: 'A multi-vendor e-commerce platform (iOS & Android apps and a website) to buy, sell and rent industrial machinery.',
     industry: 'Industrial E-commerce',
@@ -149,7 +149,7 @@ module.exports = [
   {
     slug: 'textile-institute-of-pakistan-web-mobile',
     client: 'Textile Institute of Pakistan',
-    logo: 'images/tip.png',
+    logo: 'images/clients/tip.webp',
     title: 'Website & Mobile App for the Textile Institute of Pakistan',
     summary: 'An institutional website on Laravel and a React Native mobile app for one of Pakistan’s leading textile education institutes.',
     industry: 'Education',
@@ -171,7 +171,7 @@ module.exports = [
   {
     slug: 'overip-ai-chatbot',
     client: 'OverIP',
-    logo: 'images/over-IP_150x150.jpg',
+    logo: 'images/clients/over-ip.webp',
     title: 'AI Chatbot for OverIP',
     summary: 'An AI chatbot built with Python and Flask, using BERT language understanding and a Pinecone vector database.',
     industry: 'Technology',
@@ -192,7 +192,7 @@ module.exports = [
   {
     slug: 'nexgen-technologies-attendance-app',
     client: 'NexGen Technologies LLC',
-    logo: 'images/nexgenme.jpg',
+    logo: 'images/clients/nexgen.webp',
     title: 'Attendance Mobile App for NexGen Technologies',
     summary: 'A mobile attendance app built with React Native, RESTful APIs and SQL Server.',
     industry: 'Technology',
